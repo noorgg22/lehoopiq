@@ -1,11 +1,12 @@
 import { ImageResponse } from '@vercel/og';
 
-export default function handler(req) {
-  const { searchParams } = new URL(req.url);
+export default async function handler(req, res) {
+  // On the Node.js runtime req.url is only a path, so it needs a base URL.
+  const { searchParams } = new URL(req.url, 'https://lehoopiq.vercel.app');
   const title = searchParams.get('title') || 'LeHoopIQ';
   const subtitle = searchParams.get('subtitle') || 'NBA Analytics Dashboard';
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     {
       type: 'div',
       props: {
@@ -91,4 +92,11 @@ export default function handler(req) {
       height: 630,
     }
   );
+
+  // Render fully before setting headers, so a failed render isn't cached.
+  const png = Buffer.from(await image.arrayBuffer());
+  res.setHeader('Content-Type', 'image/png');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.statusCode = 200;
+  res.end(png);
 }
