@@ -199,6 +199,9 @@ export interface SeasonStats {
   gp: number;
   min: number;
   pts: number; reb: number; ast: number; stl: number; blk: number; tov: number;
+  /** Fouls per game. */
+  pf: number;
+  /** Shooting numbers are season totals; the stats above are per game. */
   fgm: number; fga: number; tpm: number; tpa: number; ftm: number; fta: number;
   doubleDoubles: number; tripleDoubles: number;
 }
@@ -237,6 +240,7 @@ export function fetchLeague(): Promise<SeasonStats[]> {
           stl: v('defensive', 'avgSteals'),
           blk: v('defensive', 'avgBlocks'),
           tov: v('offensive', 'avgTurnovers'),
+          pf: v('general', 'avgFouls'),
           fgm: v('offensive', 'fieldGoalsMade'),
           fga: v('offensive', 'fieldGoalsAttempted'),
           tpm: v('offensive', 'threePointFieldGoalsMade'),

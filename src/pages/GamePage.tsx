@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BackButton, Bar, BlurFade, Card, Empty, Loading, PillHeading, Photo } from '../components/kit';
-import { fetchTeamForm, impliedHomeChance, MODEL, predictGame, toHalf, type Prediction } from '../model';
+import { fetchTeamForm, impliedHomeChance, lineupChange, MODEL, predictGame, toHalf, type LineupPlayer, type Prediction } from '../model';
+import { fetchLeague } from '../espn';
 import { teamByAbbr } from '../teams';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
@@ -85,7 +86,20 @@ interface Loaded {
   id: string;
   summary: Summary | null;
   prediction: Prediction | null;
+  /** Players whose status moved our line, by team id. */
+  lineups: Record<string, LineupPlayer[]>;
+  backToBack: Record<string, boolean>;
 }
+
+/** Calendar date in New York, where the NBA keeps its schedule. */
+const nyDate = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+function playedYesterday(gameIso: string, recent: { gameDate: string }[]) {
+  const d = new Date(`${nyDate(gameIso)}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  const yesterday = d.toISOString().slice(0, 10);
+  return recent.some(e => nyDate(e.gameDate) === yesterday);
+}
+const OUT = new Set(['out', 'suspension']);
 
 export default function GamePage() {
   const { id = '' } = useParams<{ id: string }>();
@@ -99,16 +113,35 @@ export default function GamePage() {
         .then(r => (r.ok ? (r.json() as Promise<Summary>) : null))
         .catch(() => null);
       let prediction: Prediction | null = null;
+      const lineups: Record<string, LineupPlayer[]> = {};
+      const backToBack: Record<string, boolean> = {};
       const comp = summary?.header?.competitions?.[0];
       // Our line is only made before tip-off, so a game's own result is never part of it.
       if (comp && comp.status.type.state === 'pre') {
-        const form = await fetchTeamForm().catch(() => null);
+        const [form, league] = await Promise.all([fetchTeamForm().catch(() => null), fetchLeague().catch(() => null)]);
         const home = comp.competitors.find(c => c.homeAway === 'home');
         const away = comp.competitors.find(c => c.homeAway === 'away');
         const h = form?.get(String(home?.team.id)), a = form?.get(String(away?.team.id));
-        if (form && h && a) prediction = predictGame(h, a, Boolean(comp.neutralSite), [...form.values()]);
+        if (form && h && a && home && away) {
+          const change = (c: typeof home, gp: number) => {
+            const teamId = String(c.team.id);
+            const outIds = new Set((summary?.injuries?.find(x => String(x.team.id) === teamId)?.injuries ?? [])
+              .filter(i => OUT.has(i.status.toLowerCase()))
+              .map(i => String(i.athlete.id)));
+            backToBack[teamId] = playedYesterday(comp.date, summary?.lastFiveGames?.find(x => String(x.team.id) === teamId)?.events ?? []);
+            if (!league) return 0;
+            const result = lineupChange(c.team.abbreviation, gp, league, outIds);
+            lineups[teamId] = result.players.filter(p => Math.abs(p.effect) >= 0.1).sort((x, y) => Math.abs(y.effect) - Math.abs(x.effect));
+            return result.points;
+          };
+          const homeLineup = change(home, h.gp), awayLineup = change(away, a.gp);
+          prediction = predictGame(h, a, Boolean(comp.neutralSite), [...form.values()], {
+            homeLineup, awayLineup,
+            homeBackToBack: backToBack[String(home.team.id)], awayBackToBack: backToBack[String(away.team.id)],
+          });
+        }
       }
-      if (current) setData({ id, summary, prediction });
+      if (current) setData({ id, summary, prediction, lineups, backToBack });
     })();
     return () => { current = false; };
   }, [id]);
@@ -151,6 +184,17 @@ export default function GamePage() {
     { key: 'avgBlocks', label: 'Blocks', higher: true },
     { key: 'avgTotalTurnovers', label: 'Turnovers', higher: false },
   ].filter(c => hs.has(c.key) && as.has(c.key));
+
+  const nick = (c: typeof home) => c.team.shortDisplayName ?? c.team.abbreviation;
+  const lineupNote = (() => {
+    const parts = [home, away].flatMap(c => (data.lineups[String(c.team.id)] ?? []).slice(0, 3).map(pl =>
+      `${pl.name} ${pl.out ? 'out' : 'back'} (${c.team.abbreviation} ${sign(Math.round(pl.effect * 10) / 10)})`));
+    return parts.length ? `Home minus away. ${parts.join(', ')}.` : 'No regular is out today, and none is back from missing games.';
+  })();
+  const restNote = (() => {
+    const tired = [home, away].filter(c => data.backToBack[String(c.team.id)]).map(nick);
+    return tired.length ? `${tired.join(' and ')} played yesterday (second night of a back-to-back).` : 'Neither team played yesterday.';
+  })();
 
   const diffText = p && vegasMargin !== null
     ? (() => {
@@ -237,7 +281,9 @@ export default function GamePage() {
                 [`${away.team.shortDisplayName ?? away.team.abbreviation} rating`, sign(Math.round(p.awayRating * 10) / 10), 'Points scored minus allowed per game, pulled toward 0 early in the season'],
                 [`${home.team.shortDisplayName ?? home.team.abbreviation} rating`, sign(Math.round(p.homeRating * 10) / 10), 'Same, for the home team'],
                 ['Home court', sign(p.homeCourt), comp.neutralSite ? 'None at a neutral site' : 'Average home edge that tested best on earlier games'],
-                ['Projected margin', `${home.team.abbreviation} ${sign(Math.round(p.margin * 10) / 10)}`, 'Home rating minus away rating, plus home court'],
+                ['Injuries and returns', sign(Math.round(p.lineup * 10) / 10), lineupNote],
+                ['Rest', sign(Math.round(p.rest * 10) / 10), restNote],
+                ['Projected margin', `${home.team.abbreviation} ${sign(Math.round(p.margin * 10) / 10)}`, 'Home rating minus away rating, plus home court, injuries and rest'],
                 ['Projected total', String(Math.round(p.total * 10) / 10), `Each team's scoring against the other's defense, around the league average of ${p.leagueAverage.toFixed(1)}`],
               ].map(([label, value, how]) => (
                 <li key={label} className="flex flex-col gap-1 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
@@ -250,7 +296,8 @@ export default function GamePage() {
               ))}
             </ol>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              It doesn't account for injuries, rest or trades yet. {provider}'s line does, so check the injury report below.
+              Injuries use ESPN's report: players listed Out or suspended. Questionable players are counted as playing, and late scratches won't show until ESPN lists them.
+              A player's value is how far their Game Score per game is above {(MODEL.settings as { replacement?: number }).replacement ?? 0}, so only stars and key starters move the line.
             </p>
           </Section>
         </BlurFade>
@@ -271,6 +318,12 @@ export default function GamePage() {
               </div>
             ))}
           </dl>
+          {'withoutUpgrades' in t && (
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Adding injuries and rest cut our average miss from {(t as { withoutUpgrades: { marginMissOurs: number } }).withoutUpgrades.marginMissOurs} to {t.marginMissOurs} points on these games.
+              In this test a player counted as out if they didn't play, so the live injury report, which can miss late scratches, may do a little worse.
+            </p>
+          )}
           <p className="rounded-xl bg-muted p-5 text-sm leading-relaxed">
             When our line and {t.provider}'s were 3+ points apart, our side covered {t.disagree3.ourSideCovered} of {t.disagree3.games} times
             ({pct(t.disagree3.ourSideCovered / Math.max(1, t.disagree3.games))}). Bettors need about 52.4% just to break even after the sportsbook's cut,

@@ -3,22 +3,31 @@
  "settings": {
   "hca": 1.5,
   "k": 5,
-  "sigma": 15.6
+  "sigma": 15.5,
+  "rest": 0.5,
+  "injury": 0.3,
+  "replacement": 12,
+  "minGames": 3,
+  "minMinutes": 15
  },
  "test": {
   "from": "20261115",
   "to": "20261202",
-  "games": 134,
   "provider": "DraftKings",
-  "marginMissOurs": 10.13,
+  "games": 134,
+  "marginMissOurs": 10.02,
   "marginMissVegas": 9.99,
   "totalMissOurs": 15.84,
   "totalMissVegas": 14.5,
-  "winnerOurs": 0.619,
+  "winnerOurs": 0.604,
   "winnerVegas": 0.59,
   "disagree3": {
-   "games": 61,
-   "ourSideCovered": 32
+   "games": 46,
+   "ourSideCovered": 23
+  },
+  "withoutUpgrades": {
+   "marginMissOurs": 10.13,
+   "winnerOurs": 0.619
   }
  }
 }

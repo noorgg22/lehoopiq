@@ -1,9 +1,12 @@
 import modelData from './data/model.json';
 import { getCurrentSeasonYear } from './season';
+import type { SeasonStats } from './espn';
 
 /**
  * LeHoopIQ's game line. Same model and settings as scripts/backtest-model.mjs,
  * which tests it on this season's finished games and writes data/model.json.
+ * Rest and injury adjustments are only used when that test showed they helped
+ * (their weights are 0 otherwise).
  */
 
 export const MODEL = modelData;
@@ -47,6 +50,52 @@ function normalCdf(x: number): number {
   return x >= 0 ? (1 + y) / 2 : (1 - y) / 2;
 }
 
+/** Game Score per game (Hollinger), with rebounds weighted 0.4. Same as the test script. */
+export function gameScore(p: SeasonStats): number {
+  const g = Math.max(1, p.gp);
+  return p.pts + (0.4 * p.fgm - 0.7 * p.fga - 0.4 * (p.fta - p.ftm)) / g
+    + 0.4 * p.reb + p.stl + 0.7 * p.ast + 0.7 * p.blk - 0.4 * p.pf - p.tov;
+}
+
+export interface LineupPlayer {
+  id: string;
+  name: string;
+  /** Game Score per game above replacement level. */
+  value: number;
+  /** Share of the team's games he has played. */
+  share: number;
+  out: boolean;
+  /** Points this player moves the team's rating today. */
+  effect: number;
+}
+
+/**
+ * How today's lineup differs from the one behind the team's season numbers.
+ * A regular who is out costs the team the games he usually plays; one who is
+ * back after missing games adds the games he missed. `outIds` come from
+ * ESPN's injury report (Out or suspended).
+ */
+export function lineupChange(teamAbbr: string, teamGames: number, league: SeasonStats[], outIds: Set<string>) {
+  const { injury = 0, replacement = 0, minGames = 3, minMinutes = 15 } = MODEL.settings as Partial<typeof MODEL.settings>;
+  const players: LineupPlayer[] = league
+    .filter(p => p.team === teamAbbr && p.gp >= minGames && p.min >= minMinutes)
+    .map(p => {
+      const value = Math.max(0, gameScore(p) - replacement);
+      const share = Math.min(1, p.gp / Math.max(1, teamGames));
+      const out = outIds.has(p.id);
+      return { id: p.id, name: p.name, value, share, out, effect: injury * value * ((out ? 0 : 1) - share) };
+    })
+    .filter(p => p.value > 0);
+  return { points: players.reduce((sum, p) => sum + p.effect, 0), players };
+}
+
+export interface Extras {
+  homeLineup?: number;
+  awayLineup?: number;
+  homeBackToBack?: boolean;
+  awayBackToBack?: boolean;
+}
+
 export interface Prediction {
   /** Home points minus away points. */
   margin: number;
@@ -58,15 +107,22 @@ export interface Prediction {
   awayRating: number;
   homeCourt: number;
   leagueAverage: number;
+  /** Home minus away lineup change, in points. */
+  lineup: number;
+  /** Home minus away rest penalty, in points (negative hurts the home team). */
+  rest: number;
 }
 
-export function predictGame(home: TeamForm, away: TeamForm, neutral: boolean, all: TeamForm[]): Prediction {
+export function predictGame(home: TeamForm, away: TeamForm, neutral: boolean, all: TeamForm[], extras: Extras = {}): Prediction {
   const { hca, k, sigma } = MODEL.settings;
+  const restWeight = (MODEL.settings as { rest?: number }).rest ?? 0;
   const leagueAverage = all.reduce((s, t) => s + t.pf * t.gp, 0) / Math.max(1, all.reduce((s, t) => s + t.gp, 0));
   const shrink = (t: TeamForm) => t.gp / (t.gp + k);
   const rating = (t: TeamForm) => (t.pf - t.pa) * shrink(t);
   const homeCourt = neutral ? 0 : hca;
-  const margin = rating(home) - rating(away) + homeCourt;
+  const lineup = (extras.homeLineup ?? 0) - (extras.awayLineup ?? 0);
+  const rest = -restWeight * ((extras.homeBackToBack ? 1 : 0) - (extras.awayBackToBack ? 1 : 0));
+  const margin = rating(home) - rating(away) + homeCourt + lineup + rest;
   const homePoints = leagueAverage + shrink(home) * (home.pf - leagueAverage) + shrink(away) * (away.pa - leagueAverage);
   const awayPoints = leagueAverage + shrink(away) * (away.pf - leagueAverage) + shrink(home) * (home.pa - leagueAverage);
   return {
@@ -79,6 +135,8 @@ export function predictGame(home: TeamForm, away: TeamForm, neutral: boolean, al
     awayRating: rating(away),
     homeCourt,
     leagueAverage,
+    lineup,
+    rest,
   };
 }
 
