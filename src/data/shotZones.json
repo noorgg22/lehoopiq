@@ -23,5 +23,63 @@
    "fgm": 6147,
    "fga": 17657
   }
+ },
+ "areas": {
+  "corner3R": {
+   "fgm": 1139,
+   "fga": 3148
+  },
+  "three3R": {
+   "fgm": 2051,
+   "fga": 5826
+  },
+  "rim": {
+   "fgm": 13231,
+   "fga": 22340
+  },
+  "shortL": {
+   "fgm": 784,
+   "fga": 1863
+  },
+  "three3L": {
+   "fgm": 2314,
+   "fga": 6519
+  },
+  "corner3L": {
+   "fgm": 1291,
+   "fga": 3528
+  },
+  "three3C": {
+   "fgm": 1782,
+   "fga": 5312
+  },
+  "longC": {
+   "fgm": 262,
+   "fga": 628
+  },
+  "longR": {
+   "fgm": 228,
+   "fga": 640
+  },
+  "shortC": {
+   "fgm": 1681,
+   "fga": 3702
+  },
+  "longL": {
+   "fgm": 244,
+   "fga": 622
+  },
+  "shortR": {
+   "fgm": 793,
+   "fga": 1880
+  },
+  "baselineR": {
+   "fgm": 80,
+   "fga": 230
+  },
+  "baselineL": {
+   "fgm": 111,
+   "fga": 259
+  }
  }
 }

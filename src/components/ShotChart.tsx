@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Empty, Loading } from './kit';
-import { LEAGUE, RIM, ZONES, fetchPlayerShots, zoneOf, type PlayerShots, type Shot, type ZoneKey } from '../shots';
+import {
+  AREA_KEYS, LEAGUE, LEAGUE_AREAS, RIM, ZONES, areaOf, fetchPlayerShots, zoneOf,
+  type AreaKey, type PlayerShots, type ZoneKey,
+} from '../shots';
 
 /* ---- Court geometry, in feet (ESPN coordinates) ---- */
 const S = 10; // SVG units per foot
@@ -12,91 +15,105 @@ const W = 50 * S;
 const H = Y(TOP);
 const CORNER_Y = RIM.y + Math.sqrt(23.75 ** 2 - 22 ** 2); // where the 3-point arc meets the corner lines
 
-/* ---- Hexagon bins ---- */
-const HEX = 1.9; // hexagon radius in feet
-const SQRT3 = Math.sqrt(3);
-
-function hexKey(x: number, y: number): [number, number] {
-  const q = ((SQRT3 / 3) * x - y / 3) / HEX;
-  const r = ((2 / 3) * y) / HEX;
-  let rx = Math.round(q), rz = Math.round(r);
-  const ry = Math.round(-q - r);
-  const [dx, dy, dz] = [Math.abs(rx - q), Math.abs(ry - (-q - r)), Math.abs(rz - r)];
-  if (dx > dy && dx > dz) rx = -ry - rz;
-  else if (!(dy > dz)) rz = -rx - ry;
-  return [rx, rz];
-}
-const hexCenter = (q: number, r: number) => ({ x: HEX * (SQRT3 * q + (SQRT3 / 2) * r), y: HEX * 1.5 * r });
-function hexPath(cx: number, cy: number, radius: number) {
-  return Array.from({ length: 6 }, (_, i) => {
-    const a = (Math.PI / 180) * (60 * i - 30);
-    return `${i ? 'L' : 'M'}${(X(cx) + radius * S * Math.cos(a)).toFixed(1)},${(Y(cy) + radius * S * Math.sin(a)).toFixed(1)}`;
-  }).join('') + 'Z';
+/** Is a spot on the court behind the 3-point line? */
+function behindArc(x: number, y: number) {
+  const across = Math.abs(x - RIM.x);
+  return y < CORNER_Y ? across > 22 : Math.hypot(x - RIM.x, y - RIM.y) > 23.75;
 }
 
-/* ---- Hot and cold colors, compared with the league ---- */
-const BUCKETS = [
-  { label: 'Well below', color: 'oklch(0.55 0.15 255)' },
-  { label: 'Below', color: 'oklch(0.72 0.09 240)' },
-  { label: 'League avg', color: 'oklch(0.74 0.02 260)' },
-  { label: 'Above', color: 'oklch(0.76 0.15 65)' },
-  { label: 'Well above', color: 'oklch(0.62 0.21 30)' },
-];
-const bucket = (diff: number) => (diff <= -0.08 ? 0 : diff <= -0.03 ? 1 : diff < 0.03 ? 2 : diff < 0.08 ? 3 : 4);
+/* ---- Colors: compared with the league average in the same area ---- */
+type Level = 'below' | 'even' | 'above' | 'few';
+const MIN_SHOTS = 5;
+const BAND = 0.03; // within 3 points of the league average counts as average
+const LEVELS: Record<Level, { label: string; rgb: [number, number, number] }> = {
+  below: { label: 'Below league avg', rgb: [239, 96, 86] },
+  even: { label: 'Around league avg', rgb: [242, 186, 64] },
+  above: { label: 'Above league avg', rgb: [46, 178, 116] },
+  few: { label: `Under ${MIN_SHOTS} shots`, rgb: [148, 152, 164] },
+};
+const css = ([r, g, b]: [number, number, number], a = 1) => `rgb(${r} ${g} ${b} / ${a})`;
+function levelOf(fgm: number, fga: number, league: number): Level {
+  if (fga < MIN_SHOTS) return 'few';
+  const diff = fgm / fga - league;
+  return diff < -BAND ? 'below' : diff > BAND ? 'above' : 'even';
+}
 
-const NEAR = 4; // feet: nearby shots used to judge each spot
-const PRIOR = 6; // pulls spots with only a few shots toward league average
+/* ---- The area map, drawn pixel by pixel so it matches areaOf() exactly ---- */
+const PX = 12; // canvas pixels per foot
+const COLS = 50 * PX;
+const ROWS = Math.round((TOP - BASE) * PX);
+const GAP = 2; // pixels of gap between areas
 
-interface Hex { x: number; y: number; attempts: number; diff: number }
+interface AreaMap { at: Uint8Array; centers: Record<AreaKey, { x: number; y: number }> }
 
-function buildHexes(shots: Shot[]): Hex[] {
-  const expected = shots.map(s => LEAGUE.pct[zoneOf(s)]);
-  const bins = new Map<string, { q: number; r: number; attempts: number }>();
-  for (const s of shots) {
-    const [q, r] = hexKey(s.x, s.y);
-    const k = `${q},${r}`;
-    const b = bins.get(k) ?? { q, r, attempts: 0 };
-    b.attempts++;
-    bins.set(k, b);
+const AREA_MAP: AreaMap = (() => {
+  const at = new Uint8Array(COLS * ROWS);
+  const sums = AREA_KEYS.map(() => ({ x: 0, y: 0, n: 0 }));
+  for (let row = 0; row < ROWS; row++) {
+    const y = BASE + (row + 0.5) / PX;
+    for (let col = 0; col < COLS; col++) {
+      const x = (col + 0.5) / PX;
+      const i = AREA_KEYS.indexOf(areaOf(x, y, behindArc(x, y)));
+      at[row * COLS + col] = i;
+      sums[i].x += x; sums[i].y += y; sums[i].n++;
+    }
   }
-  return [...bins.values()].map(({ q, r, attempts }) => {
-    const c = hexCenter(q, r);
-    let n = 0, made = 0, exp = 0;
-    shots.forEach((s, i) => {
-      if (Math.hypot(s.x - c.x, s.y - c.y) <= NEAR) { n++; made += s.made ? 1 : 0; exp += expected[i]; }
-    });
-    return { ...c, attempts, diff: (made - exp) / (n + PRIOR) };
-  });
+  const centers = Object.fromEntries(AREA_KEYS.map((k, i) => [k, { x: sums[i].x / sums[i].n, y: sums[i].y / sums[i].n }])) as AreaMap['centers'];
+  // The rim area's middle sits on the hoop; its label reads better just in front of it.
+  centers.rim = { x: RIM.x, y: RIM.y + 4.2 };
+  // The corner 3 and baseline areas are narrow and side by side, so their
+  // labels are stacked: corner lower down, baseline mid-range near the baseline.
+  for (const side of ['L', 'R'] as const) {
+    centers[`corner3${side}`] = { ...centers[`corner3${side}`], y: CORNER_Y - 1.6 };
+    centers[`baseline${side}`] = { ...centers[`baseline${side}`], y: RIM.y - 1.8 };
+  }
+  return { at, centers };
+})();
+
+function paintAreas(canvas: HTMLCanvasElement, levels: Record<AreaKey, Level>) {
+  canvas.width = COLS;
+  canvas.height = ROWS;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const img = ctx.createImageData(COLS, ROWS);
+  const { at } = AREA_MAP;
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const i = at[row * COLS + col];
+      let edge = false;
+      for (let d = 1; d <= GAP && !edge; d++) {
+        if ((col + d < COLS && at[row * COLS + col + d] !== i) || (col - d >= 0 && at[row * COLS + col - d] !== i)
+          || (row + d < ROWS && at[(row + d) * COLS + col] !== i) || (row - d >= 0 && at[(row - d) * COLS + col] !== i)) edge = true;
+      }
+      if (edge) continue; // leave a gap so the card shows through
+      const level = levels[AREA_KEYS[i]];
+      const [r, g, b] = LEVELS[level].rgb;
+      img.data.set([r, g, b, level === 'few' ? 90 : 225], (row * COLS + col) * 4);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
 }
 
-function Court() {
-  // y grows down the screen, away from the basket. Arcs drawn left to right
-  // with sweep 0 bulge away from the basket; sweep 1 bulges toward it.
+function CourtLines() {
   const arc = (r: number, sweep: 0 | 1) => `A${r * S},${r * S} 0 0 ${sweep}`;
   return (
-    <g fill="none" stroke="currentColor" strokeOpacity={0.45} strokeWidth={2}>
-      <rect x={1} y={1} width={W - 2} height={H - 2} rx={8} />
-      {/* Paint and free throw circle */}
+    <g fill="none" stroke="white" strokeOpacity={0.75} strokeWidth={2} strokeLinecap="round">
       <rect x={X(17)} y={Y(BASE)} width={16 * S} height={19 * S} />
       <path d={`M${X(19)},${Y(BASE + 19)} ${arc(6, 0)} ${X(31)},${Y(BASE + 19)}`} />
-      <path d={`M${X(19)},${Y(BASE + 19)} ${arc(6, 1)} ${X(31)},${Y(BASE + 19)}`} strokeDasharray="8 8" />
-      {/* Restricted area, backboard, rim */}
-      <path d={`M${X(21)},${Y(RIM.y)} ${arc(4, 0)} ${X(29)},${Y(RIM.y)}`} />
-      <line x1={X(22)} x2={X(28)} y1={Y(BASE + 4)} y2={Y(BASE + 4)} strokeWidth={3} />
-      <circle cx={X(RIM.x)} cy={Y(RIM.y)} r={0.75 * S} />
-      {/* 3-point line */}
-      <path d={`M${X(3)},${Y(BASE)} L${X(3)},${Y(CORNER_Y)} ${arc(23.75, 0)} ${X(47)},${Y(CORNER_Y)} L${X(47)},${Y(BASE)}`} />
+      <path d={`M${X(19)},${Y(BASE + 19)} ${arc(6, 1)} ${X(31)},${Y(BASE + 19)}`} strokeDasharray="5 6" />
+      <path d={`M${X(3)},${Y(BASE)} L${X(3)},${Y(CORNER_Y)} ${arc(23.75, 0)} ${X(47)},${Y(CORNER_Y)} L${X(47)},${Y(BASE)}`} strokeWidth={3} />
+      <line x1={X(22)} x2={X(28)} y1={Y(BASE + 4)} y2={Y(BASE + 4)} strokeWidth={3} strokeOpacity={0.9} />
+      <circle cx={X(RIM.x)} cy={Y(RIM.y)} r={0.75 * S} strokeWidth={2.5} strokeOpacity={0.9} />
     </g>
   );
 }
 
-function pct(made: number, att: number) {
-  return att ? `${((made / att) * 100).toFixed(1)}%` : '—';
-}
+const pct = (made: number, att: number) => (att ? `${((made / att) * 100).toFixed(1)}%` : '—');
 
 export function ShotChart({ athleteId, name }: { athleteId: string; name: string }) {
   const [state, setState] = useState<{ id: string; data: PlayerShots | null } | null>(null);
-  const [view, setView] = useState<'heat' | 'dots'>('heat');
+  const [view, setView] = useState<'zones' | 'dots'>('zones');
+  const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     let current = true;
@@ -108,12 +125,27 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
 
   const data = state?.id === athleteId ? state.data : undefined;
   const onCourt = useMemo(() => (data?.shots ?? []).filter(s => s.y <= TOP - 0.5), [data]);
-  const hexes = useMemo(() => buildHexes(onCourt), [onCourt]);
   const zones = useMemo(() => {
     const totals = Object.fromEntries(ZONES.map(z => [z.key, { fgm: 0, fga: 0 }])) as Record<ZoneKey, { fgm: number; fga: number }>;
     for (const s of data?.shots ?? []) { const t = totals[zoneOf(s)]; t.fga++; if (s.made) t.fgm++; }
     return totals;
   }, [data]);
+  const areas = useMemo(() => {
+    const totals = Object.fromEntries(AREA_KEYS.map(k => [k, { fgm: 0, fga: 0 }])) as Record<AreaKey, { fgm: number; fga: number }>;
+    for (const s of data?.shots ?? []) { const t = totals[areaOf(s.x, s.y, s.three)]; t.fga++; if (s.made) t.fgm++; }
+    return totals;
+  }, [data]);
+  const levels = useMemo(
+    () => Object.fromEntries(AREA_KEYS.map(k => [k, levelOf(areas[k].fgm, areas[k].fga, LEAGUE_AREAS[k])])) as Record<AreaKey, Level>,
+    [areas],
+  );
+
+  useEffect(() => {
+    if (!canvas.current || !data?.shots.length) return;
+    // "Every shot" keeps the area outlines but greys them out so the dots stand out.
+    const shown = view === 'zones' ? levels : Object.fromEntries(AREA_KEYS.map(k => [k, 'few'])) as Record<AreaKey, Level>;
+    paintAreas(canvas.current, shown);
+  }, [view, levels, data]);
 
   if (data === undefined) return <Loading label="Loading shot chart..." />;
   if (data === null) return <Empty>The shot chart couldn't be loaded. Please try again soon.</Empty>;
@@ -121,7 +153,6 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
 
   const total = data.shots.length;
   const made = data.shots.filter(s => s.made).length;
-  const most = Math.max(...hexes.map(h => h.attempts));
   const offChart = total - onCourt.length;
 
   return (
@@ -130,17 +161,17 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
         <div className="flex flex-col gap-1">
           <h2 className="text-xl font-bold">Shot Chart</h2>
           <p className="text-sm text-muted-foreground">
-            {total} shots · {made} made ({pct(made, total)}) · {data.games} {data.games === 1 ? 'game' : 'games'} this regular season
+            <span className="font-semibold text-foreground tabular-nums">{pct(made, total)}</span> FG · {made} of {total} made · {data.games} {data.games === 1 ? 'game' : 'games'}
           </p>
         </div>
-        <div className="flex rounded-full border p-1 text-sm" role="group" aria-label="Shot chart view">
-          {([['heat', 'Heatmap'], ['dots', 'Makes & misses']] as const).map(([v, label]) => (
+        <div className="flex rounded-full border bg-card p-1 text-sm" role="group" aria-label="Shot chart view">
+          {([['zones', 'Zones'], ['dots', 'Every shot']] as const).map(([v, label]) => (
             <button
               key={v}
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className={`rounded-full px-3 py-1 font-medium transition-colors ${view === v ? 'bg-brand text-white' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`rounded-full px-3.5 py-1 font-medium transition-colors ${view === v ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'}`}
             >
               {label}
             </button>
@@ -148,89 +179,93 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[560px]">
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          className="block h-auto w-full rounded-xl border bg-card text-muted-foreground"
-          role="img"
-          aria-label={`${name}'s shot chart: ${total} shots this season. The zone table below lists the numbers.`}
-        >
-          <Court />
-          {view === 'heat'
-            ? hexes.map(h => (
-                <path
-                  key={`${h.x},${h.y}`}
-                  d={hexPath(h.x, h.y, HEX * 0.96 * Math.max(0.45, Math.sqrt(Math.min(1, h.attempts / Math.max(2, most * 0.5)))))}
-                  fill={BUCKETS[bucket(h.diff)].color}
-                  fillOpacity={0.92}
-                />
-              ))
-            : onCourt.map((s, i) => s.made ? (
-                <circle key={i} cx={X(s.x)} cy={Y(s.y)} r={5} fill="var(--brand-text)" fillOpacity={0.8} />
-              ) : (
-                <path key={i} d={`M${X(s.x) - 4},${Y(s.y) - 4}l8,8m0,-8l-8,8`} stroke="oklch(0.62 0.21 30)" strokeWidth={2.2} strokeOpacity={0.75} />
-              ))}
-        </svg>
+      <div className="mx-auto flex w-full max-w-[560px] flex-col gap-4">
+        <div className="relative overflow-hidden rounded-2xl border bg-card shadow-sm" style={{ aspectRatio: `${W} / ${H}` }}>
+          <canvas ref={canvas} className="absolute inset-0 size-full" aria-hidden="true" />
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            className="absolute inset-0 size-full"
+            role="img"
+            aria-label={`${name}'s shot chart: ${total} shots this season, ${made} made. The zone breakdown below lists the numbers.`}
+          >
+            <CourtLines />
+            {view === 'zones' ? AREA_KEYS.map(k => {
+              const { fgm, fga } = areas[k];
+              const c = AREA_MAP.centers[k];
+              const w = 66, h = 42;
+              const cx = Math.min(W - w / 2 - 4, Math.max(w / 2 + 4, X(c.x)));
+              const cy = Math.min(H - h / 2 - 4, Math.max(h / 2 + 4, Y(c.y)));
+              return (
+                <g key={k} transform={`translate(${cx},${cy})`}>
+                  <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill="rgb(15 17 21 / 0.62)" />
+                  <text y={-3} textAnchor="middle" fontSize={15} fontWeight={700} fill="white" style={{ fontVariantNumeric: 'tabular-nums' }}>{fgm}/{fga}</text>
+                  <text y={14} textAnchor="middle" fontSize={13} fill="white" fillOpacity={0.85} style={{ fontVariantNumeric: 'tabular-nums' }}>{pct(fgm, fga)}</text>
+                </g>
+              );
+            }) : onCourt.map((s, i) => s.made ? (
+              <circle key={i} cx={X(s.x)} cy={Y(s.y)} r={4.5} fill="rgb(46 178 116)" stroke="white" strokeWidth={1.2} />
+            ) : (
+              <path key={i} d={`M${X(s.x) - 3.5},${Y(s.y) - 3.5}l7,7m0,-7l-7,7`} stroke="rgb(239 96 86)" strokeWidth={2.2} strokeLinecap="round" />
+            ))}
+          </svg>
+        </div>
 
-        {view === 'heat' ? (
-          <div className="mt-3 flex flex-col items-center gap-2 text-xs text-muted-foreground">
-            <div className="flex flex-wrap justify-center gap-x-3 gap-y-1">
-              {BUCKETS.map(b => (
-                <span key={b.label} className="inline-flex items-center gap-1.5">
-                  <span className="size-3 rounded-sm" style={{ background: b.color }} aria-hidden="true" />
-                  {b.label}
-                </span>
-              ))}
-            </div>
-            <p className="text-balance text-center">
-              Bigger hexagons mean more shots from that spot. Color compares shooting near each spot with the league average there.
-            </p>
+        {view === 'zones' ? (
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+            {(Object.keys(LEVELS) as Level[]).map(l => (
+              <span key={l} className="inline-flex items-center gap-1.5">
+                <span className="size-3 rounded-[4px]" style={{ background: css(LEVELS[l].rgb, l === 'few' ? 0.4 : 0.9) }} aria-hidden="true" />
+                {LEVELS[l].label}
+              </span>
+            ))}
           </div>
         ) : (
-          <div className="mt-3 flex justify-center gap-4 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: 'var(--brand-text)' }} aria-hidden="true" />Made</span>
-            <span className="inline-flex items-center gap-1.5"><span className="font-bold" style={{ color: 'oklch(0.62 0.21 30)' }} aria-hidden="true">×</span>Missed</span>
+          <div className="flex justify-center gap-5 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: 'rgb(46 178 116)' }} aria-hidden="true" />Made</span>
+            <span className="inline-flex items-center gap-1.5"><span className="font-bold" style={{ color: 'rgb(239 96 86)' }} aria-hidden="true">×</span>Missed</span>
           </div>
         )}
       </div>
 
-      <div className="overflow-x-auto rounded-xl border">
-        <table className="w-full border-collapse text-xs sm:text-sm" aria-label="Shooting by zone">
-          <thead>
-            <tr className="border-b text-xs text-muted-foreground">
-              <th scope="col" className="px-3 py-2.5 text-left font-medium">Zone</th>
-              <th scope="col" className="whitespace-nowrap px-3 py-2.5 text-right font-medium">FGM-FGA</th>
-              <th scope="col" className="px-3 py-2.5 text-right font-medium">FG%</th>
-              <th scope="col" className="px-3 py-2.5 text-right font-medium">League</th>
-              <th scope="col" className="hidden px-3 py-2.5 text-right font-medium sm:table-cell">Share of shots</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ZONES.map(z => {
-              const t = zones[z.key];
-              const diff = t.fga ? t.fgm / t.fga - LEAGUE.pct[z.key] : 0;
-              return (
-                <tr key={z.key} className="border-b last:border-0">
-                  <th scope="row" className="px-3 py-2.5 text-left font-medium">
-                    <span className="inline-flex items-center gap-2">
-                      <span className="size-2.5 shrink-0 rounded-sm" style={{ background: t.fga >= 10 ? BUCKETS[bucket(diff)].color : 'transparent', border: '1px solid var(--border)' }} aria-hidden="true" />
-                      {z.label}
-                    </span>
-                  </th>
-                  <td className="whitespace-nowrap px-3 py-2.5 text-right tabular-nums">{t.fgm}-{t.fga}</td>
-                  <td className="px-3 py-2.5 text-right font-semibold tabular-nums">{pct(t.fgm, t.fga)}</td>
-                  <td className="px-3 py-2.5 text-right tabular-nums text-muted-foreground">{(LEAGUE.pct[z.key] * 100).toFixed(1)}%</td>
-                  <td className="hidden px-3 py-2.5 text-right tabular-nums text-muted-foreground sm:table-cell">{pct(t.fga, total)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Shooting by zone">
+        {ZONES.map(z => {
+          const t = zones[z.key];
+          const league = LEAGUE.pct[z.key];
+          const diff = t.fga ? t.fgm / t.fga - league : 0;
+          const level = levelOf(t.fgm, t.fga, league);
+          const share = t.fga / total;
+          return (
+            <li key={z.key} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-muted-foreground">{z.label}</span>
+                {level !== 'few' && (
+                  <span className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white" style={{ background: css(LEVELS[level].rgb) }}>
+                    {diff >= 0 ? '+' : '−'}{Math.abs(diff * 100).toFixed(1)}
+                  </span>
+                )}
+              </div>
+              <div>
+                <div className="font-display text-2xl font-semibold leading-none tabular-nums">{pct(t.fgm, t.fga)}</div>
+                <div className="mt-1.5 text-[11px] tabular-nums text-muted-foreground">
+                  {t.fgm}/{t.fga} · League {(league * 100).toFixed(1)}%
+                </div>
+              </div>
+              <div className="flex flex-col gap-1">
+                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                  <div className="h-full rounded-full" style={{ width: `${share * 100}%`, background: 'color-mix(in oklch, var(--foreground) 65%, transparent)' }} />
+                </div>
+                <span className="text-[11px] tabular-nums text-muted-foreground">{(share * 100).toFixed(0)}% of shots</span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
 
       <p className="text-xs text-muted-foreground">
+        Each area is compared with the league average from the same area; within {BAND * 100} points counts as average.
+        Badges show FG% points above or below the league in each zone.
         Shot locations from ESPN play-by-play, rounded to the nearest foot. League averages from {LEAGUE.games} games through {LEAGUE.updated}.
-        {offChart > 0 && ` ${offChart} ${offChart === 1 ? 'shot' : 'shots'} from too far out to fit on the court ${offChart === 1 ? "isn't" : "aren't"} drawn on the court but ${offChart === 1 ? 'is' : 'are'} in the table.`}
+        {offChart > 0 && ` ${offChart} ${offChart === 1 ? 'shot' : 'shots'} from too far out to fit on the court ${offChart === 1 ? "isn't" : "aren't"} drawn but ${offChart === 1 ? 'is' : 'are'} counted.`}
         {data.missingGames > 0 && ` ${data.missingGames} ${data.missingGames === 1 ? 'game' : 'games'} couldn't be loaded and ${data.missingGames === 1 ? 'is' : 'are'} left out.`}
       </p>
     </section>

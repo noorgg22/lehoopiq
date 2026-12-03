@@ -18,10 +18,10 @@ export type ZoneKey = 'restricted' | 'paint' | 'midRange' | 'corner3' | 'aboveBr
 
 export const ZONES: { key: ZoneKey; label: string }[] = [
   { key: 'restricted', label: 'At the rim' },
-  { key: 'paint', label: 'Paint (not at rim)' },
+  { key: 'paint', label: 'In the paint' },
   { key: 'midRange', label: 'Mid-range' },
   { key: 'corner3', label: 'Corner 3' },
-  { key: 'aboveBreak3', label: 'Above-the-break 3' },
+  { key: 'aboveBreak3', label: 'Above-break 3' },
 ];
 
 /** Same rules as scripts/update-shot-zones.mjs. */
@@ -81,3 +81,36 @@ export async function fetchPlayerShots(athleteId: string): Promise<PlayerShots> 
   }));
   return { shots, games, missingGames };
 }
+
+/* ---- 14 court areas, by distance and angle, for the zone chart ---- */
+
+export type AreaKey =
+  | 'rim' | 'shortL' | 'shortC' | 'shortR'
+  | 'baselineL' | 'longL' | 'longC' | 'longR' | 'baselineR'
+  | 'corner3L' | 'three3L' | 'three3C' | 'three3R' | 'corner3R';
+
+export const AREA_KEYS: AreaKey[] = [
+  'rim', 'shortL', 'shortC', 'shortR', 'baselineL', 'longL', 'longC', 'longR', 'baselineR',
+  'corner3L', 'three3L', 'three3C', 'three3R', 'corner3R',
+];
+
+/** Same rules as scripts/update-shot-zones.mjs. `three` comes from the play itself. */
+export function areaOf(x: number, y: number, three: boolean): AreaKey {
+  const dx = x - RIM.x, dy = y - RIM.y;
+  const angle = (Math.atan2(dx, dy) * 180) / Math.PI; // 0 = straight out from the rim
+  const side = dx < 0 ? 'L' : 'R';
+  if (three) {
+    if (y < 9.5 && Math.abs(dx) >= 20) return `corner3${side}`;
+    return Math.abs(angle) <= 22.5 ? 'three3C' : `three3${side}`;
+  }
+  const d = Math.hypot(dx, dy);
+  if (d < 8) return 'rim';
+  if (d < 16) return Math.abs(angle) <= 35 ? 'shortC' : `short${side}`;
+  if (Math.abs(angle) > 67.5) return `baseline${side}`;
+  return Math.abs(angle) <= 22.5 ? 'longC' : `long${side}`;
+}
+
+/** League-wide field goal percentage in each area this season. */
+export const LEAGUE_AREAS = Object.fromEntries(
+  Object.entries(zoneData.areas).map(([k, a]) => [k, a.fga ? a.fgm / a.fga : 0]),
+) as Record<AreaKey, number>;
