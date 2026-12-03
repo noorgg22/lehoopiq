@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ShotChart } from './components/ShotChart';
 import { BackButton, Bar, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
 import honorsData from './data/honors.json';
 import {
@@ -9,7 +10,7 @@ import {
 import { MIN_MINUTES, rate, trueShooting, type Rating, type Ratings } from './ratings';
 import { getCurrentSeasonYear } from './season';
 
-type PlayerTab = 'ratings' | 'career' | 'honors';
+type PlayerTab = 'ratings' | 'shots' | 'career' | 'honors';
 
 const HONORS: Record<string, { allStar: number[]; champion: number[] }> = honorsData.players;
 
@@ -372,7 +373,7 @@ export default function PlayerProfile() {
     ? [athlete.team.name, athlete.jersey && `#${athlete.jersey}`].filter(Boolean).join(' · ')
     : 'Not on an active NBA roster';
   const tabs: { value: PlayerTab; label: string }[] = [
-    ...(season ? [{ value: 'ratings' as const, label: 'Ratings' }] : []),
+    ...(season ? [{ value: 'ratings' as const, label: 'Ratings' }, { value: 'shots' as const, label: 'Shot Chart' }] : []),
     { value: 'career', label: 'Career Stats' },
     { value: 'honors', label: 'Honors' },
   ];
@@ -434,6 +435,8 @@ export default function PlayerProfile() {
         <Tabs label="Player section" tabs={tabs} value={activeTab} onChange={value => setChosen({ id: slug, tab: value })} />
 
         {activeTab === 'ratings' && ratings && <RatingsSection ratings={ratings} photo={photo} />}
+
+        {activeTab === 'shots' && <ShotChart athleteId={athlete.id} name={athlete.name} />}
 
         {activeTab === 'career' && (
           <section className="flex flex-col gap-6">
