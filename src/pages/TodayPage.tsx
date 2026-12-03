@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronRight, Play } from 'lucide-react';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
+import { TikTokFeed } from '../components/TikTokFeed';
 import { Bar, BlurFade, Card, Empty, Loading, Photo, PillHeading } from '../components/kit';
 import { getCurrentSeasonLabel } from '../season';
 import { fetchStandings, type StandingsRow } from '../parseStandings';
@@ -222,7 +223,7 @@ export default function TodayPage() {
       </BlurFade>
 
       <BlurFade delay={DELAY * 3.5}>
-        <section className="relative mt-4 rounded-xl border px-6 py-12">
+        <section className="relative mt-4 rounded-xl border px-4 py-12 sm:px-6">
           <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border bg-brand px-4 py-1 text-sm font-medium text-white">
             Daily Videos
           </span>
@@ -234,6 +235,7 @@ export default function TodayPage() {
             <p className="max-w-md text-balance text-muted-foreground">
               New NBA videos every day from LeHoopIQ.
             </p>
+            <TikTokFeed username="lehoopiq" ready={!loading} />
             <a
               href={TIKTOK_URL}
               target="_blank"
