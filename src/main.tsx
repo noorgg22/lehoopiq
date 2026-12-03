@@ -11,6 +11,7 @@ import TeamsPage from './pages/TeamsPage';
 import TeamPage from './TeamPage';
 import PlayerProfile from './PlayerProfile';
 import ComparePage from './pages/ComparePage';
+import GamePage from './pages/GamePage';
 import ShamelessMeter from './ShamelessMeter';
 
 createRoot(document.getElementById('root')!).render(
@@ -26,6 +27,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="players" element={<Navigate to="/leaders" replace />} />
           <Route path="players/:slug" element={<PlayerProfile />} />
           <Route path="compare/:matchup" element={<ComparePage />} />
+          <Route path="games/:id" element={<GamePage />} />
           <Route path="shameless-meter" element={<ShamelessMeter />} />
         </Route>
       </Routes>

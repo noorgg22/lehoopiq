@@ -1,0 +1,436 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { BackButton, Bar, BlurFade, Card, Empty, Loading, PillHeading, Photo } from '../components/kit';
+import { fetchTeamForm, impliedHomeChance, MODEL, predictGame, toHalf, type Prediction } from '../model';
+import { teamByAbbr } from '../teams';
+
+const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
+
+// ---------- ESPN game summary (only the parts used here) ----------
+
+interface Team { id: string; abbreviation: string; displayName: string; shortDisplayName?: string; name?: string; logo?: string; logos?: { href: string }[] }
+interface Summary {
+  header?: {
+    competitions?: {
+      date: string;
+      neutralSite?: boolean;
+      status: { type: { state: 'pre' | 'in' | 'post'; shortDetail: string; detail: string } };
+      competitors: { homeAway: 'home' | 'away'; score?: string; team: Team; record?: { type: string; summary: string }[] }[];
+      broadcasts?: { media?: { shortName?: string } }[];
+    }[];
+  };
+  gameInfo?: { venue?: { fullName?: string; address?: { city?: string; state?: string } } };
+  pickcenter?: {
+    provider?: { name?: string };
+    details?: string;
+    spread?: number;
+    overUnder?: number;
+    homeTeamOdds?: { moneyLine?: number };
+    awayTeamOdds?: { moneyLine?: number };
+  }[];
+  predictor?: { homeTeam?: { gameProjection?: string }; awayTeam?: { gameProjection?: string } };
+  boxscore?: { teams?: { team: { id: string }; statistics: { name: string; displayValue: string; label: string }[] }[] };
+  lastFiveGames?: { team: { id: string }; events: { id: string; atVs: string; gameDate: string; score: string; gameResult: string; opponent: { abbreviation: string } }[] }[];
+  injuries?: { team: { id: string }; injuries: { status: string; athlete: { id: string; displayName: string; position?: { abbreviation?: string } }; details?: { type?: string; detail?: string; returnDate?: string } }[] }[];
+  leaders?: { team: { id: string }; leaders: { displayName: string; leaders: { displayValue: string; athlete?: { id: string; displayName: string; headshot?: { href?: string } } }[] }[] }[];
+  seasonseries?: { title?: string; summary?: string; seriesScore?: string; events?: { id: string; date: string; statusType?: { completed?: boolean }; competitors: { homeAway: string; score?: string; team: { abbreviation: string } }[] }[] }[];
+}
+
+// ---------- Small pieces ----------
+
+const sign = (x: number) => (x > 0 ? `+${x}` : `${x}`);
+const pct = (x: number | null) => (x === null ? '—' : `${Math.round(x * 100)}%`);
+
+/** "MIA -10.5" style line from a home-team margin. */
+function spreadText(homeMargin: number, home: Team, away: Team): string {
+  const m = toHalf(homeMargin);
+  if (m === 0) return 'Pick’em';
+  return m > 0 ? `${home.abbreviation} -${m}` : `${away.abbreviation} -${-m}`;
+}
+
+function Section({ title, children, note }: { title: string; children: ReactNode; note?: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-xl font-bold">{title}</h2>
+        {note && <p className="text-sm text-muted-foreground">{note}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function TeamHeader({ team, record, score, side }: { team: Team; record?: string; score?: string; side: string }) {
+  const local = teamByAbbr(team.abbreviation);
+  const logo = team.logo ?? team.logos?.[0]?.href;
+  return (
+    <div className="flex min-w-0 flex-col items-center gap-3 text-center">
+      {logo && <img src={logo} alt="" className="size-16 object-contain sm:size-20" />}
+      <div className="flex flex-col gap-1">
+        {local ? (
+          <Link to={`/teams/${local.abbr.toLowerCase()}`} className="font-display text-lg font-semibold leading-tight hover:underline sm:text-xl">{team.displayName}</Link>
+        ) : (
+          <span className="font-display text-lg font-semibold leading-tight sm:text-xl">{team.displayName}</span>
+        )}
+        <span className="text-xs text-muted-foreground">{[side, record].filter(Boolean).join(' · ')}</span>
+      </div>
+      {score !== undefined && <span className="font-display text-4xl font-semibold tabular-nums">{score}</span>}
+    </div>
+  );
+}
+
+// ---------- Page ----------
+
+interface Loaded {
+  id: string;
+  summary: Summary | null;
+  prediction: Prediction | null;
+}
+
+export default function GamePage() {
+  const { id = '' } = useParams<{ id: string }>();
+  const [data, setData] = useState<Loaded | null>(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    let current = true;
+    (async () => {
+      const summary = await fetch(`${SITE}/summary?event=${encodeURIComponent(id)}`, { signal: AbortSignal.timeout(15000) })
+        .then(r => (r.ok ? (r.json() as Promise<Summary>) : null))
+        .catch(() => null);
+      let prediction: Prediction | null = null;
+      const comp = summary?.header?.competitions?.[0];
+      // Our line is only made before tip-off, so a game's own result is never part of it.
+      if (comp && comp.status.type.state === 'pre') {
+        const form = await fetchTeamForm().catch(() => null);
+        const home = comp.competitors.find(c => c.homeAway === 'home');
+        const away = comp.competitors.find(c => c.homeAway === 'away');
+        const h = form?.get(String(home?.team.id)), a = form?.get(String(away?.team.id));
+        if (form && h && a) prediction = predictGame(h, a, Boolean(comp.neutralSite), [...form.values()]);
+      }
+      if (current) setData({ id, summary, prediction });
+    })();
+    return () => { current = false; };
+  }, [id]);
+
+  if (!data || data.id !== id) {
+    return <div className="flex flex-col gap-8"><BackButton /><Loading label="Loading game analysis..." /></div>;
+  }
+  const comp = data.summary?.header?.competitions?.[0];
+  if (!data.summary || !comp) {
+    return <div className="flex flex-col gap-8"><BackButton /><Empty>This game couldn't be loaded. Please try again soon.</Empty></div>;
+  }
+
+  const s = data.summary;
+  const home = comp.competitors.find(c => c.homeAway === 'home')!;
+  const away = comp.competitors.find(c => c.homeAway === 'away')!;
+  const state = comp.status.type.state;
+  const line = s.pickcenter?.find(p => typeof p.spread === 'number');
+  const vegasMargin = line?.spread !== undefined ? -line.spread : null; // ESPN spreads are from the home team's side
+  const vegasChance = impliedHomeChance(line?.homeTeamOdds?.moneyLine, line?.awayTeamOdds?.moneyLine);
+  const espnChance = s.predictor?.homeTeam?.gameProjection ? Number(s.predictor.homeTeam.gameProjection) / 100 : null;
+  const p = data.prediction;
+  const record = (c: typeof home, type: string) => c.record?.find(r => r.type === type)?.summary;
+  const when = new Date(comp.date).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  const tv = comp.broadcasts?.map(b => b.media?.shortName).filter(Boolean).join(', ');
+  const venue = s.gameInfo?.venue;
+  const provider = line?.provider?.name ?? 'Vegas';
+  const t = MODEL.test;
+  const formatDate = (d: string) => new Date(`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+  const teamStats = (teamId: string) => new Map(s.boxscore?.teams?.find(x => String(x.team.id) === String(teamId))?.statistics.map(x => [x.name, x.displayValue]) ?? []);
+  const hs = teamStats(home.team.id), as = teamStats(away.team.id);
+  const COMPARE = [
+    { key: 'avgPoints', label: 'Points per game', higher: true },
+    { key: 'avgPointsAgainst', label: 'Points allowed', higher: false },
+    { key: 'fieldGoalPct', label: 'Field goal %', higher: true },
+    { key: 'threePointFieldGoalPct', label: '3-point %', higher: true },
+    { key: 'avgRebounds', label: 'Rebounds', higher: true },
+    { key: 'avgAssists', label: 'Assists', higher: true },
+    { key: 'avgSteals', label: 'Steals', higher: true },
+    { key: 'avgBlocks', label: 'Blocks', higher: true },
+    { key: 'avgTotalTurnovers', label: 'Turnovers', higher: false },
+  ].filter(c => hs.has(c.key) && as.has(c.key));
+
+  const diffText = p && vegasMargin !== null
+    ? (() => {
+        const d = toHalf(p.margin) - vegasMargin;
+        if (Math.abs(d) < 0.5) return `Our line matches ${provider}.`;
+        const fav = vegasMargin >= 0 ? home.team : away.team;
+        const leanHome = d > 0;
+        return `We're ${Math.abs(d)} ${Math.abs(d) === 1 ? 'point' : 'points'} ${leanHome === (fav === home.team) ? 'higher' : 'lower'} on ${fav.shortDisplayName ?? fav.abbreviation} than ${provider}.`;
+      })()
+    : null;
+
+  return (
+    <div className="flex flex-col gap-14">
+      <BackButton />
+
+      <BlurFade className="flex flex-col gap-6">
+        <p className="text-center text-sm text-muted-foreground">
+          {state === 'pre' ? when : comp.status.type.detail}
+          {venue?.fullName && ` · ${venue.fullName}`}
+          {tv && ` · ${tv}`}
+        </p>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-4">
+          <TeamHeader team={away.team} record={record(away, 'total')} score={state === 'pre' ? undefined : away.score} side="Away" />
+          <span className="mt-6 font-display font-semibold text-muted-foreground">{comp.neutralSite ? 'vs' : '@'}</span>
+          <TeamHeader team={home.team} record={record(home, 'total')} score={state === 'pre' ? undefined : home.score} side={comp.neutralSite ? 'Neutral site' : 'Home'} />
+        </div>
+      </BlurFade>
+
+      <BlurFade delay={0.06}>
+        <section className="flex flex-col gap-8">
+          <PillHeading pill="LeHoopIQ Line" title={`Our line vs ${provider}`} subtitle={state === 'pre' ? diffText ?? undefined : 'Our line is only made before tip-off.'} />
+          {line || p ? (
+            <Card className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-muted text-xs text-muted-foreground">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 text-left font-medium sm:px-6"> </th>
+                    <th scope="col" className="px-4 py-3 text-right font-medium">LeHoopIQ</th>
+                    <th scope="col" className="px-4 py-3 text-right font-medium sm:pr-6">{provider}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  <tr>
+                    <th scope="row" className="px-4 py-4 text-left font-medium sm:px-6">Spread</th>
+                    <td className="px-4 py-4 text-right font-display text-lg font-semibold tabular-nums text-brand-text">{p ? spreadText(p.margin, home.team, away.team) : '—'}</td>
+                    <td className="px-4 py-4 text-right font-display text-lg font-semibold tabular-nums sm:pr-6">{line?.details ?? '—'}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-4 text-left font-medium sm:px-6">Total points</th>
+                    <td className="px-4 py-4 text-right font-display text-lg font-semibold tabular-nums text-brand-text">{p ? toHalf(p.total) : '—'}</td>
+                    <td className="px-4 py-4 text-right font-display text-lg font-semibold tabular-nums sm:pr-6">{line?.overUnder ?? '—'}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-4 text-left font-medium sm:px-6">{home.team.shortDisplayName ?? home.team.abbreviation} win chance</th>
+                    <td className="px-4 py-4 text-right font-display text-lg font-semibold tabular-nums text-brand-text">{p ? pct(p.homeWinChance) : '—'}</td>
+                    <td className="px-4 py-4 text-right font-display text-lg font-semibold tabular-nums sm:pr-6">{pct(vegasChance)}</td>
+                  </tr>
+                  {p && (
+                    <tr>
+                      <th scope="row" className="px-4 py-4 text-left font-medium sm:px-6">Projected score</th>
+                      <td colSpan={2} className="px-4 py-4 text-right tabular-nums sm:pr-6">
+                        {away.team.abbreviation} {Math.round(p.awayPoints)}, {home.team.abbreviation} {Math.round(p.homePoints)}
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </Card>
+          ) : (
+            <Empty>No line is posted for this game yet.</Empty>
+          )}
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {provider} lines and moneyline from ESPN. Their win chance is worked out from the moneylines with the sportsbook's cut removed.
+            {espnChance !== null && ` ESPN's own matchup predictor gives ${home.team.shortDisplayName ?? home.team.abbreviation} ${pct(espnChance)}.`}
+          </p>
+        </section>
+      </BlurFade>
+
+      {p && (
+        <BlurFade delay={0.1}>
+          <Section title="How we built our line" note="A simple, open model. Every number below comes from this season's results.">
+            <ol className="flex flex-col gap-4 text-sm">
+              {[
+                [`${away.team.shortDisplayName ?? away.team.abbreviation} rating`, sign(Math.round(p.awayRating * 10) / 10), 'Points scored minus allowed per game, pulled toward 0 early in the season'],
+                [`${home.team.shortDisplayName ?? home.team.abbreviation} rating`, sign(Math.round(p.homeRating * 10) / 10), 'Same, for the home team'],
+                ['Home court', sign(p.homeCourt), comp.neutralSite ? 'None at a neutral site' : 'Average home edge that tested best on earlier games'],
+                ['Projected margin', `${home.team.abbreviation} ${sign(Math.round(p.margin * 10) / 10)}`, 'Home rating minus away rating, plus home court'],
+                ['Projected total', String(Math.round(p.total * 10) / 10), `Each team's scoring against the other's defense, around the league average of ${p.leagueAverage.toFixed(1)}`],
+              ].map(([label, value, how]) => (
+                <li key={label} className="flex flex-col gap-1 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <span className="flex flex-col gap-1">
+                    <span className="font-medium">{label}</span>
+                    <span className="text-xs text-muted-foreground">{how}</span>
+                  </span>
+                  <span className="font-display text-xl font-semibold tabular-nums">{value}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              It doesn't account for injuries, rest or trades yet. {provider}'s line does, so check the injury report below.
+            </p>
+          </Section>
+        </BlurFade>
+      )}
+
+      <BlurFade delay={0.12}>
+        <Section title="Our track record" note={`Tested on ${t.games} games from ${formatDate(t.from)} to ${formatDate(t.to)}, using only games played before each one.`}>
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {[
+              ['Average miss on the final margin', `${t.marginMissOurs}`, `${t.provider} ${t.marginMissVegas}`],
+              ['Average miss on total points', `${t.totalMissOurs}`, `${t.provider} ${t.totalMissVegas}`],
+              ['Picked the winner', pct(t.winnerOurs), `${t.provider} ${pct(t.winnerVegas)}`],
+            ].map(([label, ours, theirs]) => (
+              <div key={label} className="flex flex-col gap-1 rounded-xl border bg-card p-5">
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="font-display text-2xl font-semibold tabular-nums">{ours}</dd>
+                <dd className="text-xs text-muted-foreground">{theirs}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="rounded-xl bg-muted p-5 text-sm leading-relaxed">
+            When our line and {t.provider}'s were 3+ points apart, our side covered {t.disagree3.ourSideCovered} of {t.disagree3.games} times
+            ({pct(t.disagree3.ourSideCovered / Math.max(1, t.disagree3.games))}). Bettors need about 52.4% just to break even after the sportsbook's cut,
+            so this isn't a betting edge. Treat our line as a second opinion, not a pick.
+          </p>
+        </Section>
+      </BlurFade>
+
+      {COMPARE.length > 0 && (
+        <BlurFade delay={0.14}>
+          <Section title="Team comparison" note="Season per-game averages">
+            <Card className="flex flex-col gap-5 p-5 sm:p-8">
+              <div className="grid grid-cols-[1fr_auto_1fr] text-xs font-medium text-muted-foreground">
+                <span>{away.team.abbreviation}</span><span /><span className="text-right">{home.team.abbreviation}</span>
+              </div>
+              {COMPARE.map(c => {
+                const a = parseFloat(as.get(c.key)!), h = parseFloat(hs.get(c.key)!);
+                const max = Math.max(a, h, 0.001);
+                const aBetter = c.higher ? a > h : a < h, hBetter = c.higher ? h > a : h < a;
+                return (
+                  <div key={c.key} className="flex flex-col gap-2">
+                    <div className="grid grid-cols-[1fr_auto_1fr] items-baseline">
+                      <span className={`font-display font-semibold tabular-nums ${aBetter ? 'text-brand-text' : 'text-muted-foreground'}`}>{as.get(c.key)}</span>
+                      <span className="text-xs text-muted-foreground">{c.label}</span>
+                      <span className={`text-right font-display font-semibold tabular-nums ${hBetter ? 'text-brand-text' : 'text-muted-foreground'}`}>{hs.get(c.key)}</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1">
+                      <Bar percent={(a / max) * 100} strong={aBetter} reverse />
+                      <Bar percent={(h / max) * 100} strong={hBetter} />
+                    </div>
+                  </div>
+                );
+              })}
+              <div className="grid grid-cols-[1fr_auto_1fr] gap-2 border-t pt-5 text-sm">
+                <span>{as.get('Last Ten Games') ?? '—'} · {as.get('streak') ?? '—'}</span>
+                <span className="text-xs text-muted-foreground">Last 10 · Streak</span>
+                <span className="text-right">{hs.get('Last Ten Games') ?? '—'} · {hs.get('streak') ?? '—'}</span>
+              </div>
+            </Card>
+          </Section>
+        </BlurFade>
+      )}
+
+      <BlurFade delay={0.16}>
+        <Section title="Injury report">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[away, home].map(side => {
+              const list = s.injuries?.find(x => String(x.team.id) === String(side.team.id))?.injuries ?? [];
+              return (
+                <Card key={side.team.id} className="flex flex-col gap-4 p-5">
+                  <h3 className="font-semibold">{side.team.displayName}</h3>
+                  {list.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">No injuries reported.</p>
+                  ) : (
+                    <ul className="flex flex-col gap-3">
+                      {list.map(i => (
+                        <li key={i.athlete.id} className="flex items-start justify-between gap-3 text-sm">
+                          <span className="flex flex-col">
+                            <Link to={`/players/${i.athlete.id}`} className="font-medium hover:underline">{i.athlete.displayName}</Link>
+                            <span className="text-xs text-muted-foreground">{[i.details?.type, i.details?.detail].filter(Boolean).join(', ')}</span>
+                          </span>
+                          <span className={`shrink-0 rounded-md border px-2 py-0.5 text-xs font-medium ${/out|suspension/i.test(i.status) ? 'text-danger' : 'text-gold'}`}>{i.status}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Card>
+              );
+            })}
+          </div>
+        </Section>
+      </BlurFade>
+
+      {s.leaders?.length ? (
+        <BlurFade delay={0.18}>
+          <Section title="Team leaders" note="Season per-game leaders">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {[away, home].map(side => {
+                const cats = s.leaders?.find(x => String(x.team.id) === String(side.team.id))?.leaders ?? [];
+                return (
+                  <Card key={side.team.id} className="flex flex-col gap-4 p-5">
+                    <h3 className="font-semibold">{side.team.displayName}</h3>
+                    <ul className="flex flex-col gap-3">
+                      {cats.map(c => {
+                        const top = c.leaders[0];
+                        if (!top?.athlete) return null;
+                        return (
+                          <li key={c.displayName}>
+                            <Link to={`/players/${top.athlete.id}`} className="flex items-center gap-3 text-sm">
+                              <Photo sources={[top.athlete.headshot?.href, `https://a.espncdn.com/i/headshots/nba/players/full/${top.athlete.id}.png`]} alt="" className="size-10 rounded-full" />
+                              <span className="flex min-w-0 flex-1 flex-col">
+                                <span className="truncate font-medium hover:underline">{top.athlete.displayName}</span>
+                                <span className="text-xs text-muted-foreground">{c.displayName}</span>
+                              </span>
+                              <span className="font-display text-lg font-semibold tabular-nums">{top.displayValue}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </Card>
+                );
+              })}
+            </div>
+          </Section>
+        </BlurFade>
+      ) : null}
+
+      <BlurFade delay={0.2}>
+        <Section title="Last five games">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[away, home].map(side => {
+              const games = s.lastFiveGames?.find(x => String(x.team.id) === String(side.team.id))?.events ?? [];
+              return (
+                <Card key={side.team.id} className="flex flex-col gap-4 p-5">
+                  <h3 className="font-semibold">{side.team.displayName}</h3>
+                  {games.length === 0 ? <p className="text-sm text-muted-foreground">No recent games.</p> : (
+                    <ul className="flex flex-col gap-2 text-sm">
+                      {[...games].reverse().map(g => (
+                        <li key={g.id}>
+                          <Link to={`/games/${g.id}`} className="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted">
+                            <span className="text-muted-foreground">{new Date(g.gameDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                            <span className="flex-1">{g.atVs} {g.opponent.abbreviation}</span>
+                            <span className={`font-semibold ${g.gameResult === 'W' ? 'text-brand-text' : 'text-danger'}`}>{g.gameResult}</span>
+                            <span className="w-16 text-right tabular-nums">{g.score}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Card>
+              );
+            })}
+          </div>
+        </Section>
+      </BlurFade>
+
+      {s.seasonseries?.[0]?.events?.length ? (
+        <BlurFade delay={0.22}>
+          <Section title="Season series" note={s.seasonseries[0].summary || undefined}>
+            <Card className="divide-y">
+              {s.seasonseries[0].events.map(e => {
+                const h = e.competitors.find(c => c.homeAway === 'home'), a = e.competitors.find(c => c.homeAway === 'away');
+                return (
+                  <Link key={e.id} to={`/games/${e.id}`} className="flex items-center justify-between gap-3 px-5 py-3 text-sm transition-colors hover:bg-muted">
+                    <span className="text-muted-foreground">{new Date(e.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                    <span className="flex-1 text-center">{a?.team.abbreviation} @ {h?.team.abbreviation}</span>
+                    <span className="tabular-nums">{e.statusType?.completed ? `${a?.score}-${h?.score}` : 'Upcoming'}</span>
+                  </Link>
+                );
+              })}
+            </Card>
+          </Section>
+        </BlurFade>
+      ) : null}
+
+      <p className="rounded-xl border p-5 text-center text-xs leading-relaxed text-muted-foreground">
+        For information and entertainment only. This isn't betting advice. If you bet, you must be of legal age where you live.
+        If gambling is causing problems for you or someone you know, call or text 1-800-GAMBLER.
+      </p>
+    </div>
+  );
+}

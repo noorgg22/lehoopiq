@@ -1,0 +1,24 @@
+{
+ "updated": "2026-12-03",
+ "settings": {
+  "hca": 1.5,
+  "k": 5,
+  "sigma": 15.6
+ },
+ "test": {
+  "from": "20261115",
+  "to": "20261202",
+  "games": 134,
+  "provider": "DraftKings",
+  "marginMissOurs": 10.13,
+  "marginMissVegas": 9.99,
+  "totalMissOurs": 15.84,
+  "totalMissVegas": 14.5,
+  "winnerOurs": 0.619,
+  "winnerVegas": 0.59,
+  "disagree3": {
+   "games": 61,
+   "ourSideCovered": 32
+  }
+ }
+}

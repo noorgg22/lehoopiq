@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
 import { Bar, BlurFade, Card, Empty, Loading, Photo, PillHeading } from '../components/kit';
@@ -9,7 +9,7 @@ import { fetchStandings, type StandingsRow } from '../parseStandings';
 
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
 
-interface Game    { id: string; home: { name: string; logo: string }; away: { name: string; logo: string }; homeScore: number; awayScore: number; status: string; period: number; clock: string; }
+interface Game    { id: string; home: { name: string; logo: string }; away: { name: string; logo: string }; homeScore: number; awayScore: number; status: string; period: number; clock: string; line: string | null; total: number | null; }
 interface TopScorer { name: string; team: string; points: number; headshot: string; }
 
 const DELAY = 0.04;
@@ -24,7 +24,10 @@ function ScoreCard({ game }: { game: Game }) {
   ];
 
   return (
-    <Card className="flex flex-col gap-4 p-5">
+    <Link
+      to={`/games/${game.id}`}
+      className="flex h-full flex-col gap-4 rounded-xl border bg-card p-5 transition-all duration-200 hover:ring-2 hover:ring-border"
+    >
       <div className={`flex items-center gap-2 text-xs font-medium ${isLive ? 'text-danger' : 'text-muted-foreground'}`}>
         {isLive && <span aria-hidden="true" className="size-2 rounded-full bg-danger" style={{ animation: 'pulse 1.4s ease-in-out infinite' }} />}
         {isLive ? `Live · ${game.status}` : game.status}
@@ -42,7 +45,11 @@ function ScoreCard({ game }: { game: Game }) {
           </div>
         ))}
       </div>
-    </Card>
+      <div className="mt-auto flex items-center justify-between gap-3 border-t pt-3 text-xs text-muted-foreground">
+        <span>{game.line ? `${game.line}${game.total ? ` · O/U ${game.total}` : ''}` : 'No line yet'}</span>
+        <span className="flex items-center gap-1 font-medium text-foreground">Our line &amp; analysis <ChevronRight className="size-3.5" aria-hidden="true" /></span>
+      </div>
+    </Link>
   );
 }
 
@@ -105,6 +112,8 @@ export default function TodayPage() {
             : status?.type?.shortDetail || '',
           period: status?.period || 0,
           clock:  status?.displayClock || '',
+          line:   comp?.odds?.[0]?.details ?? null,
+          total:  comp?.odds?.[0]?.overUnder ?? null,
         };
       }));
 
