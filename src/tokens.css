@@ -1,24 +1,35 @@
-/* ── LeHoopIQ Design Tokens ──────────────────────────────────────────
-   Every color, radius and spacing value lives here.
-   No hex values anywhere else in the codebase.
-   ──────────────────────────────────────────────────────────────────── */
+/* LeHoopIQ design tokens. The neutral palette matches Gui's portfolio.
+   Light is the default; the .dark class on <html> switches themes. */
 
 :root {
-  /* Surfaces */
-  --ink:      #0E0F12;
-  --court:    #16181D;
-  --line:     #2A2D35;
+  color-scheme: light;
 
-  /* Text */
-  --chalk:    #F2EFE8;
-  --chalk-2:  #A7A39A;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.556 0 0);
 
-  /* Accent */
-  --heat:     #E5322D;
-  --gold:     #F2B33D;
-  --cool:     #4DA3FF;
+  /* --brand is a fill for white text; --brand-text is for text and bars */
+  --brand: #0B7A57;
+  --brand-hover: #096B4B;
+  --brand-text: #0B7A57;
+  --gold: #8F6200;
+  --cool: #1D65C1;
+  --danger: #C4261D;
 
-  /* Spacing scale (8px base) */
+  /* Names used by the shared pieces in src/ui */
+  --ink: var(--background);
+  --court: var(--card);
+  --line: var(--border);
+  --chalk: var(--foreground);
+  --chalk-2: var(--muted-foreground);
+  --heat: var(--brand-text);
+
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -30,11 +41,9 @@
   --sp-12: 48px;
   --sp-16: 64px;
 
-  /* Radius */
-  --r-sm: 4px;
-  --r-md: 10px;
+  --r-sm: 6px;
+  --r-md: 14px;
 
-  /* Type scale */
   --t-xs: 12px;
   --t-sm: 14px;
   --t-base: 16px;
@@ -42,12 +51,26 @@
   --t-xl: 28px;
   --t-2xl: 40px;
   --t-3xl: 64px;
-  --t-4xl: 96px;
 
-  /* Layout */
-  --max-w: 1200px;
+  --font-display: 'Clash Display', 'Satoshi', system-ui, sans-serif;
+  --font-body: 'Satoshi', system-ui, sans-serif;
+}
 
-  /* Fonts */
-  --font-display: 'Oswald', sans-serif;
-  --font-body: 'Inter Tight', sans-serif;
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.18 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --ring: oklch(0.708 0 0);
+
+  --brand-text: #4CC79C;
+  --gold: #F2B33D;
+  --cool: #6BB3FF;
+  --danger: #FF766D;
 }

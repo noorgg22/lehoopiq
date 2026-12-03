@@ -74,7 +74,7 @@ export function parseESPNStandings(data: any): StandingsRow[] {
         losses,
         pct: (wins / Math.max(wins + losses, 1)).toFixed(3).replace(/^0/, ''),
         gb,
-        last10: getStat('record') || '',
+        last10: getStat('Last Ten Games') || '',
         streak: getStat('streak') || '',
         conf,
       });

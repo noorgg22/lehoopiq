@@ -39,10 +39,10 @@ export const NBA_TEAM_LIST: NBATeam[] = [
   { id: '1610612764', name: 'Washington Wizards',     abbr: 'WAS', espn: 'wsh',  conf: 'East' },
 ];
 
-/** Look up a team by abbreviation (case-insensitive) */
+/** Look up a team by NBA or ESPN abbreviation (NYK or NY), case-insensitive */
 export function teamByAbbr(abbr: string): NBATeam | undefined {
   const upper = abbr.toUpperCase();
-  return NBA_TEAM_LIST.find(t => t.abbr === upper);
+  return NBA_TEAM_LIST.find(t => t.abbr === upper || t.espn.toUpperCase() === upper);
 }
 
 /** Map team full name -> NBA team ID */

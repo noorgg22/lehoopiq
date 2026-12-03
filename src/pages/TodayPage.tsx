@@ -1,266 +1,77 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { getCurrentSeasonYear, getCurrentSeasonLabel } from '../season';
-import { TEAM_IDS } from '../teams';
+import { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import FlickeringGrid from '../components/FlickeringGrid';
+import LeaderBoard from '../components/LeaderBoard';
+import { Bar, BlurFade, Card, Empty, Loading, Photo, PillHeading } from '../components/kit';
+import { getCurrentSeasonLabel } from '../season';
 import { fetchStandings, type StandingsRow } from '../parseStandings';
 
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
 
-// ── Design tokens (mirrored from CSS vars for inline styles) ─────────
-const C = {
-  canvas:       'var(--ink)',
-  surface:      'var(--court)',
-  surfaceRaised:'var(--court)',
-  surfaceHover: 'var(--ink)',
-  border:       'var(--line)',
-  borderStrong: 'var(--line)',
-  text:         'var(--chalk)',
-  textSub:      'var(--chalk-2)',
-  textMuted:    'var(--chalk-2)',
-  red:          'var(--heat)',
-  redDim:       'rgba(229,50,45,0.10)',
-  redBorder:    'rgba(229,50,45,0.28)',
-  live:         'var(--heat)',
-  liveDim:      'rgba(229,50,45,0.12)',
-  amber:        'var(--gold)',
-  amberDim:     'rgba(242,179,61,0.10)',
-  sky:          'var(--cool)',
-  violet:       'var(--cool)',
-  rose:         'var(--heat)',
-  emerald:      'var(--cool)',
-  green:        'var(--cool)',
-  mono:         "var(--font-body)",
-};
-
-const ACCENT: Record<string, { color: string; dimBg: string }> = {
-  Points:   { color: C.red,     dimBg: C.redDim },
-  Rebounds: { color: C.sky,     dimBg: 'rgba(77,163,255,0.10)' },
-  Assists:  { color: C.emerald, dimBg: 'rgba(77,163,255,0.10)' },
-  Steals:   { color: C.violet,  dimBg: 'rgba(77,163,255,0.10)' },
-  Blocks:   { color: C.rose,    dimBg: 'rgba(229,50,45,0.10)' },
-};
-
-const CATEGORIES = ['Points', 'Rebounds', 'Assists', 'Steals', 'Blocks'];
-
-const ESPN_CATEGORY_MAP: Record<string, string> = {
-  pointsPerGame: 'Points',
-  reboundsPerGame: 'Rebounds',
-  assistsPerGame: 'Assists',
-  stealsPerGame: 'Steals',
-  blocksPerGame: 'Blocks',
-};
-
-interface Leader  { name: string; team: string; value: string; playerId: string; headshot: string; }
 interface Game    { id: string; home: { name: string; logo: string }; away: { name: string; logo: string }; homeScore: number; awayScore: number; status: string; period: number; clock: string; }
 interface TopScorer { name: string; team: string; points: number; headshot: string; }
 
-const card: React.CSSProperties = {
-  background: C.surface,
-  border: `1px solid ${C.border}`,
-  borderRadius: 12,
-  padding: '20px 20px',
-};
+const DELAY = 0.04;
 
-const sectionLabel: React.CSSProperties = {
-  fontSize: 10,
-  fontWeight: 700,
-  letterSpacing: '0.16em',
-  textTransform: 'uppercase',
-  color: C.textMuted,
-  marginBottom: 16,
-};
-
-function Spinner() {
-  return (
-    <div style={{ display: 'flex', justifyContent: 'center', padding: 28 }}>
-      <div style={{
-        width: 20, height: 20, borderRadius: '50%',
-        border: `2px solid ${C.border}`,
-        borderTopColor: C.red,
-        animation: 'spin 0.7s linear infinite',
-      }} />
-    </div>
-  );
-}
-
-
-// ── Standings Table ──────────────────────────────────────────────────
-function StandingsTable({ teams, conf, onTeamClick }: {
-  teams: StandingsRow[];
-  conf: string;
-  onTeamClick: (teamId: string, teamName: string, teamAbbr: string) => void;
-}) {
-  const isEast = conf === 'East';
-  const accentColor = isEast ? C.emerald : C.sky;
-  const filtered = teams.filter(t => t.conf === conf);
-
-  return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
-        <span style={{ width: 5, height: 5, borderRadius: '50%', background: accentColor, display: 'inline-block', flexShrink: 0 }} />
-        <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: accentColor }}>{conf}ern Conference</span>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '18px 1fr 48px 40px', gap: 6, padding: '0 6px 6px', marginBottom: 2 }}>
-        <span />
-        <span style={{ fontSize: 9, color: C.textMuted, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Team</span>
-        <span style={{ fontSize: 9, color: C.textMuted, letterSpacing: '0.1em', textTransform: 'uppercase', textAlign: 'center' }}>W-L</span>
-        <span style={{ fontSize: 9, color: C.textMuted, letterSpacing: '0.1em', textTransform: 'uppercase', textAlign: 'right' }}>PCT</span>
-      </div>
-      {filtered.slice(0, 6).map((t, i) => (
-        <div
-          key={t.team}
-          onClick={() => onTeamClick(t.teamId || TEAM_IDS[t.team] || '', t.team, t.abbr)}
-          style={{
-            display: 'grid', gridTemplateColumns: '18px 1fr 48px 40px',
-            gap: 6, padding: '7px 6px', borderRadius: 6,
-            cursor: 'pointer', transition: 'background 120ms ease',
-            borderLeft: `2px solid ${accentColor}30`,
-          }}
-          onMouseEnter={e => (e.currentTarget.style.background = C.surfaceHover)}
-          onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-        >
-          <span style={{ fontSize: 10, fontFamily: C.mono, color: accentColor, textAlign: 'right', alignSelf: 'center' }}>{t.rank}</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>
-            {t.logo && <img src={t.logo} alt="" style={{ width: 18, height: 18, objectFit: 'contain', flexShrink: 0 }} />}
-            <span style={{ fontSize: 12, color: C.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.shortName}</span>
-          </div>
-          <span style={{ fontSize: 11, fontFamily: C.mono, color: C.textSub, textAlign: 'center', alignSelf: 'center', fontVariantNumeric: 'tabular-nums' }}>{t.wins}-{t.losses}</span>
-          <span style={{ fontSize: 11, fontFamily: C.mono, textAlign: 'right', alignSelf: 'center', color: accentColor, fontVariantNumeric: 'tabular-nums' }}>{t.pct}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ── Score Card ───────────────────────────────────────────────────────
 function ScoreCard({ game }: { game: Game }) {
   const isFinal = game.status.toLowerCase().includes('final');
-  const isLive  = !isFinal && game.period > 0;
-  const homeWon = game.homeScore > game.awayScore;
-  const hasScore = game.period > 0 || isFinal;
+  const isLive = !isFinal && game.period > 0;
+  const hasScore = isFinal || isLive;
+  const rows = [
+    { team: game.away, score: game.awayScore, ahead: hasScore && game.awayScore > game.homeScore },
+    { team: game.home, score: game.homeScore, ahead: hasScore && game.homeScore > game.awayScore },
+  ];
 
   return (
-    <div style={{
-      background: C.surfaceRaised,
-      border: `1px solid ${isLive ? C.redBorder : C.border}`,
-      borderRadius: 8, padding: '12px 14px',
-      transition: 'border-color 200ms ease',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
-        {isLive && <span style={{ width: 5, height: 5, borderRadius: '50%', background: C.live, display: 'inline-block', animation: 'pulse 1.4s ease-in-out infinite' }} />}
-        <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: isLive ? C.live : C.textMuted, fontFamily: C.mono }}>
-          {isLive ? `Q${game.period}  ${game.clock}` : game.status}
-        </span>
+    <Card className="flex flex-col gap-4 p-5">
+      <div className={`flex items-center gap-2 text-xs font-medium ${isLive ? 'text-danger' : 'text-muted-foreground'}`}>
+        {isLive && <span aria-hidden="true" className="size-2 rounded-full bg-danger" style={{ animation: 'pulse 1.4s ease-in-out infinite' }} />}
+        {isLive ? `Live · ${game.status}` : game.status}
       </div>
-      {[
-        { team: game.away, score: game.awayScore, won: !homeWon && hasScore },
-        { team: game.home, score: game.homeScore, won: homeWon && hasScore },
-      ].map((row, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: i === 0 ? 6 : 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            {row.team.logo && <img src={row.team.logo} alt="" style={{ width: 20, height: 20, objectFit: 'contain' }} />}
-            <span style={{ fontSize: 13, fontWeight: row.won ? 600 : 400, color: row.won ? C.text : C.textSub }}>{row.team.name}</span>
+      <div className="flex flex-col gap-3">
+        {rows.map(({ team, score, ahead }, i) => (
+          <div key={i} className="flex items-center gap-3">
+            {team.logo && <img src={team.logo} alt="" className="size-7 shrink-0 object-contain" />}
+            <span className={`flex-1 truncate ${ahead ? 'font-bold' : hasScore ? 'text-muted-foreground' : 'font-medium'}`}>{team.name}</span>
+            {hasScore && (
+              <span className={`font-display text-xl font-semibold tabular-nums ${ahead ? '' : 'text-muted-foreground'}`}>
+                {score}
+              </span>
+            )}
           </div>
-          <span style={{ fontFamily: C.mono, fontSize: 16, fontWeight: 700, color: row.won ? C.text : C.textMuted, fontVariantNumeric: 'tabular-nums' }}>
-            {hasScore ? row.score : '\u2013'}
-          </span>
-        </div>
-      ))}
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+function StandingsSnapshot({ rows, conf }: { rows: StandingsRow[]; conf: StandingsRow['conf'] }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <h3 className="text-sm font-semibold text-muted-foreground">{conf}ern Conference</h3>
+      <Card className="overflow-hidden">
+        <ol className="divide-y">
+          {rows.filter(r => r.conf === conf).slice(0, 6).map(row => (
+            <li key={row.abbr}>
+              <Link
+                to={`/teams/${row.abbr.toLowerCase()}`}
+                className="flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted"
+              >
+                <span className="w-4 text-right tabular-nums text-muted-foreground">{row.rank}</span>
+                <img src={row.logo} alt="" className="size-6 shrink-0 object-contain" />
+                <span className="flex-1 truncate font-medium">{row.shortName}</span>
+                <span className="tabular-nums text-muted-foreground">{row.wins}-{row.losses}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </Card>
     </div>
   );
 }
 
-// ── League Leaders Panel ─────────────────────────────────────────────
-function LeagueLeadersPanel() {
-  const navigate = useNavigate();
-  const [active, setActive]         = useState('Points');
-  const [allLeaders, setAllLeaders] = useState<Record<string, Leader[]>>({});
-  const [panelLoading, setPanelLoading] = useState(true);
-
-  useEffect(() => {
-    (async () => {
-      try {
-        const res = await fetch(
-          `https://site.api.espn.com/apis/site/v3/sports/basketball/nba/leaders`,
-          { signal: AbortSignal.timeout(8000) }
-        );
-        if (!res.ok) { setPanelLoading(false); return; }
-        const data = await res.json();
-        const cats = data?.leaders?.categories || [];
-        const parsed: Record<string, Leader[]> = {};
-        for (const cat of cats) {
-          const displayName = ESPN_CATEGORY_MAP[cat.name];
-          if (!displayName) continue;
-          parsed[displayName] = (cat.leaders || []).slice(0, 10).map((l: any) => ({
-            name: l.athlete?.displayName || '',
-            team: l.athlete?.team?.abbreviation || '',
-            value: l.displayValue || '',
-            playerId: String(l.athlete?.id || ''),
-            headshot: l.athlete?.headshot?.href || '',
-          }));
-        }
-        setAllLeaders(parsed);
-      } catch (e) { console.error('Leaders fetch failed', e); }
-      setPanelLoading(false);
-    })();
-  }, []);
-
-  const { color, dimBg } = ACCENT[active];
-  const list  = allLeaders[active] || [];
-  const max   = parseFloat(list[0]?.value || '1');
-
-  return (
-    <div>
-      <div style={{ display: 'flex', gap: 4, marginBottom: 16, padding: 4, background: C.canvas, borderRadius: 8 }}>
-        {CATEGORIES.map(cat => {
-          const a = ACCENT[cat];
-          const isActive = cat === active;
-          return (
-            <button key={cat} onClick={() => setActive(cat)} style={{
-              flex: 1, fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase',
-              padding: '6px 4px', borderRadius: 6,
-              background: isActive ? a.dimBg : 'transparent',
-              color: isActive ? a.color : C.textMuted,
-              border: isActive ? `1px solid ${a.color}35` : '1px solid transparent',
-              transition: 'all 150ms ease', cursor: 'pointer',
-            }}>{cat}</button>
-          );
-        })}
-      </div>
-      {panelLoading ? <Spinner /> : list.length === 0 ? (
-        <p style={{ fontSize: 12, color: C.textMuted, textAlign: 'center', padding: '24px 0' }}>No data available</p>
-      ) : list.map((p, i) => (
-        <div key={i}
-          onClick={() => navigate(`/players/${p.playerId}`)}
-          style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 8, cursor: 'pointer', transition: 'background 120ms ease' }}
-          onMouseEnter={e => (e.currentTarget.style.background = C.surfaceHover)}
-          onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-        >
-          <span style={{ width: 18, textAlign: 'right', fontSize: 10, fontFamily: C.mono, color: i === 0 ? color : C.textMuted, fontVariantNumeric: 'tabular-nums' }}>{i + 1}</span>
-          <div style={{ width: 32, height: 32, borderRadius: '50%', flexShrink: 0, border: i === 0 ? `2px solid ${color}60` : `1px solid ${C.border}`, overflow: 'hidden', background: C.surfaceRaised }}>
-            <img src={p.headshot || `https://cdn.nba.com/headshots/nba/latest/260x190/${p.playerId}.png`} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              onError={(e) => { const el = e.target as HTMLImageElement; el.style.display = 'none'; }}
-            />
-          </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 7 }}>
-              <span style={{ fontSize: 13, fontWeight: 500, color: C.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
-              <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono, flexShrink: 0 }}>{p.team}</span>
-            </div>
-            <div style={{ marginTop: 5, height: 2, background: C.surfaceRaised, borderRadius: 99, overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${(parseFloat(p.value) / max) * 100}%`, background: color, opacity: 0.55, borderRadius: 99, transition: 'width 400ms ease' }} />
-            </div>
-          </div>
-          <span style={{ fontFamily: C.mono, fontSize: 15, fontWeight: 700, color, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{p.value}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ── Today Page ───────────────────────────────────────────────────────
 export default function TodayPage() {
-  const navigate = useNavigate();
   const [standings,    setStandings]    = useState<StandingsRow[]>([]);
   const [games,        setGames]        = useState<Game[]>([]);
   const [topScorers,   setTopScorers]   = useState<TopScorer[]>([]);
@@ -358,169 +169,153 @@ export default function TodayPage() {
     return () => clearInterval(interval);
   }, [fetchAll]);
 
-  const handleTeamClick = (teamId: string, _teamName: string, teamAbbr: string) => {
-    navigate(`/teams/${teamAbbr.toLowerCase()}`);
-  };
-
   return (
-    <>
-      {/* Home grid */}
-      <div className="today-grid" style={{
-        alignItems: 'start',
-      }}>
-
-        {/* LEFT -- Standings + Games */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={card}>
-            <div style={sectionLabel}>Standings Snapshot · {getCurrentSeasonLabel()}</div>
-            {loading ? <Spinner /> : standings.length === 0 ? (
-              <p style={{ fontSize: 12, color: C.textMuted, textAlign: 'center', padding: '20px 0' }}>No standings data available.</p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-                <StandingsTable teams={standings} conf="East" onTeamClick={handleTeamClick} />
-                <StandingsTable teams={standings} conf="West" onTeamClick={handleTeamClick} />
-              </div>
-            )}
-            <Link to="/standings" style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              gap: 6, marginTop: 16, padding: '9px 12px', borderRadius: 8,
-              background: C.redDim, border: `1px solid ${C.redBorder}`,
-              textDecoration: 'none', transition: 'all 150ms ease', color: C.red,
-              fontSize: 11, fontWeight: 700, letterSpacing: '0.05em',
-            }}>
-              View Full Standings →
+    <div className="flex flex-col gap-16">
+      <section className="flex flex-col justify-between gap-6 sm:flex-row">
+        <div className="order-2 flex flex-col gap-3 sm:order-1">
+          <BlurFade>
+            <h1 className="text-5xl font-bold lg:text-[64px] lg:leading-none">LeHoopIQ</h1>
+          </BlurFade>
+          <BlurFade delay={DELAY}>
+            <p className="max-w-md text-muted-foreground md:text-lg lg:text-xl">
+              Live scores, standings, league leaders, and deep player profiles.
+            </p>
+          </BlurFade>
+          <BlurFade delay={DELAY * 2} className="mt-3 flex flex-wrap gap-3">
+            <Link to="/standings" className="rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand-hover">
+              Standings
             </Link>
-          </div>
+            <Link to="/leaders" className="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
+              Leaders
+            </Link>
+            <Link to="/teams" className="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
+              Teams
+            </Link>
+          </BlurFade>
+        </div>
+        <BlurFade delay={DELAY} className="order-1 shrink-0 sm:order-2">
+          <img src="/logo.png" alt="" className="size-24 rounded-full border object-cover shadow-lg ring-4 ring-muted md:size-32" />
+        </BlurFade>
+      </section>
 
-          {topScorers.length > 0 && (
-            <div style={card}>
-              <div style={sectionLabel}>Last Night{lastNightDate ? ` · ${lastNightDate}` : ''}</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                {topScorers.map((scorer, i) => {
-                  const maxPts = topScorers[0]?.points || 1;
-                  const barPct = (scorer.points / maxPts) * 100;
-                  const isTop = i === 0;
-                  return (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0' }}>
-                      <div style={{
-                        width: 36, height: 36, borderRadius: '50%', flexShrink: 0, overflow: 'hidden',
-                        border: isTop ? '2px solid var(--heat)' : `1px solid ${C.border}`,
-                        background: C.surfaceRaised,
-                      }}>
-                        {scorer.headshot && (
-                          <img src={scorer.headshot} alt={scorer.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-                        )}
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 4 }}>
-                          <span style={{ fontSize: 12, fontWeight: 500, color: C.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{scorer.name}</span>
-                          <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono, flexShrink: 0 }}>{scorer.team}</span>
-                        </div>
-                        <div style={{ height: 4, background: C.surfaceRaised, borderRadius: 99, overflow: 'hidden' }}>
-                          <div style={{
-                            height: '100%', width: `${barPct}%`, borderRadius: 99,
-                            background: isTop ? 'var(--heat)' : 'var(--chalk-2)',
-                            opacity: isTop ? 0.85 : 0.45,
-                            transition: 'width 400ms ease',
-                          }} />
-                        </div>
-                      </div>
-                      <span style={{
-                        fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700,
-                        color: isTop ? 'var(--heat)' : C.text,
-                        flexShrink: 0, fontVariantNumeric: 'tabular-nums', minWidth: 32, textAlign: 'right',
-                      }}>{scorer.points}</span>
-                    </div>
-                  );
-                })}
-              </div>
+      <BlurFade delay={DELAY * 3}>
+        <section className="flex flex-col gap-6">
+          <h2 className="text-xl font-bold">Today's Games</h2>
+          {loading ? <Loading label="Loading games..." /> : games.length === 0 ? (
+            <Empty>No games to show right now.</Empty>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {games.map(g => <ScoreCard key={g.id} game={g} />)}
             </div>
           )}
+        </section>
+      </BlurFade>
 
-          <div style={card}>
-            <div style={sectionLabel}>Today's Games</div>
-            {loading ? <Spinner /> : games.length === 0 ? (
-              <p style={{ fontSize: 12, color: C.textMuted, textAlign: 'center', padding: '20px 0' }}>No games scheduled today</p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {games.map(g => <ScoreCard key={g.id} game={g} />)}
-              </div>
-            )}
+      {topScorers.length > 0 && (
+        <BlurFade delay={DELAY * 4}>
+          <section className="flex flex-col gap-6">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-bold">Top Scorers</h2>
+              <span className="text-xs text-muted-foreground">Final games{lastNightDate ? ` · ${lastNightDate}` : ''}</span>
+            </div>
+            <ol className="flex flex-col gap-5">
+              {topScorers.map((scorer, i) => (
+                <li key={`${scorer.name}-${i}`} className="flex items-center gap-4">
+                  <Photo sources={[scorer.headshot]} alt="" className="size-11 rounded-full" />
+                  <div className="flex min-w-0 flex-1 flex-col gap-2">
+                    <div className="flex items-baseline gap-2">
+                      <span className="truncate font-medium">{scorer.name}</span>
+                      <span className="shrink-0 text-xs text-muted-foreground">{scorer.team}</span>
+                    </div>
+                    <Bar percent={(scorer.points / topScorers[0].points) * 100} strong={i === 0} />
+                  </div>
+                  <span className={`w-10 text-right font-display text-xl font-semibold tabular-nums ${i === 0 ? 'text-brand-text' : ''}`}>
+                    {scorer.points}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </BlurFade>
+      )}
+
+      <BlurFade delay={DELAY * 5}>
+        <section className="flex flex-col gap-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-xl font-bold">Standings</h2>
+            <Link to="/standings" className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Full standings <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
-        </div>
+          {loading ? <Loading label="Loading standings..." /> : standings.length === 0 ? (
+            <Empty>Standings couldn't be loaded. Please try again soon.</Empty>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2">
+              <StandingsSnapshot rows={standings} conf="East" />
+              <StandingsSnapshot rows={standings} conf="West" />
+            </div>
+          )}
+        </section>
+      </BlurFade>
 
-        {/* CENTER -- Leaders */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={card}>
-            <div style={sectionLabel}>League Leaders · Top 10</div>
-            <LeagueLeadersPanel />
+      <BlurFade delay={DELAY * 6}>
+        <section className="flex flex-col gap-8">
+          <PillHeading pill="League Leaders" title="Who's on top" subtitle={`Top five per game, ${getCurrentSeasonLabel()} season`} />
+          <LeaderBoard limit={5} />
+        </section>
+      </BlurFade>
+
+      <BlurFade delay={DELAY * 7}>
+        <section className="flex flex-col gap-6">
+          <h2 className="text-xl font-bold">NBA News</h2>
+          {loading ? <Loading label="Loading news..." /> : news.length === 0 ? (
+            <Empty>No news to show right now.</Empty>
+          ) : (
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {news.map((item, i) => (
+                <li key={`${item.link}-${i}`}>
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-full flex-col justify-between gap-4 rounded-xl border bg-card p-5 transition-all duration-200 hover:ring-2 hover:ring-border"
+                  >
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="font-medium leading-snug">{item.headline}</span>
+                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs text-muted-foreground">{item.time}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </BlurFade>
+
+      <BlurFade delay={DELAY * 8}>
+        <section className="relative mt-4 rounded-xl border px-6 py-12">
+          <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border bg-brand px-4 py-1 text-sm font-medium text-white">
+            Just for fun
+          </span>
+          <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden rounded-xl">
+            <FlickeringGrid />
           </div>
-        </div>
-
-        {/* RIGHT -- News */}
-        <div style={{ position: 'sticky', top: 72 }}>
-          <div style={card}>
-            <div style={sectionLabel}>NBA News</div>
-            {loading ? <Spinner /> : news.length === 0 ? (
-              <p style={{ fontSize: 12, color: C.textMuted, textAlign: 'center', padding: '20px 0' }}>No news</p>
-            ) : news.map((item, i) => (
-              <a key={i} href={item.link} target="_blank" rel="noopener noreferrer"
-                style={{
-                  display: 'block', padding: '10px 8px', borderRadius: 8, textDecoration: 'none',
-                  borderBottom: i < news.length - 1 ? `1px solid ${C.border}` : 'none',
-                  transition: 'background 120ms ease',
-                }}
-                onMouseEnter={e => (e.currentTarget.style.background = C.surfaceHover)}
-                onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-                  <span style={{
-                    fontSize: 8, fontWeight: 700, padding: '2px 7px', borderRadius: 99,
-                    background: C.redDim, color: C.red, border: `1px solid ${C.redBorder}`,
-                    letterSpacing: '0.1em', textTransform: 'uppercase',
-                  }}>{item.tag.slice(0, 14)}</span>
-                  <span style={{ fontSize: 10, color: C.textMuted, marginLeft: 'auto', fontFamily: C.mono }}>{item.time}</span>
-                </div>
-                <p style={{ fontSize: 12, color: C.textSub, lineHeight: 1.5 }}>{item.headline}</p>
-              </a>
-            ))}
+          <div className="relative flex flex-col items-center gap-5 text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl">The Shameless Meter</h2>
+            <p className="max-w-md text-balance text-muted-foreground">
+              A tribute to the players who have turned foul baiting into an art form.
+            </p>
+            <Link to="/shameless-meter" className="rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand-hover">
+              See the rankings
+            </Link>
           </div>
-        </div>
-      </div>
+        </section>
+      </BlurFade>
 
-      {/* Footer */}
-      <div style={{
-        marginTop: 24, padding: '16px 28px', textAlign: 'center',
-        fontSize: 11, color: C.textMuted, lineHeight: 1.6,
-      }}>
-        Data from ESPN.{lastUpdated ? ` Updated ${lastUpdated}.` : ''}
-      </div>
-
-      {/* Shameless Meter CTA */}
-      <div style={{ textAlign: 'center', marginTop: 12, paddingBottom: 8 }}>
-        <Link to="/shameless-meter" style={{
-          display: 'inline-block',
-          background: C.redDim, border: `1px solid ${C.redBorder}`,
-          borderRadius: 8, padding: '12px 28px', cursor: 'pointer',
-          color: C.red, fontSize: 13, fontWeight: 600, letterSpacing: '0.04em',
-          textDecoration: 'none', transition: 'all 150ms ease',
-        }}>
-          View The Shameless Meter →
-        </Link>
-      </div>
-
-      {/* Responsive override for the 3-col grid */}
-      <style>{`
-        .today-grid {
-          display: grid;
-          grid-template-columns: 288px 1fr 272px;
-          gap: 18px;
-        }
-        @media (max-width: 1024px) {
-          .today-grid { grid-template-columns: 1fr; }
-        }
-      `}</style>
-    </>
+      <footer className="text-center text-xs text-muted-foreground">
+        Data from ESPN.{lastUpdated ? ` Last checked ${lastUpdated}.` : ''}
+      </footer>
+    </div>
   );
 }

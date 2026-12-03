@@ -1,0 +1,5130 @@
+{
+ "updated": "2026-12-01",
+ "throughFinals": 2026,
+ "players": {
+  "37": {
+   "name": "Charles Barkley",
+   "allStar": [
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997
+   ],
+   "champion": [],
+   "wiki": "Charles Barkley",
+   "revision": 1385703774
+  },
+  "73": {
+   "name": "Tyrone Bogues",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Muggsy Bogues",
+   "revision": 1387917083
+  },
+  "110": {
+   "name": "Kobe Bryant",
+   "allStar": [
+    1998,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016
+   ],
+   "champion": [
+    2000,
+    2001,
+    2002,
+    2009,
+    2010
+   ],
+   "wiki": "Kobe Bryant",
+   "revision": 1388474202
+  },
+  "136": {
+   "name": "Vince Carter",
+   "allStar": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007
+   ],
+   "champion": [],
+   "wiki": "Vince Carter",
+   "revision": 1389079649
+  },
+  "194": {
+   "name": "Baron Davis",
+   "allStar": [
+    2002,
+    2004
+   ],
+   "champion": [],
+   "wiki": "Baron Davis",
+   "revision": 1388577914
+  },
+  "205": {
+   "name": "Vlade Divac",
+   "allStar": [
+    2001
+   ],
+   "champion": [],
+   "wiki": "Vlade Divac",
+   "revision": 1388570085
+  },
+  "215": {
+   "name": "Tim Duncan",
+   "allStar": [
+    1998,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2013,
+    2015
+   ],
+   "champion": [
+    1999,
+    2003,
+    2005,
+    2007,
+    2014
+   ],
+   "wiki": "Tim Duncan",
+   "revision": 1388232856
+  },
+  "237": {
+   "name": "Patrick Ewing",
+   "allStar": [
+    1986,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997
+   ],
+   "champion": [],
+   "wiki": "Patrick Ewing",
+   "revision": 1387235676
+  },
+  "261": {
+   "name": "Kevin Garnett",
+   "allStar": [
+    1997,
+    1998,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2013
+   ],
+   "champion": [
+    2008
+   ],
+   "wiki": "Kevin Garnett",
+   "revision": 1389009992
+  },
+  "272": {
+   "name": "Manu Ginobili",
+   "allStar": [
+    2005,
+    2011
+   ],
+   "champion": [
+    2003,
+    2005,
+    2007,
+    2014
+   ],
+   "wiki": "Manu Ginóbili",
+   "revision": 1389000992
+  },
+  "302": {
+   "name": "Anfernee Hardaway",
+   "allStar": [
+    1995,
+    1996,
+    1997,
+    1998
+   ],
+   "champion": [],
+   "wiki": "Penny Hardaway",
+   "revision": 1388873554
+  },
+  "366": {
+   "name": "Allen Iverson",
+   "allStar": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010
+   ],
+   "champion": [],
+   "wiki": "Allen Iverson",
+   "revision": 1388456155
+  },
+  "429": {
+   "name": "Jason Kidd",
+   "allStar": [
+    1996,
+    1998,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2007,
+    2008,
+    2010
+   ],
+   "champion": [
+    2011
+   ],
+   "wiki": "Jason Kidd",
+   "revision": 1388757471
+  },
+  "501": {
+   "name": "Karl Malone",
+   "allStar": [
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    2000,
+    2001,
+    2002
+   ],
+   "champion": [],
+   "wiki": "Karl Malone",
+   "revision": 1386585728
+  },
+  "509": {
+   "name": "Stephon Marbury",
+   "allStar": [
+    2001,
+    2003
+   ],
+   "champion": [],
+   "wiki": "Stephon Marbury",
+   "revision": 1388483680
+  },
+  "552": {
+   "name": "Reggie Miller",
+   "allStar": [
+    1990,
+    1995,
+    1996,
+    1998,
+    2000
+   ],
+   "champion": [],
+   "wiki": "Reggie Miller",
+   "revision": 1388576694
+  },
+  "580": {
+   "name": "Alonzo Mourning",
+   "allStar": [
+    1994,
+    1995,
+    1996,
+    1997,
+    2000,
+    2001,
+    2002
+   ],
+   "champion": [
+    2006
+   ],
+   "wiki": "Alonzo Mourning",
+   "revision": 1386848430
+  },
+  "588": {
+   "name": "Dikembe Mutombo",
+   "allStar": [
+    1992,
+    1995,
+    1996,
+    1997,
+    1998,
+    2000,
+    2001,
+    2002
+   ],
+   "champion": [],
+   "wiki": "Dikembe Mutombo",
+   "revision": 1388651526
+  },
+  "592": {
+   "name": "Steve Nash",
+   "allStar": [
+    2002,
+    2003,
+    2005,
+    2006,
+    2007,
+    2008,
+    2010,
+    2012
+   ],
+   "champion": [],
+   "wiki": "Steve Nash",
+   "revision": 1389014010
+  },
+  "609": {
+   "name": "Dirk Nowitzki",
+   "allStar": [
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2014,
+    2015,
+    2019
+   ],
+   "champion": [
+    2011
+   ],
+   "wiki": "Dirk Nowitzki",
+   "revision": 1388972356
+  },
+  "614": {
+   "name": "Shaquille O'Neal",
+   "allStar": [
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2009
+   ],
+   "champion": [
+    2000,
+    2001,
+    2002,
+    2006
+   ],
+   "wiki": "Shaquille O'Neal",
+   "revision": 1388975037
+  },
+  "619": {
+   "name": "Hakeem Olajuwon",
+   "allStar": [
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997
+   ],
+   "champion": [
+    1994,
+    1995
+   ],
+   "wiki": "Hakeem Olajuwon",
+   "revision": 1388400653
+  },
+  "662": {
+   "name": "Paul Pierce",
+   "allStar": [
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012
+   ],
+   "champion": [
+    2008
+   ],
+   "wiki": "Paul Pierce",
+   "revision": 1387855560
+  },
+  "663": {
+   "name": "Scottie Pippen",
+   "allStar": [
+    1990,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997
+   ],
+   "champion": [
+    1991,
+    1992,
+    1993,
+    1996,
+    1997,
+    1998
+   ],
+   "wiki": "Scottie Pippen",
+   "revision": 1388476007
+  },
+  "795": {
+   "name": "Rik Smits",
+   "allStar": [
+    1998
+   ],
+   "champion": [],
+   "wiki": "Rik Smits",
+   "revision": 1385705523
+  },
+  "812": {
+   "name": "John Stockton",
+   "allStar": [
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    2000
+   ],
+   "champion": [],
+   "wiki": "John Stockton",
+   "revision": 1389009420
+  },
+  "885": {
+   "name": "Ben Wallace",
+   "allStar": [
+    2003,
+    2004,
+    2005,
+    2006
+   ],
+   "champion": [
+    2004
+   ],
+   "wiki": "Ben Wallace (basketball)",
+   "revision": 1386941538
+  },
+  "897": {
+   "name": "Chris Webber",
+   "allStar": [
+    1997,
+    2000,
+    2001,
+    2002,
+    2003
+   ],
+   "champion": [],
+   "wiki": "Chris Webber",
+   "revision": 1389078292
+  },
+  "974": {
+   "name": "Gilbert Arenas",
+   "allStar": [
+    2005,
+    2006,
+    2007
+   ],
+   "champion": [],
+   "wiki": "Gilbert Arenas",
+   "revision": 1389007700
+  },
+  "996": {
+   "name": "Pau Gasol",
+   "allStar": [
+    2006,
+    2009,
+    2010,
+    2011,
+    2015,
+    2016
+   ],
+   "champion": [
+    2009,
+    2010
+   ],
+   "wiki": "Pau Gasol",
+   "revision": 1386552629
+  },
+  "1015": {
+   "name": "Tony Parker",
+   "allStar": [
+    2006,
+    2007,
+    2009,
+    2012,
+    2013,
+    2014
+   ],
+   "champion": [
+    2003,
+    2005,
+    2007,
+    2014
+   ],
+   "wiki": "Tony Parker",
+   "revision": 1387397381
+  },
+  "1017": {
+   "name": "Zach Randolph",
+   "allStar": [
+    2010,
+    2013
+   ],
+   "champion": [],
+   "wiki": "Zach Randolph",
+   "revision": 1386568334
+  },
+  "1035": {
+   "name": "Michael Jordan",
+   "allStar": [
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1996,
+    1997,
+    1998,
+    2002,
+    2003
+   ],
+   "champion": [
+    1991,
+    1992,
+    1993,
+    1996,
+    1997,
+    1998
+   ],
+   "wiki": "Michael Jordan",
+   "revision": 1389011650
+  },
+  "1966": {
+   "name": "LeBron James",
+   "allStar": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2012,
+    2013,
+    2016,
+    2020
+   ],
+   "wiki": "LeBron James",
+   "revision": 1389074355
+  },
+  "1977": {
+   "name": "Chris Bosh",
+   "allStar": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016
+   ],
+   "champion": [
+    2012,
+    2013
+   ],
+   "wiki": "Chris Bosh",
+   "revision": 1389005515
+  },
+  "1987": {
+   "name": "Dwyane Wade",
+   "allStar": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2019
+   ],
+   "champion": [
+    2006,
+    2012,
+    2013
+   ],
+   "wiki": "Dwyane Wade",
+   "revision": 1388569340
+  },
+  "2334": {
+   "name": "Magic Johnson",
+   "allStar": [
+    1980,
+    1982,
+    1983,
+    1984,
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992
+   ],
+   "champion": [
+    1980,
+    1982,
+    1985,
+    1987,
+    1988
+   ],
+   "wiki": "Magic Johnson",
+   "revision": 1388617160
+  },
+  "2779": {
+   "name": "Chris Paul",
+   "allStar": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2020,
+    2021,
+    2022
+   ],
+   "champion": [],
+   "wiki": "Chris Paul",
+   "revision": 1388336902
+  },
+  "3195": {
+   "name": "Mike Conley",
+   "allStar": [
+    2021
+   ],
+   "champion": [],
+   "wiki": "Mike Conley (basketball)",
+   "revision": 1388394356
+  },
+  "3202": {
+   "name": "Kevin Durant",
+   "allStar": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2017,
+    2018
+   ],
+   "wiki": "Kevin Durant",
+   "revision": 1389094381
+  },
+  "3206": {
+   "name": "Marc Gasol",
+   "allStar": [
+    2012,
+    2015,
+    2017
+   ],
+   "champion": [
+    2019
+   ],
+   "wiki": "Marc Gasol",
+   "revision": 1387404526
+  },
+  "3213": {
+   "name": "Al Horford",
+   "allStar": [
+    2010,
+    2011,
+    2015,
+    2016,
+    2018
+   ],
+   "champion": [
+    2024
+   ],
+   "wiki": "Al Horford",
+   "revision": 1386507698
+  },
+  "3442": {
+   "name": "DeAndre Jordan",
+   "allStar": [
+    2017
+   ],
+   "champion": [
+    2023
+   ],
+   "wiki": "DeAndre Jordan",
+   "revision": 1389031069
+  },
+  "3448": {
+   "name": "Brook Lopez",
+   "allStar": [
+    2013
+   ],
+   "champion": [
+    2021
+   ],
+   "wiki": "Brook Lopez",
+   "revision": 1388168319
+  },
+  "3449": {
+   "name": "Kevin Love",
+   "allStar": [
+    2011,
+    2012,
+    2014,
+    2017,
+    2018
+   ],
+   "champion": [
+    2016
+   ],
+   "wiki": "Kevin Love",
+   "revision": 1388759643
+  },
+  "3507": {
+   "name": "Isiah Thomas",
+   "allStar": [
+    1982,
+    1983,
+    1984,
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993
+   ],
+   "champion": [
+    1989,
+    1990
+   ],
+   "wiki": "Isiah Thomas",
+   "revision": 1388634144
+  },
+  "3686": {
+   "name": "Clyde Drexler",
+   "allStar": [
+    1986,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1996,
+    1997
+   ],
+   "champion": [
+    1995
+   ],
+   "wiki": "Clyde Drexler",
+   "revision": 1387298708
+  },
+  "3689": {
+   "name": "Joe Dumars",
+   "allStar": [
+    1990,
+    1991,
+    1992,
+    1993,
+    1995,
+    1997
+   ],
+   "champion": [
+    1989,
+    1990
+   ],
+   "wiki": "Joe Dumars",
+   "revision": 1385704354
+  },
+  "3822": {
+   "name": "Mark Price",
+   "allStar": [
+    1989,
+    1992,
+    1993,
+    1994
+   ],
+   "champion": [],
+   "wiki": "Mark Price",
+   "revision": 1387921606
+  },
+  "3975": {
+   "name": "Stephen Curry",
+   "allStar": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2015,
+    2017,
+    2018,
+    2022
+   ],
+   "wiki": "Stephen Curry",
+   "revision": 1388975123
+  },
+  "3978": {
+   "name": "DeMar DeRozan",
+   "allStar": [
+    2014,
+    2016,
+    2017,
+    2018,
+    2022,
+    2023
+   ],
+   "champion": [],
+   "wiki": "DeMar DeRozan",
+   "revision": 1388249370
+  },
+  "3989": {
+   "name": "Blake Griffin",
+   "allStar": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2019
+   ],
+   "champion": [],
+   "wiki": "Blake Griffin",
+   "revision": 1388569178
+  },
+  "3992": {
+   "name": "James Harden",
+   "allStar": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2025
+   ],
+   "champion": [],
+   "wiki": "James Harden",
+   "revision": 1389072460
+  },
+  "3995": {
+   "name": "Jrue Holiday",
+   "allStar": [
+    2013,
+    2023
+   ],
+   "champion": [
+    2021,
+    2024
+   ],
+   "wiki": "Jrue Holiday",
+   "revision": 1389073664
+  },
+  "4120": {
+   "name": "John Havlicek",
+   "allStar": [
+    1966,
+    1967,
+    1968,
+    1969,
+    1970,
+    1971,
+    1972,
+    1973,
+    1974,
+    1975,
+    1976,
+    1977,
+    1978
+   ],
+   "champion": [
+    1963,
+    1964,
+    1965,
+    1966,
+    1968,
+    1969,
+    1974,
+    1976
+   ],
+   "wiki": "John Havlicek",
+   "revision": 1388286080
+  },
+  "4140": {
+   "name": "Bob Pettit",
+   "allStar": [
+    1955,
+    1956,
+    1957,
+    1958,
+    1959,
+    1960,
+    1961,
+    1962,
+    1963,
+    1964,
+    1965
+   ],
+   "champion": [
+    1958
+   ],
+   "wiki": "Bob Pettit",
+   "revision": 1387648195
+  },
+  "4141": {
+   "name": "Willis Reed",
+   "allStar": [
+    1965,
+    1966,
+    1967,
+    1968,
+    1969,
+    1970,
+    1971
+   ],
+   "champion": [
+    1970,
+    1973
+   ],
+   "wiki": "Willis Reed",
+   "revision": 1385705723
+  },
+  "4148": {
+   "name": "Wes Unseld",
+   "allStar": [
+    1969,
+    1971,
+    1972,
+    1973,
+    1975
+   ],
+   "champion": [
+    1978
+   ],
+   "wiki": "Wes Unseld",
+   "revision": 1385705236
+  },
+  "4151": {
+   "name": "Jerry West",
+   "allStar": [
+    1961,
+    1962,
+    1963,
+    1964,
+    1965,
+    1966,
+    1967,
+    1968,
+    1969,
+    1970,
+    1971,
+    1972,
+    1973,
+    1974
+   ],
+   "champion": [
+    1972
+   ],
+   "wiki": "Jerry West",
+   "revision": 1389016084
+  },
+  "4152": {
+   "name": "Bill Russell",
+   "allStar": [
+    1958,
+    1959,
+    1960,
+    1961,
+    1962,
+    1963,
+    1964,
+    1965,
+    1966,
+    1967,
+    1968,
+    1969
+   ],
+   "champion": [
+    1957,
+    1959,
+    1960,
+    1961,
+    1962,
+    1963,
+    1964,
+    1965,
+    1966,
+    1968,
+    1969
+   ],
+   "wiki": "Bill Russell",
+   "revision": 1387871227
+  },
+  "4251": {
+   "name": "Paul George",
+   "allStar": [
+    2013,
+    2014,
+    2016,
+    2017,
+    2018,
+    2019,
+    2021,
+    2023,
+    2024
+   ],
+   "champion": [],
+   "wiki": "Paul George",
+   "revision": 1386552659
+  },
+  "6430": {
+   "name": "Jimmy Butler III",
+   "allStar": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2020,
+    2022
+   ],
+   "champion": [],
+   "wiki": "Jimmy Butler",
+   "revision": 1386531190
+  },
+  "6440": {
+   "name": "Tobias Harris",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tobias Harris",
+   "revision": 1387425614
+  },
+  "6442": {
+   "name": "Kyrie Irving",
+   "allStar": [
+    2013,
+    2014,
+    2015,
+    2017,
+    2018,
+    2019,
+    2021,
+    2023,
+    2025
+   ],
+   "champion": [
+    2016
+   ],
+   "wiki": "Kyrie Irving",
+   "revision": 1387398494
+  },
+  "6450": {
+   "name": "Kawhi Leonard",
+   "allStar": [
+    2016,
+    2017,
+    2019,
+    2020,
+    2021,
+    2024,
+    2026
+   ],
+   "champion": [
+    2014,
+    2019
+   ],
+   "wiki": "Kawhi Leonard",
+   "revision": 1387158806
+  },
+  "6475": {
+   "name": "Klay Thompson",
+   "allStar": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "champion": [
+    2015,
+    2017,
+    2018,
+    2022
+   ],
+   "wiki": "Klay Thompson",
+   "revision": 1387550108
+  },
+  "6478": {
+   "name": "Nikola Vucevic",
+   "allStar": [
+    2019,
+    2021
+   ],
+   "champion": [],
+   "wiki": "Nikola Vučević",
+   "revision": 1389076611
+  },
+  "6578": {
+   "name": "Harrison Barnes",
+   "allStar": [],
+   "champion": [
+    2015
+   ],
+   "wiki": "Harrison Barnes",
+   "revision": 1386525523
+  },
+  "6580": {
+   "name": "Bradley Beal",
+   "allStar": [
+    2018,
+    2019,
+    2021
+   ],
+   "champion": [],
+   "wiki": "Bradley Beal",
+   "revision": 1388445634
+  },
+  "6583": {
+   "name": "Anthony Davis",
+   "allStar": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2024,
+    2025
+   ],
+   "champion": [
+    2020
+   ],
+   "wiki": "Anthony Davis",
+   "revision": 1389068146
+  },
+  "6585": {
+   "name": "Andre Drummond",
+   "allStar": [
+    2016,
+    2018
+   ],
+   "champion": [],
+   "wiki": "Andre Drummond",
+   "revision": 1389074215
+  },
+  "6589": {
+   "name": "Draymond Green",
+   "allStar": [
+    2016,
+    2017,
+    2018,
+    2022
+   ],
+   "champion": [
+    2015,
+    2017,
+    2018,
+    2022
+   ],
+   "wiki": "Draymond Green",
+   "revision": 1389070476
+  },
+  "6606": {
+   "name": "Damian Lillard",
+   "allStar": [
+    2014,
+    2015,
+    2018,
+    2019,
+    2020,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "champion": [],
+   "wiki": "Damian Lillard",
+   "revision": 1389022074
+  },
+  "6609": {
+   "name": "Khris Middleton",
+   "allStar": [
+    2019,
+    2020,
+    2022
+   ],
+   "champion": [
+    2021
+   ],
+   "wiki": "Khris Middleton",
+   "revision": 1385746246
+  },
+  "2488653": {
+   "name": "Mason Plumlee",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Mason Plumlee",
+   "revision": 1388681309
+  },
+  "2490149": {
+   "name": "CJ McCollum",
+   "allStar": [],
+   "champion": [],
+   "wiki": "CJ McCollum",
+   "revision": 1386205839
+  },
+  "2528210": {
+   "name": "Tim Hardaway Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tim Hardaway Jr.",
+   "revision": 1381748431
+  },
+  "2528426": {
+   "name": "Jordan Clarkson",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Jordan Clarkson",
+   "revision": 1386302685
+  },
+  "2530530": {
+   "name": "T.J. McConnell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "T. J. McConnell",
+   "revision": 1387493701
+  },
+  "2578185": {
+   "name": "Dorian Finney-Smith",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dorian Finney-Smith",
+   "revision": 1381669383
+  },
+  "2580365": {
+   "name": "Larry Nance Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Larry Nance Jr.",
+   "revision": 1385768340
+  },
+  "2581018": {
+   "name": "Kentavious Caldwell-Pope",
+   "allStar": [],
+   "champion": [
+    2020,
+    2023
+   ],
+   "wiki": "Kentavious Caldwell-Pope",
+   "revision": 1385755274
+  },
+  "2581184": {
+   "name": "Anthony Gill",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Anthony Gill (basketball)",
+   "revision": 1385775628
+  },
+  "2583632": {
+   "name": "Royce O'Neale",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Royce O'Neale",
+   "revision": 1385652193
+  },
+  "2595516": {
+   "name": "Norman Powell",
+   "allStar": [
+    2026
+   ],
+   "champion": [
+    2019
+   ],
+   "wiki": "Norman Powell",
+   "revision": 1387169511
+  },
+  "2596112": {
+   "name": "Javonte Green",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Javonte Green",
+   "revision": 1386529834
+  },
+  "2990962": {
+   "name": "Taurean Prince",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Taurean Prince",
+   "revision": 1385771676
+  },
+  "2990969": {
+   "name": "Georges Niang",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Georges Niang",
+   "revision": 1389007633
+  },
+  "2990984": {
+   "name": "Buddy Hield",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Buddy Hield",
+   "revision": 1389005062
+  },
+  "2990992": {
+   "name": "Marcus Smart",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Marcus Smart",
+   "revision": 1386543851
+  },
+  "2991043": {
+   "name": "Caris LeVert",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Caris LeVert",
+   "revision": 1389005203
+  },
+  "2991070": {
+   "name": "Jerami Grant",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jerami Grant",
+   "revision": 1385754674
+  },
+  "2991139": {
+   "name": "Kris Dunn",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kris Dunn",
+   "revision": 1389010105
+  },
+  "2991230": {
+   "name": "Fred VanVleet",
+   "allStar": [
+    2022
+   ],
+   "champion": [
+    2019
+   ],
+   "wiki": "Fred VanVleet",
+   "revision": 1388969034
+  },
+  "2991235": {
+   "name": "Steven Adams",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Steven Adams",
+   "revision": 1389078584
+  },
+  "2991350": {
+   "name": "Alex Caruso",
+   "allStar": [],
+   "champion": [
+    2020,
+    2025
+   ],
+   "wiki": "Alex Caruso",
+   "revision": 1386901829
+  },
+  "2993874": {
+   "name": "Kyle Anderson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kyle Anderson (basketball)",
+   "revision": 1388498897
+  },
+  "2995706": {
+   "name": "Mario Hezonja",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Mario Hezonja",
+   "revision": 1386746090
+  },
+  "3032976": {
+   "name": "Rudy Gobert",
+   "allStar": [
+    2020,
+    2021,
+    2022
+   ],
+   "champion": [],
+   "wiki": "Rudy Gobert",
+   "revision": 1386557413
+  },
+  "3032977": {
+   "name": "Giannis Antetokounmpo",
+   "allStar": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2021
+   ],
+   "wiki": "Giannis Antetokounmpo",
+   "revision": 1388977447
+  },
+  "3032979": {
+   "name": "Dennis Schroder",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dennis Schröder",
+   "revision": 1388470271
+  },
+  "3037789": {
+   "name": "Bogdan Bogdanovic",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bogdan Bogdanović (basketball)",
+   "revision": 1388854409
+  },
+  "3059318": {
+   "name": "Joel Embiid",
+   "allStar": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "champion": [],
+   "wiki": "Joel Embiid",
+   "revision": 1388969505
+  },
+  "3059319": {
+   "name": "Andrew Wiggins",
+   "allStar": [
+    2022
+   ],
+   "champion": [
+    2022
+   ],
+   "wiki": "Andrew Wiggins",
+   "revision": 1388580316
+  },
+  "3062679": {
+   "name": "Josh Hart",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Josh Hart",
+   "revision": 1388969598
+  },
+  "3064290": {
+   "name": "Aaron Gordon",
+   "allStar": [],
+   "champion": [
+    2023
+   ],
+   "wiki": "Aaron Gordon",
+   "revision": 1387150650
+  },
+  "3064440": {
+   "name": "Zach LaVine",
+   "allStar": [
+    2021,
+    2022
+   ],
+   "champion": [],
+   "wiki": "Zach LaVine",
+   "revision": 1387343076
+  },
+  "3064482": {
+   "name": "Bobby Portis",
+   "allStar": [],
+   "champion": [
+    2021
+   ],
+   "wiki": "Bobby Portis",
+   "revision": 1388999272
+  },
+  "3064514": {
+   "name": "Julius Randle",
+   "allStar": [
+    2021,
+    2023,
+    2024
+   ],
+   "champion": [],
+   "wiki": "Julius Randle",
+   "revision": 1385754194
+  },
+  "3064560": {
+   "name": "Luke Kornet",
+   "allStar": [],
+   "champion": [
+    2024
+   ],
+   "wiki": "Luke Kornet",
+   "revision": 1386669417
+  },
+  "3078576": {
+   "name": "Derrick White",
+   "allStar": [],
+   "champion": [
+    2024
+   ],
+   "wiki": "Derrick White",
+   "revision": 1389070326
+  },
+  "3102529": {
+   "name": "Clint Capela",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Clint Capela",
+   "revision": 1385760819
+  },
+  "3102530": {
+   "name": "Jusuf Nurkic",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jusuf Nurkić",
+   "revision": 1385750598
+  },
+  "3102531": {
+   "name": "Kristaps Porzingis",
+   "allStar": [
+    2018
+   ],
+   "champion": [
+    2024
+   ],
+   "wiki": "Kristaps Porziņģis",
+   "revision": 1389089086
+  },
+  "3112335": {
+   "name": "Nikola Jokic",
+   "allStar": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2023
+   ],
+   "wiki": "Nikola Jokić",
+   "revision": 1388501842
+  },
+  "3133602": {
+   "name": "Svi Mykhailiuk",
+   "allStar": [],
+   "champion": [
+    2024
+   ],
+   "wiki": "Sviatoslav Mykhailiuk",
+   "revision": 1388657121
+  },
+  "3133603": {
+   "name": "Kelly Oubre Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kelly Oubre Jr.",
+   "revision": 1389073911
+  },
+  "3133626": {
+   "name": "Kenrich Williams",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Kenrich Williams",
+   "revision": 1385795677
+  },
+  "3133628": {
+   "name": "Myles Turner",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Myles Turner",
+   "revision": 1388865107
+  },
+  "3133635": {
+   "name": "Jevon Carter",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jevon Carter",
+   "revision": 1386383692
+  },
+  "3134903": {
+   "name": "Gary Payton II",
+   "allStar": [],
+   "champion": [
+    2022
+   ],
+   "wiki": "Gary Payton II",
+   "revision": 1389071249
+  },
+  "3134907": {
+   "name": "Kyle Kuzma",
+   "allStar": [],
+   "champion": [
+    2020
+   ],
+   "wiki": "Kyle Kuzma",
+   "revision": 1386482001
+  },
+  "3134908": {
+   "name": "Jakob Poeltl",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jakob Pöltl",
+   "revision": 1388969286
+  },
+  "3134916": {
+   "name": "Jordan McLaughlin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jordan McLaughlin",
+   "revision": 1385796797
+  },
+  "3135045": {
+   "name": "Grayson Allen",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Grayson Allen",
+   "revision": 1389007766
+  },
+  "3135046": {
+   "name": "Tyus Jones",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tyus Jones",
+   "revision": 1388971133
+  },
+  "3136193": {
+   "name": "Devin Booker",
+   "allStar": [
+    2020,
+    2021,
+    2022,
+    2024,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Devin Booker",
+   "revision": 1389006749
+  },
+  "3136195": {
+   "name": "Karl-Anthony Towns",
+   "allStar": [
+    2018,
+    2019,
+    2022,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2026
+   ],
+   "wiki": "Karl-Anthony Towns",
+   "revision": 1389009825
+  },
+  "3136196": {
+   "name": "Trey Lyles",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Trey Lyles",
+   "revision": 1385763010
+  },
+  "3136777": {
+   "name": "Jae'Sean Tate",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jae'Sean Tate",
+   "revision": 1385795890
+  },
+  "3137259": {
+   "name": "Gabe Vincent",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Gabe Vincent",
+   "revision": 1387552441
+  },
+  "3138160": {
+   "name": "Caleb Martin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Caleb Martin (basketball)",
+   "revision": 1389069110
+  },
+  "3138196": {
+   "name": "Cameron Johnson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cameron Johnson",
+   "revision": 1385795809
+  },
+  "3146557": {
+   "name": "Jock Landale",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jock Landale",
+   "revision": 1386383790
+  },
+  "3147657": {
+   "name": "Mikal Bridges",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Mikal Bridges",
+   "revision": 1387484314
+  },
+  "3149673": {
+   "name": "Pascal Siakam",
+   "allStar": [
+    2020,
+    2023,
+    2025,
+    2026
+   ],
+   "champion": [
+    2019
+   ],
+   "wiki": "Pascal Siakam",
+   "revision": 1387544904
+  },
+  "3150844": {
+   "name": "Moritz Wagner",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Moritz Wagner (basketball)",
+   "revision": 1386076873
+  },
+  "3155526": {
+   "name": "Dillon Brooks",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dillon Brooks",
+   "revision": 1389006792
+  },
+  "3155535": {
+   "name": "Kevon Looney",
+   "allStar": [],
+   "champion": [
+    2017,
+    2018,
+    2022
+   ],
+   "wiki": "Kevon Looney",
+   "revision": 1386747728
+  },
+  "3155942": {
+   "name": "Domantas Sabonis",
+   "allStar": [
+    2020,
+    2021,
+    2023
+   ],
+   "champion": [],
+   "wiki": "Domantas Sabonis",
+   "revision": 1389070439
+  },
+  "3157465": {
+   "name": "Duncan Robinson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Duncan Robinson",
+   "revision": 1387884228
+  },
+  "3899664": {
+   "name": "Simone Fontecchio",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Simone Fontecchio",
+   "revision": 1385768865
+  },
+  "3904625": {
+   "name": "Tacko Fall",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tacko Fall",
+   "revision": 1388953092
+  },
+  "3907387": {
+   "name": "Ben Simmons",
+   "allStar": [
+    2019,
+    2020,
+    2021
+   ],
+   "champion": [],
+   "wiki": "Ben Simmons",
+   "revision": 1387997384
+  },
+  "3907497": {
+   "name": "Dejounte Murray",
+   "allStar": [
+    2022
+   ],
+   "champion": [],
+   "wiki": "Dejounte Murray",
+   "revision": 1386040226
+  },
+  "3907498": {
+   "name": "Matisse Thybulle",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Matisse Thybulle",
+   "revision": 1388066376
+  },
+  "3907823": {
+   "name": "Terance Mann",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Terance Mann",
+   "revision": 1385800343
+  },
+  "3908809": {
+   "name": "Donovan Mitchell",
+   "allStar": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Donovan Mitchell",
+   "revision": 1388150010
+  },
+  "3908845": {
+   "name": "John Collins",
+   "allStar": [],
+   "champion": [],
+   "wiki": "John Collins (basketball)",
+   "revision": 1381345697
+  },
+  "3912848": {
+   "name": "Dean Wade",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dean Wade",
+   "revision": 1385793827
+  },
+  "3913174": {
+   "name": "Luke Kennard",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Luke Kennard",
+   "revision": 1381838906
+  },
+  "3913176": {
+   "name": "Brandon Ingram",
+   "allStar": [
+    2020,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Brandon Ingram",
+   "revision": 1388256771
+  },
+  "3914044": {
+   "name": "Landry Shamet",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Landry Shamet",
+   "revision": 1388911078
+  },
+  "3917376": {
+   "name": "Jaylen Brown",
+   "allStar": [
+    2021,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2024
+   ],
+   "wiki": "Jaylen Brown",
+   "revision": 1386383390
+  },
+  "3934672": {
+   "name": "Jalen Brunson",
+   "allStar": [
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2026
+   ],
+   "wiki": "Jalen Brunson",
+   "revision": 1386528433
+  },
+  "3934673": {
+   "name": "Donte DiVincenzo",
+   "allStar": [],
+   "champion": [
+    2021
+   ],
+   "wiki": "Donte DiVincenzo",
+   "revision": 1389006879
+  },
+  "3934719": {
+   "name": "OG Anunoby",
+   "allStar": [],
+   "champion": [
+    2019,
+    2026
+   ],
+   "wiki": "OG Anunoby",
+   "revision": 1388526515
+  },
+  "3934723": {
+   "name": "Thomas Bryant",
+   "allStar": [],
+   "champion": [
+    2023
+   ],
+   "wiki": "Thomas Bryant",
+   "revision": 1386562836
+  },
+  "3936099": {
+   "name": "Derrick Jones Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Derrick Jones Jr.",
+   "revision": 1387149627
+  },
+  "3936299": {
+   "name": "Jamal Murray",
+   "allStar": [
+    2026
+   ],
+   "champion": [
+    2023
+   ],
+   "wiki": "Jamal Murray",
+   "revision": 1388969312
+  },
+  "3945274": {
+   "name": "Luka Doncic",
+   "allStar": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Luka Dončić",
+   "revision": 1389075130
+  },
+  "4017837": {
+   "name": "Ivica Zubac",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ivica Zubac",
+   "revision": 1385776455
+  },
+  "4065648": {
+   "name": "Jayson Tatum",
+   "allStar": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "champion": [
+    2024
+   ],
+   "wiki": "Jayson Tatum",
+   "revision": 1386529996
+  },
+  "4065654": {
+   "name": "Jonathan Isaac",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jonathan Isaac",
+   "revision": 1385653342
+  },
+  "4065663": {
+   "name": "Josh Okogie",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Josh Okogie",
+   "revision": 1381431801
+  },
+  "4065673": {
+   "name": "Tony Bradley",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tony Bradley (basketball)",
+   "revision": 1388975195
+  },
+  "4065731": {
+   "name": "Jay Huff",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jay Huff",
+   "revision": 1385805511
+  },
+  "4065732": {
+   "name": "De'Andre Hunter",
+   "allStar": [],
+   "champion": [],
+   "wiki": "De'Andre Hunter",
+   "revision": 1385796602
+  },
+  "4065733": {
+   "name": "Ty Jerome",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ty Jerome",
+   "revision": 1386871456
+  },
+  "4065778": {
+   "name": "Max Strus",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Max Strus",
+   "revision": 1387825795
+  },
+  "4065804": {
+   "name": "Sam Hauser",
+   "allStar": [],
+   "champion": [
+    2024
+   ],
+   "wiki": "Sam Hauser",
+   "revision": 1388970722
+  },
+  "4065813": {
+   "name": "Alpha Diallo",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Alpha Diallo (basketball, born 1997)",
+   "revision": 1385804376
+  },
+  "4066211": {
+   "name": "Robert Williams III",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Robert Williams III",
+   "revision": 1386387835
+  },
+  "4066218": {
+   "name": "Grant Williams",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Grant Williams (basketball)",
+   "revision": 1386524836
+  },
+  "4066259": {
+   "name": "De'Aaron Fox",
+   "allStar": [
+    2023,
+    2026
+   ],
+   "champion": [],
+   "wiki": "De'Aaron Fox",
+   "revision": 1386517102
+  },
+  "4066261": {
+   "name": "Bam Adebayo",
+   "allStar": [
+    2020,
+    2023,
+    2024
+   ],
+   "champion": [],
+   "wiki": "Bam Adebayo",
+   "revision": 1387549513
+  },
+  "4066262": {
+   "name": "Malik Monk",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Malik Monk",
+   "revision": 1385776212
+  },
+  "4066268": {
+   "name": "Duop Reath",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Duop Reath",
+   "revision": 1387690046
+  },
+  "4066320": {
+   "name": "Desmond Bane",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Desmond Bane",
+   "revision": 1386787334
+  },
+  "4066328": {
+   "name": "Jarrett Allen",
+   "allStar": [
+    2022
+   ],
+   "champion": [],
+   "wiki": "Jarrett Allen",
+   "revision": 1380723582
+  },
+  "4066336": {
+   "name": "Lauri Markkanen",
+   "allStar": [
+    2023
+   ],
+   "champion": [],
+   "wiki": "Lauri Markkanen",
+   "revision": 1386538961
+  },
+  "4066354": {
+   "name": "Payton Pritchard",
+   "allStar": [],
+   "champion": [
+    2024
+   ],
+   "wiki": "Payton Pritchard",
+   "revision": 1386552859
+  },
+  "4066372": {
+   "name": "Kevin Huerter",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kevin Huerter",
+   "revision": 1387902869
+  },
+  "4066383": {
+   "name": "Miles Bridges",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Miles Bridges",
+   "revision": 1389011827
+  },
+  "4066399": {
+   "name": "Micah Potter",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Micah Potter",
+   "revision": 1387406572
+  },
+  "4066436": {
+   "name": "De'Anthony Melton",
+   "allStar": [],
+   "champion": [],
+   "wiki": "De'Anthony Melton",
+   "revision": 1385793631
+  },
+  "4066457": {
+   "name": "Austin Reaves",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Austin Reaves",
+   "revision": 1385807588
+  },
+  "4066648": {
+   "name": "Rui Hachimura",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Rui Hachimura",
+   "revision": 1389077697
+  },
+  "4066650": {
+   "name": "Zach Collins",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Zach Collins",
+   "revision": 1367704113
+  },
+  "4066757": {
+   "name": "Sam Merrill",
+   "allStar": [],
+   "champion": [
+    2021
+   ],
+   "wiki": "Sam Merrill",
+   "revision": 1385800600
+  },
+  "4066993": {
+   "name": "Dru Smith",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dru Smith",
+   "revision": 1389070506
+  },
+  "4222252": {
+   "name": "Isaiah Hartenstein",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Isaiah Hartenstein",
+   "revision": 1386980497
+  },
+  "4277811": {
+   "name": "Collin Sexton",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Collin Sexton",
+   "revision": 1385787654
+  },
+  "4277813": {
+   "name": "Herbert Jones",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Herbert Jones (basketball)",
+   "revision": 1385808117
+  },
+  "4277843": {
+   "name": "Gary Trent Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Gary Trent Jr.",
+   "revision": 1385787660
+  },
+  "4277847": {
+   "name": "Wendell Carter Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Wendell Carter Jr.",
+   "revision": 1388975877
+  },
+  "4277848": {
+   "name": "Marvin Bagley III",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Marvin Bagley III",
+   "revision": 1387019618
+  },
+  "4277869": {
+   "name": "Jose Alvarado",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Jose Alvarado (basketball)",
+   "revision": 1385879564
+  },
+  "4277905": {
+   "name": "Trae Young",
+   "allStar": [
+    2020,
+    2022,
+    2024,
+    2025
+   ],
+   "champion": [],
+   "wiki": "Trae Young",
+   "revision": 1387339185
+  },
+  "4277919": {
+   "name": "Mo Bamba",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Mo Bamba",
+   "revision": 1389011919
+  },
+  "4277922": {
+   "name": "Jericho Sims",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jericho Sims",
+   "revision": 1385809129
+  },
+  "4277951": {
+   "name": "Luka Garza",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Luka Garza",
+   "revision": 1387222566
+  },
+  "4277956": {
+   "name": "Jordan Poole",
+   "allStar": [],
+   "champion": [
+    2022
+   ],
+   "wiki": "Jordan Poole",
+   "revision": 1386533039
+  },
+  "4277961": {
+   "name": "Jaren Jackson Jr.",
+   "allStar": [
+    2023,
+    2025
+   ],
+   "champion": [],
+   "wiki": "Jaren Jackson Jr.",
+   "revision": 1383903214
+  },
+  "4278039": {
+   "name": "Nickeil Alexander-Walker",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nickeil Alexander-Walker",
+   "revision": 1389012433
+  },
+  "4278049": {
+   "name": "Daniel Gafford",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Daniel Gafford",
+   "revision": 1386515671
+  },
+  "4278053": {
+   "name": "Davion Mitchell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Davion Mitchell",
+   "revision": 1386516977
+  },
+  "4278067": {
+   "name": "Nic Claxton",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nic Claxton",
+   "revision": 1387414304
+  },
+  "4278073": {
+   "name": "Shai Gilgeous-Alexander",
+   "allStar": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [
+    2025
+   ],
+   "wiki": "Shai Gilgeous-Alexander",
+   "revision": 1387441278
+  },
+  "4278076": {
+   "name": "Nick Richards",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nick Richards",
+   "revision": 1386550806
+  },
+  "4278077": {
+   "name": "Jarred Vanderbilt",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jarred Vanderbilt",
+   "revision": 1385123886
+  },
+  "4278104": {
+   "name": "Michael Porter Jr.",
+   "allStar": [],
+   "champion": [
+    2023
+   ],
+   "wiki": "Michael Porter Jr.",
+   "revision": 1385787178
+  },
+  "4278129": {
+   "name": "Deandre Ayton",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Deandre Ayton",
+   "revision": 1386517133
+  },
+  "4278355": {
+   "name": "Obi Toppin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Obi Toppin",
+   "revision": 1387327623
+  },
+  "4278402": {
+   "name": "Jordan Goodwin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jordan Goodwin",
+   "revision": 1389009501
+  },
+  "4278562": {
+   "name": "Paul Reed",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Paul Reed (basketball)",
+   "revision": 1385803534
+  },
+  "4278572": {
+   "name": "Jamal Cain",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jamal Cain",
+   "revision": 1385810915
+  },
+  "4278580": {
+   "name": "Sandro Mamukelashvili",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Sandro Mamukelashvili",
+   "revision": 1386850489
+  },
+  "4278594": {
+   "name": "Naji Marshall",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Naji Marshall",
+   "revision": 1372669383
+  },
+  "4279318": {
+   "name": "Daeqwon Plowden",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Daeqwon Plowden",
+   "revision": 1385812272
+  },
+  "4279888": {
+   "name": "Ja Morant",
+   "allStar": [
+    2022,
+    2023
+   ],
+   "champion": [],
+   "wiki": "Ja Morant",
+   "revision": 1388976014
+  },
+  "4280151": {
+   "name": "Corey Kispert",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Corey Kispert",
+   "revision": 1386514707
+  },
+  "4280245": {
+   "name": "Jamaree Bouyea",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jamaree Bouyea",
+   "revision": 1385810106
+  },
+  "4348700": {
+   "name": "Goga Bitadze",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Goga Bitadze",
+   "revision": 1385785475
+  },
+  "4351851": {
+   "name": "Anfernee Simons",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Anfernee Simons",
+   "revision": 1387381445
+  },
+  "4351852": {
+   "name": "Mitchell Robinson",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Mitchell Robinson",
+   "revision": 1387406267
+  },
+  "4395625": {
+   "name": "RJ Barrett",
+   "allStar": [],
+   "champion": [],
+   "wiki": "RJ Barrett",
+   "revision": 1385789309
+  },
+  "4395626": {
+   "name": "Tre Jones",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tre Jones",
+   "revision": 1386564185
+  },
+  "4395628": {
+   "name": "Zion Williamson",
+   "allStar": [
+    2021,
+    2023
+   ],
+   "champion": [],
+   "wiki": "Zion Williamson",
+   "revision": 1386390164
+  },
+  "4395630": {
+   "name": "Devin Vassell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Devin Vassell",
+   "revision": 1386519002
+  },
+  "4395650": {
+   "name": "Leaky Black",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Leaky Black",
+   "revision": 1387692736
+  },
+  "4395651": {
+   "name": "Coby White",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Coby White",
+   "revision": 1386514206
+  },
+  "4395702": {
+   "name": "Isaiah Joe",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Isaiah Joe",
+   "revision": 1386382758
+  },
+  "4395712": {
+   "name": "Andrew Nembhard",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Andrew Nembhard",
+   "revision": 1387517171
+  },
+  "4395723": {
+   "name": "Keldon Johnson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Keldon Johnson",
+   "revision": 1385793988
+  },
+  "4395724": {
+   "name": "Immanuel Quickley",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Immanuel Quickley",
+   "revision": 1387696142
+  },
+  "4395725": {
+   "name": "Tyler Herro",
+   "allStar": [
+    2025
+   ],
+   "champion": [],
+   "wiki": "Tyler Herro",
+   "revision": 1388412888
+  },
+  "4396818": {
+   "name": "Jordan Miller",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jordan Miller (basketball)",
+   "revision": 1385813257
+  },
+  "4396907": {
+   "name": "Darius Garland",
+   "allStar": [
+    2022,
+    2025
+   ],
+   "champion": [],
+   "wiki": "Darius Garland",
+   "revision": 1387372157
+  },
+  "4396909": {
+   "name": "Aaron Nesmith",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Aaron Nesmith",
+   "revision": 1387380477
+  },
+  "4396971": {
+   "name": "Naz Reid",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Naz Reid",
+   "revision": 1385518492
+  },
+  "4396993": {
+   "name": "Tyrese Haliburton",
+   "allStar": [
+    2023,
+    2024
+   ],
+   "champion": [],
+   "wiki": "Tyrese Haliburton",
+   "revision": 1387440548
+  },
+  "4397002": {
+   "name": "Ayo Dosunmu",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ayo Dosunmu",
+   "revision": 1386749167
+  },
+  "4397014": {
+   "name": "Quentin Grimes",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Quentin Grimes",
+   "revision": 1386866874
+  },
+  "4397020": {
+   "name": "Luguentz Dort",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Luguentz Dort",
+   "revision": 1389075103
+  },
+  "4397040": {
+   "name": "Brandon Williams",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Brandon Williams (basketball, born 1999)",
+   "revision": 1381441522
+  },
+  "4397077": {
+   "name": "Jaxson Hayes",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaxson Hayes",
+   "revision": 1384658636
+  },
+  "4397114": {
+   "name": "Cormac Ryan",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cormac Ryan",
+   "revision": 1385814433
+  },
+  "4397136": {
+   "name": "Saddiq Bey",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Saddiq Bey",
+   "revision": 1388262171
+  },
+  "4397140": {
+   "name": "Kevin Porter Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kevin Porter Jr.",
+   "revision": 1388425772
+  },
+  "4397183": {
+   "name": "Aaron Wiggins",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Aaron Wiggins",
+   "revision": 1387687390
+  },
+  "4397189": {
+   "name": "Jalen Smith",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jalen Smith",
+   "revision": 1389008562
+  },
+  "4397204": {
+   "name": "Colin Castleton",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Colin Castleton",
+   "revision": 1385808501
+  },
+  "4397233": {
+   "name": "Pete Nance",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Pete Nance",
+   "revision": 1381159265
+  },
+  "4397251": {
+   "name": "Ron Harper Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ron Harper Jr.",
+   "revision": 1387674811
+  },
+  "4397424": {
+   "name": "Neemias Queta",
+   "allStar": [],
+   "champion": [
+    2024
+   ],
+   "wiki": "Neemias Queta",
+   "revision": 1387418055
+  },
+  "4397449": {
+   "name": "Elijah Harkless",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Elijah Harkless",
+   "revision": 1387662652
+  },
+  "4397475": {
+   "name": "AJ Green",
+   "allStar": [],
+   "champion": [],
+   "wiki": "A. J. Green (basketball)",
+   "revision": 1386807276
+  },
+  "4397688": {
+   "name": "Trey Murphy III",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Trey Murphy III",
+   "revision": 1388414144
+  },
+  "4397784": {
+   "name": "Malachi Smith",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Malachi Smith (basketball)",
+   "revision": 1386176224
+  },
+  "4397882": {
+   "name": "Tolu Smith",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tolu Smith",
+   "revision": 1385816586
+  },
+  "4397886": {
+   "name": "Charles Bassey",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Charles Bassey",
+   "revision": 1387385872
+  },
+  "4398207": {
+   "name": "Jalen Slawson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jalen Slawson",
+   "revision": 1385813121
+  },
+  "4398390": {
+   "name": "Jalen Pickett",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jalen Pickett",
+   "revision": 1385803564
+  },
+  "4411057": {
+   "name": "Kevin McCullar Jr.",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Kevin McCullar Jr.",
+   "revision": 1387862845
+  },
+  "4431671": {
+   "name": "Jaden McDaniels",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaden McDaniels",
+   "revision": 1388548309
+  },
+  "4431675": {
+   "name": "Trendon Watford",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Trendon Watford",
+   "revision": 1383586838
+  },
+  "4431678": {
+   "name": "Tyrese Maxey",
+   "allStar": [
+    2024,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Tyrese Maxey",
+   "revision": 1386857685
+  },
+  "4431679": {
+   "name": "Precious Achiuwa",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Precious Achiuwa",
+   "revision": 1385800810
+  },
+  "4431680": {
+   "name": "Onyeka Okongwu",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Onyeka Okongwu",
+   "revision": 1381726431
+  },
+  "4431684": {
+   "name": "Trayce Jackson-Davis",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Trayce Jackson-Davis",
+   "revision": 1385800572
+  },
+  "4431687": {
+   "name": "Patrick Williams",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Patrick Williams (basketball)",
+   "revision": 1385803580
+  },
+  "4431690": {
+   "name": "Zeke Nnaji",
+   "allStar": [],
+   "champion": [
+    2023
+   ],
+   "wiki": "Zeke Nnaji",
+   "revision": 1386568513
+  },
+  "4431695": {
+   "name": "Drew Timme",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Drew Timme",
+   "revision": 1388150048
+  },
+  "4431714": {
+   "name": "Jalen Wilson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jalen Wilson",
+   "revision": 1389008572
+  },
+  "4431734": {
+   "name": "Tristan Enaruna",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tristan Enaruna",
+   "revision": 1385801286
+  },
+  "4431736": {
+   "name": "Toumani Camara",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Toumani Camara",
+   "revision": 1385813467
+  },
+  "4431752": {
+   "name": "Kobe Brown",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kobe Brown",
+   "revision": 1385813213
+  },
+  "4431767": {
+   "name": "Christian Braun",
+   "allStar": [],
+   "champion": [
+    2023
+   ],
+   "wiki": "Christian Braun",
+   "revision": 1385809171
+  },
+  "4431772": {
+   "name": "Myron Gardner",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Myron Gardner",
+   "revision": 1385816493
+  },
+  "4431785": {
+   "name": "Scotty Pippen Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Scotty Pippen Jr.",
+   "revision": 1385804491
+  },
+  "4431786": {
+   "name": "Keshad Johnson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Keshad Johnson",
+   "revision": 1385814858
+  },
+  "4431823": {
+   "name": "Miles McBride",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Miles McBride",
+   "revision": 1385807566
+  },
+  "4431893": {
+   "name": "Jamison Battle",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jamison Battle",
+   "revision": 1385810801
+  },
+  "4431941": {
+   "name": "RayJ Dennis",
+   "allStar": [],
+   "champion": [],
+   "wiki": "RayJ Dennis",
+   "revision": 1385813522
+  },
+  "4432107": {
+   "name": "Marcus Sasser",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Marcus Sasser",
+   "revision": 1386482393
+  },
+  "4432158": {
+   "name": "Evan Mobley",
+   "allStar": [
+    2025
+   ],
+   "champion": [],
+   "wiki": "Evan Mobley",
+   "revision": 1385436027
+  },
+  "4432165": {
+   "name": "Jalen Suggs",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jalen Suggs",
+   "revision": 1385803730
+  },
+  "4432166": {
+   "name": "Cade Cunningham",
+   "allStar": [
+    2025,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Cade Cunningham",
+   "revision": 1388975895
+  },
+  "4432170": {
+   "name": "Isaiah Jackson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Isaiah Jackson (basketball)",
+   "revision": 1385808970
+  },
+  "4432171": {
+   "name": "Moses Moody",
+   "allStar": [],
+   "champion": [
+    2022
+   ],
+   "wiki": "Moses Moody",
+   "revision": 1385806347
+  },
+  "4432174": {
+   "name": "Cam Thomas",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cam Thomas",
+   "revision": 1389048374
+  },
+  "4432181": {
+   "name": "Julian Strawther",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Julian Strawther",
+   "revision": 1385879650
+  },
+  "4432185": {
+   "name": "Micah Peavy",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Micah Peavy",
+   "revision": 1383610587
+  },
+  "4432187": {
+   "name": "Reece Beekman",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Reece Beekman",
+   "revision": 1387872381
+  },
+  "4432194": {
+   "name": "Day'Ron Sharpe",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Day'Ron Sharpe",
+   "revision": 1385803836
+  },
+  "4432241": {
+   "name": "Jamal Shead",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jamal Shead",
+   "revision": 1388218722
+  },
+  "4432247": {
+   "name": "Jaylen Clark",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaylen Clark",
+   "revision": 1388905037
+  },
+  "4432446": {
+   "name": "Jabari Walker",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jabari Walker",
+   "revision": 1385882104
+  },
+  "4432573": {
+   "name": "Paolo Banchero",
+   "allStar": [
+    2024
+   ],
+   "champion": [],
+   "wiki": "Paolo Banchero",
+   "revision": 1385805734
+  },
+  "4432582": {
+   "name": "Max Christie",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Max Christie",
+   "revision": 1383794577
+  },
+  "4432586": {
+   "name": "Nate Bittle",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nate Bittle",
+   "revision": 1387052532
+  },
+  "4432639": {
+   "name": "Jabari Smith Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jabari Smith Jr.",
+   "revision": 1386519595
+  },
+  "4432737": {
+   "name": "Jaden Bradley",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaden Bradley",
+   "revision": 1386176311
+  },
+  "4432810": {
+   "name": "Isaiah Stewart",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Isaiah Stewart",
+   "revision": 1385799933
+  },
+  "4432811": {
+   "name": "Josh Green",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Josh Green (basketball)",
+   "revision": 1388911847
+  },
+  "4432816": {
+   "name": "LaMelo Ball",
+   "allStar": [
+    2022
+   ],
+   "champion": [],
+   "wiki": "LaMelo Ball",
+   "revision": 1389074224
+  },
+  "4432819": {
+   "name": "Tre Mann",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tre Mann",
+   "revision": 1385801016
+  },
+  "4432822": {
+   "name": "Isaac Okoro",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Isaac Okoro",
+   "revision": 1386527442
+  },
+  "4432823": {
+   "name": "Jaylin Williams",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Jaylin Williams (basketball, born 2002)",
+   "revision": 1385811814
+  },
+  "4432827": {
+   "name": "Oscar Tshiebwe",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Oscar Tshiebwe",
+   "revision": 1385802195
+  },
+  "4432847": {
+   "name": "Terrence Shannon Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Terrence Shannon Jr.",
+   "revision": 1366490588
+  },
+  "4432848": {
+   "name": "Jaime Jaquez Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaime Jaquez Jr.",
+   "revision": 1382145129
+  },
+  "4432907": {
+   "name": "Justin Champagnie",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Justin Champagnie",
+   "revision": 1378843452
+  },
+  "4433076": {
+   "name": "Ben Sheppard",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ben Sheppard (basketball)",
+   "revision": 1385813432
+  },
+  "4433083": {
+   "name": "Cam Spencer",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cam Spencer",
+   "revision": 1387874338
+  },
+  "4433134": {
+   "name": "Scottie Barnes",
+   "allStar": [
+    2024,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Scottie Barnes",
+   "revision": 1388822482
+  },
+  "4433136": {
+   "name": "Walker Kessler",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Walker Kessler",
+   "revision": 1385808687
+  },
+  "4433137": {
+   "name": "Ziaire Williams",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ziaire Williams",
+   "revision": 1385802324
+  },
+  "4433144": {
+   "name": "Caleb Love",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Caleb Love",
+   "revision": 1385803844
+  },
+  "4433149": {
+   "name": "LJ Cryer",
+   "allStar": [],
+   "champion": [],
+   "wiki": "LJ Cryer",
+   "revision": 1385810613
+  },
+  "4433159": {
+   "name": "Dalen Terry",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dalen Terry",
+   "revision": 1386931465
+  },
+  "4433174": {
+   "name": "Dylan Cardwell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dylan Cardwell",
+   "revision": 1389040591
+  },
+  "4433188": {
+   "name": "Devin Carter",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Devin Carter",
+   "revision": 1385814807
+  },
+  "4433192": {
+   "name": "Tari Eason",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tari Eason",
+   "revision": 1380887805
+  },
+  "4433225": {
+   "name": "Tyler Kolek",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Tyler Kolek (basketball)",
+   "revision": 1384294890
+  },
+  "4433247": {
+   "name": "Jonathan Kuminga",
+   "allStar": [],
+   "champion": [
+    2022
+   ],
+   "wiki": "Jonathan Kuminga",
+   "revision": 1388388695
+  },
+  "4433249": {
+   "name": "Moussa Diabate",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Moussa Diabaté",
+   "revision": 1385806458
+  },
+  "4433255": {
+   "name": "Chet Holmgren",
+   "allStar": [
+    2026
+   ],
+   "champion": [
+    2025
+   ],
+   "wiki": "Chet Holmgren",
+   "revision": 1386379021
+  },
+  "4433287": {
+   "name": "Brandon Miller",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Brandon Miller (basketball, born 2002)",
+   "revision": 1385812470
+  },
+  "4433569": {
+   "name": "Johni Broome",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Johni Broome",
+   "revision": 1387643955
+  },
+  "4433599": {
+   "name": "Arthur Kaluma",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Arthur Kaluma",
+   "revision": 1384749455
+  },
+  "4433607": {
+   "name": "DaRon Holmes II",
+   "allStar": [],
+   "champion": [],
+   "wiki": "DaRon Holmes II",
+   "revision": 1387810870
+  },
+  "4433618": {
+   "name": "Harrison Ingram",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Harrison Ingram",
+   "revision": 1385807188
+  },
+  "4433621": {
+   "name": "Jalen Duren",
+   "allStar": [
+    2026
+   ],
+   "champion": [],
+   "wiki": "Jalen Duren",
+   "revision": 1384453212
+  },
+  "4433627": {
+   "name": "Keyonte George",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Keyonte George",
+   "revision": 1385810079
+  },
+  "4433629": {
+   "name": "Ryan Nembhard",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ryan Nembhard",
+   "revision": 1386964024
+  },
+  "4437244": {
+   "name": "Jalen Green",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jalen Green",
+   "revision": 1385798760
+  },
+  "4565698": {
+   "name": "Bryce Hopkins",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bryce Hopkins",
+   "revision": 1385813033
+  },
+  "4566434": {
+   "name": "Franz Wagner",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Franz Wagner",
+   "revision": 1385801282
+  },
+  "4576060": {
+   "name": "Ryan Kalkbrenner",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ryan Kalkbrenner",
+   "revision": 1385809441
+  },
+  "4576086": {
+   "name": "Bryce McGowens",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bryce McGowens",
+   "revision": 1380921098
+  },
+  "4576087": {
+   "name": "Peyton Watson",
+   "allStar": [],
+   "champion": [
+    2023
+   ],
+   "wiki": "Peyton Watson",
+   "revision": 1385807123
+  },
+  "4578893": {
+   "name": "Vit Krejci",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Vít Krejčí",
+   "revision": 1385806279
+  },
+  "4591725": {
+   "name": "Ryan Rollins",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ryan Rollins",
+   "revision": 1389012765
+  },
+  "4592427": {
+   "name": "Spencer Jones",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Spencer Jones (basketball)",
+   "revision": 1382682364
+  },
+  "4592435": {
+   "name": "Branden Carlson",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Branden Carlson",
+   "revision": 1385814369
+  },
+  "4592479": {
+   "name": "Julian Champagnie",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Julian Champagnie",
+   "revision": 1385807946
+  },
+  "4592492": {
+   "name": "Bones Hyland",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bones Hyland",
+   "revision": 1385807909
+  },
+  "4592691": {
+   "name": "Jake LaRavia",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jake LaRavia",
+   "revision": 1381089960
+  },
+  "4592714": {
+   "name": "Pat Spencer",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Pat Spencer",
+   "revision": 1387704916
+  },
+  "4592829": {
+   "name": "Quenton Jackson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Quenton Jackson",
+   "revision": 1385811586
+  },
+  "4592857": {
+   "name": "Isaiah Crawford",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Isaiah Crawford",
+   "revision": 1383122216
+  },
+  "4592979": {
+   "name": "Zyon Pullin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Zyon Pullin",
+   "revision": 1388582957
+  },
+  "4593016": {
+   "name": "Quinten Post",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Quinten Post",
+   "revision": 1381440262
+  },
+  "4593034": {
+   "name": "Alex Morales",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Alex Morales",
+   "revision": 1385809094
+  },
+  "4593043": {
+   "name": "John Tonje",
+   "allStar": [],
+   "champion": [],
+   "wiki": "John Tonje",
+   "revision": 1386191925
+  },
+  "4593049": {
+   "name": "Orlando Robinson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Orlando Robinson",
+   "revision": 1387666368
+  },
+  "4593125": {
+   "name": "Santi Aldama",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Santi Aldama",
+   "revision": 1387707817
+  },
+  "4593803": {
+   "name": "Jalen Williams",
+   "allStar": [
+    2025
+   ],
+   "champion": [
+    2025
+   ],
+   "wiki": "Jalen Williams",
+   "revision": 1385811632
+  },
+  "4593841": {
+   "name": "Baylor Scheierman",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Baylor Scheierman",
+   "revision": 1389041431
+  },
+  "4594268": {
+   "name": "Anthony Edwards",
+   "allStar": [
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Anthony Edwards (basketball)",
+   "revision": 1388260043
+  },
+  "4594326": {
+   "name": "Kris Murray",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kris Murray",
+   "revision": 1386537487
+  },
+  "4594327": {
+   "name": "Keegan Murray",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Keegan Murray",
+   "revision": 1386384652
+  },
+  "4595400": {
+   "name": "Olivier-Maxence Prosper",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Olivier-Maxence Prosper",
+   "revision": 1388730979
+  },
+  "4596528": {
+   "name": "Lawson Lovering",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Lawson Lovering",
+   "revision": 1388681655
+  },
+  "4601023": {
+   "name": "Oso Ighodaro",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Oso Ighodaro",
+   "revision": 1367358839
+  },
+  "4601025": {
+   "name": "Pelle Larsson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Pelle Larsson",
+   "revision": 1385854867
+  },
+  "4602025": {
+   "name": "Sion James",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Sion James",
+   "revision": 1385816758
+  },
+  "4606840": {
+   "name": "Jamir Watkins",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jamir Watkins",
+   "revision": 1382348091
+  },
+  "4683021": {
+   "name": "Deni Avdija",
+   "allStar": [
+    2026
+   ],
+   "champion": [],
+   "wiki": "Deni Avdija",
+   "revision": 1389030672
+  },
+  "4683634": {
+   "name": "Bennedict Mathurin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bennedict Mathurin",
+   "revision": 1382452448
+  },
+  "4683678": {
+   "name": "Scoot Henderson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Scoot Henderson",
+   "revision": 1386388307
+  },
+  "4683688": {
+   "name": "Dereck Lively II",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dereck Lively II",
+   "revision": 1385811281
+  },
+  "4683689": {
+   "name": "Jordan Walsh",
+   "allStar": [],
+   "champion": [
+    2024
+   ],
+   "wiki": "Jordan Walsh",
+   "revision": 1386298929
+  },
+  "4683692": {
+   "name": "Cason Wallace",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Cason Wallace",
+   "revision": 1385812338
+  },
+  "4683730": {
+   "name": "Jaden Akins",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaden Akins",
+   "revision": 1385817687
+  },
+  "4683736": {
+   "name": "Kobe Bufkin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kobe Bufkin",
+   "revision": 1387505164
+  },
+  "4683742": {
+   "name": "Julian Reese",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Julian Reese",
+   "revision": 1387901389
+  },
+  "4683747": {
+   "name": "Jaylon Tyson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaylon Tyson",
+   "revision": 1384727999
+  },
+  "4683750": {
+   "name": "Jordan Hawkins",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jordan Hawkins",
+   "revision": 1385812460
+  },
+  "4683766": {
+   "name": "Isaiah Collier",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Isaiah Collier",
+   "revision": 1385812901
+  },
+  "4683771": {
+   "name": "Ronald Holland II",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ron Holland II",
+   "revision": 1385812919
+  },
+  "4683774": {
+   "name": "Bronny James",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bronny James",
+   "revision": 1389036156
+  },
+  "4683778": {
+   "name": "Jared McCain",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jared McCain",
+   "revision": 1386255307
+  },
+  "4683934": {
+   "name": "Jahmai Mashack",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jahmai Mashack",
+   "revision": 1385818756
+  },
+  "4683935": {
+   "name": "Blake Wesley",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Blake Wesley (basketball)",
+   "revision": 1386400591
+  },
+  "4684208": {
+   "name": "Brooks Barnhizer",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Brooks Barnhizer",
+   "revision": 1385817030
+  },
+  "4684269": {
+   "name": "Kylan Boswell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kylan Boswell",
+   "revision": 1385813908
+  },
+  "4684272": {
+   "name": "Ja'Kobe Walter",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ja'Kobe Walter",
+   "revision": 1385812962
+  },
+  "4684443": {
+   "name": "Rafael Castro",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Rafael Castro",
+   "revision": 1387419208
+  },
+  "4684682": {
+   "name": "Jonas Aidoo",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jonas Aidoo",
+   "revision": 1388087806
+  },
+  "4684740": {
+   "name": "Amen Thompson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Amen Thompson",
+   "revision": 1389086274
+  },
+  "4684742": {
+   "name": "Ausar Thompson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ausar Thompson",
+   "revision": 1389086360
+  },
+  "4684793": {
+   "name": "Kyle Filipowski",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kyle Filipowski",
+   "revision": 1385811286
+  },
+  "4684806": {
+   "name": "Taylor Hendricks",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Taylor Hendricks",
+   "revision": 1385812821
+  },
+  "4687718": {
+   "name": "Josh Minott",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Josh Minott",
+   "revision": 1388724443
+  },
+  "4697268": {
+   "name": "Kam Jones",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kam Jones",
+   "revision": 1385814426
+  },
+  "4698719": {
+   "name": "Trevon Brazile",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Trevon Brazile",
+   "revision": 1381843396
+  },
+  "4700818": {
+   "name": "Vladislav Goldin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Vladislav Goldin",
+   "revision": 1385813243
+  },
+  "4700852": {
+   "name": "Chaz Lanier",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Chaz Lanier",
+   "revision": 1385817273
+  },
+  "4701225": {
+   "name": "PJ Hall",
+   "allStar": [],
+   "champion": [],
+   "wiki": "PJ Hall",
+   "revision": 1385814250
+  },
+  "4701230": {
+   "name": "Jalen Johnson",
+   "allStar": [
+    2026
+   ],
+   "champion": [],
+   "wiki": "Jalen Johnson",
+   "revision": 1388339801
+  },
+  "4701232": {
+   "name": "Mark Williams",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Mark Williams (basketball)",
+   "revision": 1385803857
+  },
+  "4701233": {
+   "name": "Craig Porter Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Craig Porter Jr.",
+   "revision": 1385813574
+  },
+  "4702099": {
+   "name": "Zack Austin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Zack Austin",
+   "revision": 1387507945
+  },
+  "4702134": {
+   "name": "Norchad Omier",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Norchad Omier",
+   "revision": 1388800273
+  },
+  "4702177": {
+   "name": "Keon Ellis",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Keon Ellis",
+   "revision": 1385810538
+  },
+  "4702352": {
+   "name": "Kobe Sanders",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kobe Sanders",
+   "revision": 1388657363
+  },
+  "4702382": {
+   "name": "Tristan da Silva",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tristan da Silva",
+   "revision": 1385814153
+  },
+  "4702384": {
+   "name": "Nique Clifford",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nique Clifford",
+   "revision": 1387929136
+  },
+  "4702656": {
+   "name": "Alijah Martin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Alijah Martin",
+   "revision": 1386991627
+  },
+  "4702670": {
+   "name": "Grant Nelson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Grant Nelson (basketball)",
+   "revision": 1385812989
+  },
+  "4702745": {
+   "name": "Amari Williams",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Amari Williams",
+   "revision": 1385884515
+  },
+  "4702972": {
+   "name": "Chris Manon",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Chris Mañon",
+   "revision": 1384749591
+  },
+  "4703115": {
+   "name": "Jaron Pierre Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaron Pierre Jr.",
+   "revision": 1385817708
+  },
+  "4703396": {
+   "name": "Graham Ike",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Graham Ike",
+   "revision": 1386495206
+  },
+  "4703889": {
+   "name": "Jayson Kent",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jayson Kent",
+   "revision": 1383218383
+  },
+  "4706557": {
+   "name": "Chris Youngblood",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Chris Youngblood (basketball)",
+   "revision": 1385815221
+  },
+  "4709131": {
+   "name": "Sean Pedulla",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Sean Pedulla",
+   "revision": 1385812742
+  },
+  "4709138": {
+   "name": "Brandin Podziemski",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Brandin Podziemski",
+   "revision": 1388406690
+  },
+  "4711272": {
+   "name": "Reed Sheppard",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Reed Sheppard",
+   "revision": 1386596531
+  },
+  "4711294": {
+   "name": "Matas Buzelis",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Matas Buzelis",
+   "revision": 1385812927
+  },
+  "4711297": {
+   "name": "Justin Edwards",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Justin Edwards (basketball, born 2003)",
+   "revision": 1385812872
+  },
+  "4712849": {
+   "name": "Anthony Black",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Anthony Black (basketball)",
+   "revision": 1385812652
+  },
+  "4712862": {
+   "name": "Malik Dia",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Malik Dia",
+   "revision": 1385637046
+  },
+  "4712863": {
+   "name": "Mouhamed Gueye",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Mouhamed Gueye",
+   "revision": 1385813453
+  },
+  "4712896": {
+   "name": "Noah Clowney",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Noah Clowney",
+   "revision": 1385812855
+  },
+  "4713010": {
+   "name": "David Jones Garcia",
+   "allStar": [],
+   "champion": [],
+   "wiki": "David Jones García",
+   "revision": 1386082789
+  },
+  "4781746": {
+   "name": "Javon Small",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Javon Small",
+   "revision": 1385817594
+  },
+  "4837356": {
+   "name": "Tre Donaldson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tre Donaldson",
+   "revision": 1387959056
+  },
+  "4838721": {
+   "name": "Tyler Nickel",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tyler Nickel",
+   "revision": 1388281082
+  },
+  "4845363": {
+   "name": "Cam Christie",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cam Christie",
+   "revision": 1385815088
+  },
+  "4845367": {
+   "name": "Stephon Castle",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Stephon Castle",
+   "revision": 1386328921
+  },
+  "4845374": {
+   "name": "Bub Carrington",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bub Carrington",
+   "revision": 1387873572
+  },
+  "4848625": {
+   "name": "Dailyn Swain",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dailyn Swain",
+   "revision": 1386253790
+  },
+  "4868423": {
+   "name": "Jaden Hardy",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaden Hardy",
+   "revision": 1381442561
+  },
+  "4869342": {
+   "name": "Dyson Daniels",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dyson Daniels",
+   "revision": 1387874215
+  },
+  "4869780": {
+   "name": "Derik Queen",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Derik Queen",
+   "revision": 1387882857
+  },
+  "4870562": {
+   "name": "Dominick Barlow",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dominick Barlow",
+   "revision": 1385811830
+  },
+  "4870564": {
+   "name": "Joshua Jefferson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Joshua Jefferson",
+   "revision": 1387660950
+  },
+  "4871141": {
+   "name": "Ariel Hukporti",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Ariel Hukporti",
+   "revision": 1386261547
+  },
+  "4871144": {
+   "name": "Alperen Sengun",
+   "allStar": [
+    2025,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Alperen Şengün",
+   "revision": 1388858068
+  },
+  "4871145": {
+   "name": "Josh Giddey",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Josh Giddey",
+   "revision": 1387904178
+  },
+  "4873090": {
+   "name": "Labaron Philon Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Labaron Philon Jr.",
+   "revision": 1385817213
+  },
+  "4873138": {
+   "name": "Ace Bailey",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ace Bailey (basketball)",
+   "revision": 1388239804
+  },
+  "4873153": {
+   "name": "Morez Johnson Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Morez Johnson Jr.",
+   "revision": 1385815673
+  },
+  "4873201": {
+   "name": "Asa Newell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Asa Newell",
+   "revision": 1386297122
+  },
+  "4888725": {
+   "name": "Ryan Dunn",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ryan Dunn (basketball)",
+   "revision": 1385813953
+  },
+  "4895758": {
+   "name": "Cody Williams",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cody Williams",
+   "revision": 1385812898
+  },
+  "4896372": {
+   "name": "Walter Clayton Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Walter Clayton Jr.",
+   "revision": 1387969718
+  },
+  "4897262": {
+   "name": "Will Richard",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Will Richard",
+   "revision": 1385817624
+  },
+  "4897449": {
+   "name": "Malevy Leons",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Malevy Leons",
+   "revision": 1380640714
+  },
+  "4897943": {
+   "name": "Dalton Knecht",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dalton Knecht",
+   "revision": 1387094695
+  },
+  "4898010": {
+   "name": "Jaylin Sellers",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaylin Sellers",
+   "revision": 1384290339
+  },
+  "4898371": {
+   "name": "Maxime Raynaud",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Maxime Raynaud",
+   "revision": 1388433741
+  },
+  "4900671": {
+   "name": "Ajay Mitchell",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Ajay Mitchell",
+   "revision": 1387418782
+  },
+  "4903027": {
+   "name": "Cedric Coward",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cedric Coward",
+   "revision": 1387058329
+  },
+  "4914336": {
+   "name": "Shaedon Sharpe",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Shaedon Sharpe",
+   "revision": 1385810076
+  },
+  "4917149": {
+   "name": "Alex Karaban",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Alex Karaban",
+   "revision": 1385813289
+  },
+  "4997526": {
+   "name": "Ousmane Dieng",
+   "allStar": [],
+   "champion": [
+    2025
+   ],
+   "wiki": "Ousmane Dieng",
+   "revision": 1388140602
+  },
+  "4997528": {
+   "name": "Nikola Jovic",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nikola Jović",
+   "revision": 1385808843
+  },
+  "4997530": {
+   "name": "Khalifa Diop",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Khalifa Diop",
+   "revision": 1388081429
+  },
+  "4997536": {
+   "name": "Gui Santos",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Gui Santos",
+   "revision": 1385809265
+  },
+  "4997537": {
+   "name": "Tristan Vukcevic",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tristan Vukčević",
+   "revision": 1388726141
+  },
+  "4997538": {
+   "name": "Karlo Matkovic",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Karlo Matković",
+   "revision": 1385807290
+  },
+  "5023693": {
+   "name": "Tyrese Proctor",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tyrese Proctor",
+   "revision": 1386183086
+  },
+  "5037871": {
+   "name": "Dylan Harper",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dylan Harper",
+   "revision": 1386645747
+  },
+  "5037873": {
+   "name": "Drake Powell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Drake Powell",
+   "revision": 1387803413
+  },
+  "5037878": {
+   "name": "Ugonna Onyenso",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ugonna Onyenso",
+   "revision": 1386614547
+  },
+  "5041935": {
+   "name": "Cameron Boozer",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cameron Boozer",
+   "revision": 1388539500
+  },
+  "5041939": {
+   "name": "Cooper Flagg",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cooper Flagg",
+   "revision": 1388544315
+  },
+  "5041951": {
+   "name": "Meleek Thomas",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Meleek Thomas",
+   "revision": 1385816810
+  },
+  "5041953": {
+   "name": "Koa Peat",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Koa Peat",
+   "revision": 1385813405
+  },
+  "5041955": {
+   "name": "Darryn Peterson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Darryn Peterson",
+   "revision": 1388657597
+  },
+  "5044385": {
+   "name": "Leonard Miller",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Leonard Miller (basketball)",
+   "revision": 1387160771
+  },
+  "5060631": {
+   "name": "Adou Thiero",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Adou Thiero",
+   "revision": 1383903842
+  },
+  "5060701": {
+   "name": "Christian Anderson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Christian Anderson Jr.",
+   "revision": 1388657861
+  },
+  "5061568": {
+   "name": "Carter Bryant",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Carter Bryant (basketball)",
+   "revision": 1385814956
+  },
+  "5061575": {
+   "name": "Kon Knueppel",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kon Knueppel",
+   "revision": 1385814172
+  },
+  "5061585": {
+   "name": "Isaiah Evans",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Isaiah Evans",
+   "revision": 1385814558
+  },
+  "5061589": {
+   "name": "Yves Missi",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Yves Missi",
+   "revision": 1380921213
+  },
+  "5061603": {
+   "name": "Thomas Sorber",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Thomas Sorber",
+   "revision": 1385817357
+  },
+  "5075626": {
+   "name": "Baba Miller",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Baba Miller",
+   "revision": 1382538234
+  },
+  "5081727": {
+   "name": "Sidy Cissoko",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Sidy Cissoko",
+   "revision": 1387418775
+  },
+  "5082206": {
+   "name": "Brayden Burries",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Brayden Burries",
+   "revision": 1389012606
+  },
+  "5093267": {
+   "name": "Collin Murray-Boyles",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Collin Murray-Boyles",
+   "revision": 1380483124
+  },
+  "5095151": {
+   "name": "Caleb Wilson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Caleb Wilson",
+   "revision": 1385977850
+  },
+  "5099752": {
+   "name": "Rayan Rupert",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Rayan Rupert",
+   "revision": 1386319423
+  },
+  "5101761": {
+   "name": "Mikel Brown Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Mikel Brown Jr.",
+   "revision": 1385817420
+  },
+  "5101845": {
+   "name": "Jayden Quaintance",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jayden Quaintance",
+   "revision": 1385815115
+  },
+  "5104155": {
+   "name": "Bilal Coulibaly",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bilal Coulibaly",
+   "revision": 1389058556
+  },
+  "5104157": {
+   "name": "Victor Wembanyama",
+   "allStar": [
+    2025,
+    2026
+   ],
+   "champion": [],
+   "wiki": "Victor Wembanyama",
+   "revision": 1388810131
+  },
+  "5105337": {
+   "name": "Maliq Brown",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Maliq Brown",
+   "revision": 1386224124
+  },
+  "5105462": {
+   "name": "Richie Saunders",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Richie Saunders (basketball)",
+   "revision": 1384417855
+  },
+  "5105550": {
+   "name": "GG Jackson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "GG Jackson",
+   "revision": 1385812508
+  },
+  "5105553": {
+   "name": "Julian Phillips",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Julian Phillips (basketball)",
+   "revision": 1385812838
+  },
+  "5105555": {
+   "name": "Tobe Awaka",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tobe Awaka",
+   "revision": 1385817939
+  },
+  "5105565": {
+   "name": "Donovan Clingan",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Donovan Clingan",
+   "revision": 1385813216
+  },
+  "5105571": {
+   "name": "Henri Veesaar",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Henri Veesaar",
+   "revision": 1386175224
+  },
+  "5105592": {
+   "name": "Cam Whitmore",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Cam Whitmore",
+   "revision": 1387874350
+  },
+  "5105623": {
+   "name": "Kel'el Ware",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kel'el Ware",
+   "revision": 1386957188
+  },
+  "5105626": {
+   "name": "Tyler Bilodeau",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tyler Bilodeau",
+   "revision": 1385817756
+  },
+  "5105637": {
+   "name": "Adem Bona",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Adem Bona",
+   "revision": 1388486175
+  },
+  "5105800": {
+   "name": "Josh Dix",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Josh Dix",
+   "revision": 1386790390
+  },
+  "5105806": {
+   "name": "Jett Howard",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jett Howard",
+   "revision": 1385812525
+  },
+  "5105809": {
+   "name": "Tarris Reed Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tarris Reed Jr.",
+   "revision": 1385815207
+  },
+  "5105817": {
+   "name": "Carson Cooper",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Carson Cooper (basketball)",
+   "revision": 1388256542
+  },
+  "5105832": {
+   "name": "Nick Martinelli",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nick Martinelli (basketball)",
+   "revision": 1386081034
+  },
+  "5105837": {
+   "name": "Bruce Thornton",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bruce Thornton (basketball)",
+   "revision": 1385814149
+  },
+  "5105839": {
+   "name": "Brice Sensabaugh",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Brice Sensabaugh",
+   "revision": 1388656765
+  },
+  "5105841": {
+   "name": "Felix Okpara",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Felix Okpara",
+   "revision": 1388912271
+  },
+  "5105854": {
+   "name": "Braden Smith",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Braden Smith (basketball)",
+   "revision": 1386616679
+  },
+  "5105977": {
+   "name": "Rasheer Fleming",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Rasheer Fleming",
+   "revision": 1385816868
+  },
+  "5106040": {
+   "name": "Tobi Lawal",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tobi Lawal",
+   "revision": 1385821432
+  },
+  "5106058": {
+   "name": "Emanuel Sharp",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Emanuel Sharp",
+   "revision": 1388787802
+  },
+  "5106060": {
+   "name": "Jarace Walker",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jarace Walker",
+   "revision": 1385812386
+  },
+  "5106258": {
+   "name": "Gradey Dick",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Gradey Dick",
+   "revision": 1386973640
+  },
+  "5106261": {
+   "name": "Ernest Udeh Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ernest Udeh Jr.",
+   "revision": 1388081645
+  },
+  "5106262": {
+   "name": "Zuby Ejiofor",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Zuby Ejiofor",
+   "revision": 1385817693
+  },
+  "5106268": {
+   "name": "Nae'Qwan Tomlin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nae'Qwan Tomlin",
+   "revision": 1385817337
+  },
+  "5106283": {
+   "name": "Dillon Mitchell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Dillon Mitchell (basketball)",
+   "revision": 1388572838
+  },
+  "5107157": {
+   "name": "Ryan Conwell",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ryan Conwell",
+   "revision": 1381383493
+  },
+  "5107173": {
+   "name": "Danny Wolf",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Danny Wolf",
+   "revision": 1387389623
+  },
+  "5107199": {
+   "name": "Daniss Jenkins",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Daniss Jenkins",
+   "revision": 1380738052
+  },
+  "5107251": {
+   "name": "Izaiyah Nelson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Izaiyah Nelson",
+   "revision": 1385821036
+  },
+  "5107818": {
+   "name": "Isaac Jones",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Isaac Jones (basketball)",
+   "revision": 1385815463
+  },
+  "5107897": {
+   "name": "Jonathan Mogbo",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jonathan Mogbo",
+   "revision": 1385338962
+  },
+  "5107968": {
+   "name": "Ja'Kobi Gillespie",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ja'Kobi Gillespie",
+   "revision": 1387696638
+  },
+  "5108024": {
+   "name": "Yanic Konan Niederhauser",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Yanic Konan Niederhäuser",
+   "revision": 1385818347
+  },
+  "5112087": {
+   "name": "Jaylen Wells",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jaylen Wells",
+   "revision": 1385815456
+  },
+  "5114350": {
+   "name": "AK Okereke",
+   "allStar": [],
+   "champion": [],
+   "wiki": "AK Okereke",
+   "revision": 1385821546
+  },
+  "5124612": {
+   "name": "VJ Edgecombe",
+   "allStar": [],
+   "champion": [],
+   "wiki": "V. J. Edgecombe",
+   "revision": 1388983415
+  },
+  "5142620": {
+   "name": "Darius Acuff Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Darius Acuff Jr.",
+   "revision": 1389011935
+  },
+  "5142621": {
+   "name": "Chris Cenac Jr.",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Chris Cenac Jr.",
+   "revision": 1387209454
+  },
+  "5142718": {
+   "name": "AJ Dybantsa",
+   "allStar": [],
+   "champion": [],
+   "wiki": "AJ Dybantsa",
+   "revision": 1386719209
+  },
+  "5144091": {
+   "name": "Jeremiah Fears",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jeremiah Fears",
+   "revision": 1386365252
+  },
+  "5144126": {
+   "name": "Will Riley",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Will Riley",
+   "revision": 1380169907
+  },
+  "5148538": {
+   "name": "Tarik Biberovic",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tarik Biberović",
+   "revision": 1388443167
+  },
+  "5149077": {
+   "name": "Kingston Flemings",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kingston Flemings",
+   "revision": 1384540465
+  },
+  "5149115": {
+   "name": "Allen Graves",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Allen Graves",
+   "revision": 1386959594
+  },
+  "5157587": {
+   "name": "Rocco Zikarsky",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Rocco Zikarsky",
+   "revision": 1388248642
+  },
+  "5160992": {
+   "name": "Alex Sarr",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Alex Sarr",
+   "revision": 1388769496
+  },
+  "5164559": {
+   "name": "Nate Ament",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nate Ament",
+   "revision": 1389012526
+  },
+  "5170947": {
+   "name": "AJ Johnson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "AJ Johnson (basketball)",
+   "revision": 1388080460
+  },
+  "5174563": {
+   "name": "Kyshawn George",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kyshawn George",
+   "revision": 1385814816
+  },
+  "5174655": {
+   "name": "Chaney Johnson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Chaney Johnson",
+   "revision": 1385820162
+  },
+  "5174983": {
+   "name": "Aday Mara",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Aday Mara",
+   "revision": 1387040677
+  },
+  "5175643": {
+   "name": "Egor Demin",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Egor Dëmin",
+   "revision": 1386465008
+  },
+  "5175737": {
+   "name": "Yaxel Lendeborg",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Yaxel Lendeborg",
+   "revision": 1387827985
+  },
+  "5176517": {
+   "name": "Michael Ajayi",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Michael Ajayi",
+   "revision": 1385820242
+  },
+  "5177362": {
+   "name": "Riley Minix",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Riley Minix",
+   "revision": 1386749344
+  },
+  "5203685": {
+   "name": "Khaman Maluach",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Khaman Maluach",
+   "revision": 1387552393
+  },
+  "5211175": {
+   "name": "Zaccharie Risacher",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Zaccharie Risacher",
+   "revision": 1388165389
+  },
+  "5211176": {
+   "name": "Tidjane Salaun",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tidjane Salaün",
+   "revision": 1385813924
+  },
+  "5211983": {
+   "name": "Pacome Dadiet",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Pacôme Dadiet",
+   "revision": 1383269871
+  },
+  "5214637": {
+   "name": "Noah Penda",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Noah Penda",
+   "revision": 1383182845
+  },
+  "5214640": {
+   "name": "Kasparas Jakucionis",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Kasparas Jakučionis",
+   "revision": 1389012893
+  },
+  "5214989": {
+   "name": "Bogoljub Markovic",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bogoljub Marković",
+   "revision": 1385815446
+  },
+  "5217746": {
+   "name": "Yang Hansen",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Yang Hansen",
+   "revision": 1387963793
+  },
+  "5231919": {
+   "name": "Karim Lopez",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Karim López",
+   "revision": 1386175798
+  },
+  "5238230": {
+   "name": "Tre Johnson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Tre Johnson (basketball)",
+   "revision": 1380483343
+  },
+  "5239561": {
+   "name": "Jase Richardson",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Jase Richardson",
+   "revision": 1385817020
+  },
+  "5239590": {
+   "name": "Liam McNeeley",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Liam McNeeley",
+   "revision": 1385814107
+  },
+  "5241364": {
+   "name": "Bennett Stirtz",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Bennett Stirtz",
+   "revision": 1385817451
+  },
+  "5242496": {
+   "name": "Noa Essengue",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Noa Essengue",
+   "revision": 1387981709
+  },
+  "5242502": {
+   "name": "Ben Saraf",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ben Saraf",
+   "revision": 1386803578
+  },
+  "5254165": {
+   "name": "Keaton Wagler",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Keaton Wagler",
+   "revision": 1386712262
+  },
+  "5258459": {
+   "name": "Ebuka Okorie",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Ebuka Okorie",
+   "revision": 1386614321
+  },
+  "5279129": {
+   "name": "Sergio de Larrea",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Sergio de Larrea",
+   "revision": 1386968512
+  },
+  "5279130": {
+   "name": "Nolan Traore",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Nolan Traoré",
+   "revision": 1380629239
+  },
+  "5279133": {
+   "name": "Joan Beringer",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Joan Beringer",
+   "revision": 1384612631
+  },
+  "5281370": {
+   "name": "Hannes Steinbach",
+   "allStar": [],
+   "champion": [],
+   "wiki": "Hannes Steinbach",
+   "revision": 1386776480
+  },
+  "5289900": {
+   "name": "Mohamed Diawara",
+   "allStar": [],
+   "champion": [
+    2026
+   ],
+   "wiki": "Mohamed Diawara",
+   "revision": 1388734830
+  }
+ }
+}
