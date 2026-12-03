@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Play } from 'lucide-react';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
 import { Bar, BlurFade, Card, Empty, Loading, Photo, PillHeading } from '../components/kit';
@@ -8,6 +8,7 @@ import { getCurrentSeasonLabel } from '../season';
 import { fetchStandings, type StandingsRow } from '../parseStandings';
 
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
+const TIKTOK_URL = 'https://www.tiktok.com/@lehoopiq';
 
 interface Game    { id: string; home: { name: string; logo: string }; away: { name: string; logo: string }; homeScore: number; awayScore: number; status: string; period: number; clock: string; line: string | null; total: number | null; }
 interface TopScorer { name: string; team: string; points: number; headshot: string; }
@@ -220,6 +221,33 @@ export default function TodayPage() {
         </section>
       </BlurFade>
 
+      <BlurFade delay={DELAY * 3.5}>
+        <section className="relative mt-4 rounded-xl border px-6 py-12">
+          <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border bg-brand px-4 py-1 text-sm font-medium text-white">
+            Daily Videos
+          </span>
+          <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden rounded-xl">
+            <FlickeringGrid />
+          </div>
+          <div className="relative flex flex-col items-center gap-5 text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl">Watch us on TikTok</h2>
+            <p className="max-w-md text-balance text-muted-foreground">
+              New NBA videos every day from LeHoopIQ.
+            </p>
+            <a
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand-hover"
+            >
+              <Play className="size-3.5" aria-hidden="true" />
+              Watch @lehoopiq
+              <span className="sr-only">(opens TikTok in a new tab)</span>
+            </a>
+          </div>
+        </section>
+      </BlurFade>
+
       {topScorers.length > 0 && (
         <BlurFade delay={DELAY * 4}>
           <section className="flex flex-col gap-6">
@@ -323,7 +351,10 @@ export default function TodayPage() {
       </BlurFade>
 
       <footer className="text-center text-xs text-muted-foreground">
-        Data from ESPN.{lastUpdated ? ` Last checked ${lastUpdated}.` : ''}
+        Data from ESPN.{lastUpdated ? ` Last checked ${lastUpdated}.` : ''}{' '}
+        <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
+          @lehoopiq on TikTok
+        </a>
       </footer>
     </div>
   );
