@@ -4,7 +4,9 @@
  * back only the shots (a few KB). Finished games never change, so they are
  * cached for a year and each game is only fetched from ESPN once.
  *
- * Response: { final, shots: [[athleteId, x, y, made, three], ...] }
+ * Response: { final, shots: [[athleteId, teamId, x, y, made, three], ...] }
+ * (This replaced /api/game-shots, which had no team id, so old cached
+ * responses can't mix with the new format.)
  * x is 0 to 50 feet across the court; y is feet from the rim's line (negative between the rim and the baseline), with the
  * rim at about (25, 0.8). Free throws and end-of-quarter heaves are left out,
  * matching the official box score.
@@ -33,10 +35,11 @@ export default async function handler(req, res) {
     // End-of-quarter heaves don't count as field goal attempts in the box score.
     if (/heave/i.test(`${p.type?.text ?? ''} ${p.text ?? ''}`)) continue;
     const shooter = p.participants?.[0]?.athlete?.id;
+    const team = p.team?.id;
     const { x, y } = p.coordinate ?? {};
     // ESPN uses a huge negative number when it has no location.
-    if (!shooter || !(x >= 0 && x <= 50 && y >= -6 && y <= 94)) continue;
-    shots.push([String(shooter), x, y, p.scoringPlay ? 1 : 0, p.pointsAttempted === 3 ? 1 : 0]);
+    if (!shooter || !team || !(x >= 0 && x <= 50 && y >= -6 && y <= 94)) continue;
+    shots.push([String(shooter), String(team), x, y, p.scoringPlay ? 1 : 0, p.pointsAttempted === 3 ? 1 : 0]);
   }
 
   res.setHeader('Cache-Control', final

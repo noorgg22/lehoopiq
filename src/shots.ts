@@ -2,8 +2,8 @@ import zoneData from './data/shotZones.json';
 
 /**
  * A player's shot locations this regular season, from ESPN's play-by-play.
- * Each game comes from /api/game-shots/{id}, which the server caches, so a
- * profile only downloads a few KB per game.
+ * Each game comes from /api/shots/{id}, which the server caches, so a
+ * chart only downloads a few KB per game.
  *
  * ESPN coordinates are in feet: x runs 0 to 50 across the court and y runs
  * away from the basket, with the rim at about (25, 0.8). Locations are
@@ -45,10 +45,51 @@ export const LEAGUE = {
 interface GameLog {
   seasonTypes?: { displayName?: string; categories?: { type?: string; events?: { eventId: string }[] }[] }[];
 }
+interface Schedule {
+  team?: { id?: string };
+  events?: { id: string; seasonType?: { type?: number }; competitions?: { status?: { type?: { completed?: boolean } } }[] }[];
+}
 
 export interface PlayerShots { shots: Shot[]; games: number; missingGames: number }
 
-export async function fetchPlayerShots(athleteId: string): Promise<PlayerShots> {
+type GameShots = [athlete: string, team: string, x: number, y: number, made: number, three: number][];
+
+/** Loads each game's shots once per visit, however many charts use it. */
+const games = new Map<string, Promise<GameShots>>();
+function gameShots(id: string): Promise<GameShots> {
+  let p = games.get(id);
+  if (!p) {
+    p = fetch(`/api/shots/${id}`, { signal: AbortSignal.timeout(20000) })
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((g: { shots: GameShots }) => g.shots);
+    p.catch(() => games.delete(id)); // let a later visit try again
+    games.set(id, p);
+  }
+  return p;
+}
+
+/** Gathers shots across games, six at a time, keeping the ones `pick` wants. */
+async function collect(ids: string[], pick: (row: GameShots[number]) => boolean): Promise<PlayerShots> {
+  const shots: Shot[] = [];
+  let played = 0, missingGames = 0;
+  const queue = [...ids];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (queue.length) {
+      const id = queue.shift()!;
+      try {
+        for (const row of await gameShots(id)) {
+          if (pick(row)) shots.push({ x: row[2], y: row[3], made: row[4] === 1, three: row[5] === 1 });
+        }
+        played++;
+      } catch {
+        missingGames++;
+      }
+    }
+  }));
+  return { shots, games: played, missingGames };
+}
+
+async function playerShots(athleteId: string): Promise<PlayerShots> {
   const res = await fetch(
     `https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/${athleteId}/gamelog`,
     { signal: AbortSignal.timeout(10000) },
@@ -59,27 +100,43 @@ export async function fetchPlayerShots(athleteId: string): Promise<PlayerShots> 
   const ids = [...new Set((regular?.categories ?? [])
     .filter(c => c.type === 'event')
     .flatMap(c => (c.events ?? []).map(e => e.eventId)))];
+  return collect(ids, row => row[0] === athleteId);
+}
 
-  const shots: Shot[] = [];
-  let games = 0, missingGames = 0;
-  const queue = [...ids];
-  await Promise.all(Array.from({ length: 6 }, async () => {
-    while (queue.length) {
-      const id = queue.shift()!;
-      try {
-        const r = await fetch(`/api/game-shots/${id}`, { signal: AbortSignal.timeout(20000) });
-        if (!r.ok) throw new Error(String(r.status));
-        const game: { shots: [string, number, number, number, number][] } = await r.json();
-        for (const [who, x, y, made, three] of game.shots) {
-          if (who === athleteId) shots.push({ x, y, made: made === 1, three: three === 1 });
-        }
-        games++;
-      } catch {
-        missingGames++;
-      }
-    }
-  }));
-  return { shots, games, missingGames };
+const schedules = new Map<string, Promise<{ teamId: string; ids: string[] }>>();
+function teamGames(espnCode: string) {
+  let p = schedules.get(espnCode);
+  if (!p) {
+    p = fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/${espnCode}/schedule`, { signal: AbortSignal.timeout(10000) })
+      .then(r => { if (!r.ok) throw new Error(`ESPN ${r.status}`); return r.json(); })
+      .then((s: Schedule) => {
+        const teamId = String(s.team?.id ?? '');
+        if (!teamId) throw new Error('No team id');
+        const ids = (s.events ?? [])
+          .filter(e => e.seasonType?.type === 2 && e.competitions?.[0]?.status?.type?.completed)
+          .map(e => e.id);
+        return { teamId, ids };
+      });
+    p.catch(() => schedules.delete(espnCode));
+    schedules.set(espnCode, p);
+  }
+  return p;
+}
+
+/**
+ * Chart sources, named by key so a chart reloads only when its subject changes:
+ *   player:{espnAthleteId}
+ *   team:{espnCode}:offense   the team's own shots
+ *   team:{espnCode}:defense   opponents' shots against the team
+ */
+export async function loadShots(key: string): Promise<PlayerShots> {
+  const [kind, id, side] = key.split(':');
+  if (kind === 'player') return playerShots(id);
+  if (kind === 'team') {
+    const { teamId, ids } = await teamGames(id);
+    return collect(ids, row => (side === 'defense' ? row[1] !== teamId : row[1] === teamId));
+  }
+  throw new Error(`Unknown shot source: ${key}`);
 }
 
 /* ---- 14 court areas, by distance and angle, for the zone chart ---- */

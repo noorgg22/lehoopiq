@@ -1,6 +1,7 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { ShotChart } from './components/ShotChart';
 import { BackButton, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
 import { TEAM_DATA } from './data/franchises';
 import { getCurrentSeasonLabel } from './season';
@@ -8,10 +9,11 @@ import { teamByAbbr } from './teams';
 import { fetchRoster, fetchTeamSummary, type RosterPlayer, type TeamSummary } from './espn';
 
 
-type TeamTab = 'roster' | 'franchise' | 'legends';
+type TeamTab = 'roster' | 'shots' | 'franchise' | 'legends';
 
 const TABS: { value: TeamTab; label: string }[] = [
   { value: 'roster', label: 'Roster' },
+  { value: 'shots', label: 'Shot Chart' },
   { value: 'franchise', label: 'Franchise History' },
   { value: 'legends', label: 'Legends' },
 ];
@@ -40,6 +42,39 @@ function Years({ title, years }: { title: string; years: number[] }) {
         <p className="text-sm text-muted-foreground">None listed.</p>
       )}
     </section>
+  );
+}
+
+/** The team's own shots, or opponents' shots against them. */
+function TeamShots({ espnCode, name }: { espnCode: string; name: string }) {
+  const [side, setSide] = useState<'offense' | 'defense'>('offense');
+  const controls = (
+    <div className="my-2 flex flex-col gap-2">
+      <div className="flex w-fit rounded-full border bg-card p-1 text-sm" role="group" aria-label="Offense or defense">
+        {([['offense', 'Offense'], ['defense', 'Defense']] as const).map(([v, label]) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={side === v}
+            onClick={() => setSide(v)}
+            className={`rounded-full px-3.5 py-1 font-medium transition-colors ${side === v ? 'bg-brand text-white' : 'text-muted-foreground hover:text-foreground'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="text-sm text-muted-foreground">
+        {side === 'offense' ? `Where the ${name} shoot, and how well.` : `Where opponents shoot against the ${name}, and how well.`}
+      </p>
+    </div>
+  );
+  return (
+    <ShotChart
+      key={side}
+      source={`team:${espnCode}:${side}`}
+      name={`${name} ${side === 'offense' ? 'shot chart' : "opponents' shot chart"}`}
+      controls={controls}
+    />
   );
 }
 
@@ -167,6 +202,8 @@ export default function TeamPage() {
             )}
           </section>
         )}
+
+        {activeTab === 'shots' && espnCode && <TeamShots espnCode={espnCode} name={teamName.split(' ').slice(-1)[0]} />}
 
         {activeTab === 'franchise' && (teamData ? (
           <div className="flex flex-col gap-12">

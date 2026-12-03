@@ -436,7 +436,7 @@ export default function PlayerProfile() {
 
         {activeTab === 'ratings' && ratings && <RatingsSection ratings={ratings} photo={photo} />}
 
-        {activeTab === 'shots' && <ShotChart athleteId={athlete.id} name={athlete.name} />}
+        {activeTab === 'shots' && <ShotChart source={`player:${athlete.id}`} name={`${athlete.name}'s shot chart`} />}
 
         {activeTab === 'career' && (
           <section className="flex flex-col gap-6">

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Empty, Loading } from './kit';
 import {
-  AREA_KEYS, LEAGUE, LEAGUE_AREAS, RIM, ZONES, areaOf, fetchPlayerShots, zoneOf,
+  AREA_KEYS, LEAGUE, LEAGUE_AREAS, RIM, ZONES, areaOf, loadShots, zoneOf,
   type AreaKey, type PlayerShots, type ZoneKey,
 } from '../shots';
 
@@ -25,12 +25,16 @@ function behindArc(x: number, y: number) {
 type Level = 'below' | 'even' | 'above' | 'few';
 const MIN_SHOTS = 5;
 const BAND = 0.03; // within 3 points of the league average counts as average
-const LEVELS: Record<Level, { label: string; rgb: [number, number, number] }> = {
-  below: { label: 'Below league avg', rgb: [239, 96, 86] },
-  even: { label: 'Around league avg', rgb: [242, 186, 64] },
-  above: { label: 'Above league avg', rgb: [46, 178, 116] },
-  few: { label: `Under ${MIN_SHOTS} shots`, rgb: [148, 152, 164] },
+const RED: [number, number, number] = [239, 96, 86];
+const GREEN: [number, number, number] = [46, 178, 116];
+const LEVELS: Record<Level, { label: string; defenseLabel: string; rgb: [number, number, number]; defenseRgb: [number, number, number] }> = {
+  below: { label: 'Below league avg', defenseLabel: 'Held below league avg', rgb: RED, defenseRgb: GREEN },
+  even: { label: 'Around league avg', defenseLabel: 'Around league avg', rgb: [242, 186, 64], defenseRgb: [242, 186, 64] },
+  above: { label: 'Above league avg', defenseLabel: 'Allowed above league avg', rgb: GREEN, defenseRgb: RED },
+  few: { label: `Under ${MIN_SHOTS} shots`, defenseLabel: `Under ${MIN_SHOTS} shots`, rgb: [148, 152, 164], defenseRgb: [148, 152, 164] },
 };
+/** On defense the numbers are opponents' shooting, so low is good and the colors flip. */
+const rgbOf = (level: Level, defense: boolean) => (defense ? LEVELS[level].defenseRgb : LEVELS[level].rgb);
 const css = ([r, g, b]: [number, number, number], a = 1) => `rgb(${r} ${g} ${b} / ${a})`;
 function levelOf(fgm: number, fga: number, league: number): Level {
   if (fga < MIN_SHOTS) return 'few';
@@ -70,7 +74,7 @@ const AREA_MAP: AreaMap = (() => {
   return { at, centers };
 })();
 
-function paintAreas(canvas: HTMLCanvasElement, levels: Record<AreaKey, Level>) {
+function paintAreas(canvas: HTMLCanvasElement, levels: Record<AreaKey, Level>, defense: boolean) {
   canvas.width = COLS;
   canvas.height = ROWS;
   const ctx = canvas.getContext('2d');
@@ -87,7 +91,7 @@ function paintAreas(canvas: HTMLCanvasElement, levels: Record<AreaKey, Level>) {
       }
       if (edge) continue; // leave a gap so the card shows through
       const level = levels[AREA_KEYS[i]];
-      const [r, g, b] = LEVELS[level].rgb;
+      const [r, g, b] = rgbOf(level, defense);
       img.data.set([r, g, b, level === 'few' ? 90 : 225], (row * COLS + col) * 4);
     }
   }
@@ -110,20 +114,25 @@ function CourtLines() {
 
 const pct = (made: number, att: number) => (att ? `${((made / att) * 100).toFixed(1)}%` : '—');
 
-export function ShotChart({ athleteId, name }: { athleteId: string; name: string }) {
+/**
+ * `source` is a loadShots() key, like "player:1966" or "team:nyk:defense".
+ * `name` is used in the screen reader description. `controls` sit under the title.
+ */
+export function ShotChart({ source, name, controls }: { source: string; name: string; controls?: ReactNode }) {
+  const defense = source.endsWith(':defense');
   const [state, setState] = useState<{ id: string; data: PlayerShots | null } | null>(null);
   const [view, setView] = useState<'zones' | 'dots'>('zones');
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     let current = true;
-    fetchPlayerShots(athleteId)
-      .then(data => { if (current) setState({ id: athleteId, data }); })
-      .catch(() => { if (current) setState({ id: athleteId, data: null }); });
+    loadShots(source)
+      .then(data => { if (current) setState({ id: source, data }); })
+      .catch(() => { if (current) setState({ id: source, data: null }); });
     return () => { current = false; };
-  }, [athleteId]);
+  }, [source]);
 
-  const data = state?.id === athleteId ? state.data : undefined;
+  const data = state?.id === source ? state.data : undefined;
   const onCourt = useMemo(() => (data?.shots ?? []).filter(s => s.y <= TOP - 0.5), [data]);
   const zones = useMemo(() => {
     const totals = Object.fromEntries(ZONES.map(z => [z.key, { fgm: 0, fga: 0 }])) as Record<ZoneKey, { fgm: number; fga: number }>;
@@ -144,12 +153,16 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
     if (!canvas.current || !data?.shots.length) return;
     // "Every shot" keeps the area outlines but greys them out so the dots stand out.
     const shown = view === 'zones' ? levels : Object.fromEntries(AREA_KEYS.map(k => [k, 'few'])) as Record<AreaKey, Level>;
-    paintAreas(canvas.current, shown);
-  }, [view, levels, data]);
+    paintAreas(canvas.current, shown, defense);
+  }, [view, levels, data, defense]);
 
-  if (data === undefined) return <Loading label="Loading shot chart..." />;
-  if (data === null) return <Empty>The shot chart couldn't be loaded. Please try again soon.</Empty>;
-  if (data.shots.length === 0) return <Empty>No shots yet this regular season.</Empty>;
+  const early = data === undefined ? <Loading label="Loading shot chart..." />
+    : data === null ? <Empty>The shot chart couldn't be loaded. Please try again soon.</Empty>
+    : data.shots.length === 0 ? <Empty>No shots yet this regular season.</Empty>
+    : null;
+  if (early || !data) {
+    return controls ? <section className="flex flex-col gap-6"><div className="flex flex-col gap-3"><h2 className="text-xl font-bold">Shot Chart</h2>{controls}</div>{early}</section> : early;
+  }
 
   const total = data.shots.length;
   const made = data.shots.filter(s => s.made).length;
@@ -160,7 +173,9 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h2 className="text-xl font-bold">Shot Chart</h2>
+          {controls}
           <p className="text-sm text-muted-foreground">
+            {defense && 'Opponents: '}
             <span className="font-semibold text-foreground tabular-nums">{pct(made, total)}</span> FG · {made} of {total} made · {data.games} {data.games === 1 ? 'game' : 'games'}
           </p>
         </div>
@@ -186,7 +201,7 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
             viewBox={`0 0 ${W} ${H}`}
             className="absolute inset-0 size-full"
             role="img"
-            aria-label={`${name}'s shot chart: ${total} shots this season, ${made} made. The zone breakdown below lists the numbers.`}
+            aria-label={`${name}: ${total} shots this season, ${made} made. The zone breakdown below lists the numbers.`}
           >
             <CourtLines />
             {view === 'zones' ? AREA_KEYS.map(k => {
@@ -214,8 +229,8 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
             {(Object.keys(LEVELS) as Level[]).map(l => (
               <span key={l} className="inline-flex items-center gap-1.5">
-                <span className="size-3 rounded-[4px]" style={{ background: css(LEVELS[l].rgb, l === 'few' ? 0.4 : 0.9) }} aria-hidden="true" />
-                {LEVELS[l].label}
+                <span className="size-3 rounded-[4px]" style={{ background: css(rgbOf(l, defense), l === 'few' ? 0.4 : 0.9) }} aria-hidden="true" />
+                {defense ? LEVELS[l].defenseLabel : LEVELS[l].label}
               </span>
             ))}
           </div>
@@ -239,7 +254,7 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-muted-foreground">{z.label}</span>
                 {level !== 'few' && (
-                  <span className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white" style={{ background: css(LEVELS[level].rgb) }}>
+                  <span className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white" style={{ background: css(rgbOf(level, defense)) }}>
                     {diff >= 0 ? '+' : '−'}{Math.abs(diff * 100).toFixed(1)}
                   </span>
                 )}
@@ -262,6 +277,7 @@ export function ShotChart({ athleteId, name }: { athleteId: string; name: string
       </ul>
 
       <p className="text-xs text-muted-foreground">
+        {defense && 'These are opponents\' shots, so green means the defense held them below the league average. '}
         Each area is compared with the league average from the same area; within {BAND * 100} points counts as average.
         Badges show FG% points above or below the league in each zone.
         Shot locations from ESPN play-by-play, rounded to the nearest foot. League averages from {LEAGUE.games} games through {LEAGUE.updated}.
