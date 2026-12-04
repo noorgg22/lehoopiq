@@ -3,6 +3,7 @@ import { parseBox, type LiveSummary } from './game/live';
 import { BRAND, CARD, DISPLAY, BODY, MUTED, PAD, SIZE, TEXT, brandRow, circleImage, fontsReady, footer, loadImage, roundRect, start, text } from './share';
 import { headshotUrl, logoUrl } from './team/color';
 import { colorForAbbr } from './team/teamColors';
+import { oddsText, type Odds } from './standings/odds';
 
 /**
  * Post Studio: ready-to-post 1080 x 1920 images built from the day's real
@@ -23,6 +24,18 @@ function nyDay(offset: number) {
 
 const getJSON = (url: string) => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const signed = (x: number, digits = 1) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(digits)}`;
+/** A team color that stays visible on the dark image background: very dark colors are lightened. */
+function onDark(abbr: string) {
+  const c = colorForAbbr(abbr);
+  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c);
+  if (!m) return c;
+  const [r, g, b] = [m[1], m[2], m[3]].map(h => parseInt(h, 16));
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  const gray = Math.max(r, g, b) - Math.min(r, g, b) < 24;
+  if (lum >= (gray ? 0.5 : 0.16)) return c;
+  const mix = (v: number) => Math.round(v + (255 - v) * 0.45);
+  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+}
 const lastName = (name: string) => name.split(' ').slice(1).join(' ') || name;
 
 /* ---------- Last night: scores and best performers ---------- */
@@ -84,7 +97,7 @@ function header(ctx: CanvasRenderingContext2D, title: string, subtitle: string) 
 /** A headshot with a ring in the team's color. */
 function ringed(ctx: CanvasRenderingContext2D, img: HTMLImageElement | null, x: number, y: number, size: number, team: string) {
   ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2 + 6, 0, Math.PI * 2);
-  ctx.fillStyle = colorForAbbr(team); ctx.fill();
+  ctx.fillStyle = onDark(team); ctx.fill();
   circleImage(ctx, img, x, y, size);
 }
 
@@ -317,5 +330,43 @@ export function impactCaption(m: Impact) {
     '',
     'Anyone missing? 👇',
     '#NBA #basketball #nbastats #hoops',
+  ].join('\n');
+}
+
+/* ---------- Title odds (from the season simulation) ---------- */
+
+export async function titleOddsImage(o: Odds): Promise<HTMLCanvasElement> {
+  await fontsReady();
+  const [canvas, ctx] = start();
+  await brandRow(ctx, seasonLabel(o.season));
+  header(ctx, 'Who wins the title?', `Championship odds from ${o.sims.toLocaleString()} simulated seasons`);
+  const top = [...o.teams].sort((a, b) => b.title - a.title).slice(0, 10);
+  const logos = await Promise.all(top.map(t => loadImage(logoUrl(t.abbr))));
+  const max = Math.max(top[0]?.title ?? 0.01, 0.01);
+  const h = 118, gap = 14;
+  let y = 410;
+  top.forEach((t, i) => {
+    roundRect(ctx, PAD, y, CW, h, 28, CARD);
+    text(ctx, String(i + 1), PAD + 40, y + h / 2 + 12, `700 34px ${DISPLAY}`, i === 0 ? BRAND : MUTED, 'center');
+    if (logos[i]) ctx.drawImage(logos[i]!, PAD + 76, y + (h - 72) / 2, 72, 72);
+    text(ctx, t.abbr, PAD + 168, y + 54, `700 40px ${DISPLAY}`, TEXT);
+    text(ctx, `${t.w}-${t.l} · proj ${Math.round(t.projW)} wins`, PAD + 168, y + 92, `500 24px ${BODY}`, MUTED);
+    const bx = PAD + 440, bw = CW - 440 - 170;
+    roundRect(ctx, bx, y + h / 2 - 9, bw, 18, 9, 'rgba(255,255,255,0.08)');
+    roundRect(ctx, bx, y + h / 2 - 9, Math.max(18, (t.title / max) * bw), 18, 9, onDark(t.abbr));
+    text(ctx, oddsText(t.title), PAD + CW - 32, y + h / 2 + 18, `700 52px ${DISPLAY}`, i === 0 ? BRAND : TEXT, 'right');
+    y += h + gap;
+  });
+  footer(ctx, ['Same team ratings as our game lines · full playoff odds at lehoopiq.vercel.app']);
+  return canvas;
+}
+
+export function titleOddsCaption(o: Odds) {
+  return [
+    `Who wins the NBA title? 🏆 We simulated the rest of the season ${o.sims.toLocaleString()} times:`,
+    ...[...o.teams].sort((a, b) => b.title - a.title).slice(0, 8).map((t, i) => `${i + 1}. ${t.abbr}: ${oddsText(t.title)}`),
+    '',
+    'Who are we sleeping on? 👇',
+    '#NBA #basketball #nbastats #nbaplayoffs',
   ].join('\n');
 }

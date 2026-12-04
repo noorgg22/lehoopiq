@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, GitCompare, LineChart, Play, Trophy } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Dices, GitCompare, LineChart, Play, Trophy } from 'lucide-react';
 import { TEAM_TOOLS } from '../tools';
 import { TonightCard, type OurLine, type TonightGame } from '../home/TonightCard';
 import { useSaved } from '../saved';
@@ -332,6 +332,7 @@ export default function TodayPage() {
           <h2 id="explore-title" className="sr-only">Explore the data</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
+              { to: '/standings?view=odds', title: 'Playoff odds', text: 'Every team\'s chance to make the playoffs and win the title, from 20,000 simulated seasons.', icon: Dices },
               { to: '/league', title: 'League rankings', text: 'Every team on one offense vs defense chart, the best lineups in the NBA and player impact rankings.', icon: Trophy },
               ...TEAM_TOOLS.map(t => ({ to: `/teams?tool=${t.tab}`, title: t.title, text: t.text, icon: t.icon })),
               { to: '/compare', title: 'Compare players', text: 'Any two players side by side, with zone-by-zone shooting and both shot charts.', icon: GitCompare },

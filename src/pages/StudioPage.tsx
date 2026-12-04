@@ -4,14 +4,16 @@ import { BlurFade, PageHeader, Tabs } from '../components/kit';
 import { fileSafe, shareCanvas } from '../share';
 import {
   fetchImpact, fetchLastNight, fetchTonight, fetchUnits, impactCaption, impactImage, lastNightBestCaption, lastNightBestImage,
-  lineupsCaption, lineupsImage, linesCaption, linesImage, scoresCaption, scoresImage, type LastNight,
+  lineupsCaption, lineupsImage, linesCaption, linesImage, scoresCaption, scoresImage, titleOddsCaption, titleOddsImage, type LastNight,
 } from '../studio';
+import { fetchOdds } from '../standings/odds';
 
-type Kind = 'best' | 'scores' | 'lines' | 'lineups' | 'impact';
+type Kind = 'best' | 'scores' | 'lines' | 'odds' | 'lineups' | 'impact';
 const TABS: readonly { value: Kind; label: string }[] = [
   { value: 'best', label: "Last night's best" },
   { value: 'scores', label: 'Scores' },
   { value: 'lines', label: 'Us vs Vegas' },
+  { value: 'odds', label: 'Title odds' },
   { value: 'lineups', label: 'Best lineups' },
   { value: 'impact', label: 'Impact' },
 ];
@@ -36,6 +38,10 @@ async function makePost(kind: Kind): Promise<Post | null> {
     const t = await fetchTonight();
     return t && done(await linesImage(t), linesCaption(t), `lines ${t.date}`);
   }
+  if (kind === 'odds') {
+    const o = await fetchOdds();
+    return done(await titleOddsImage(o), titleOddsCaption(o), 'title odds');
+  }
   if (kind === 'lineups') {
     const u = await fetchUnits();
     return u?.units?.length ? done(await lineupsImage(u), lineupsCaption(u), 'best lineups') : null;
@@ -47,6 +53,7 @@ async function makePost(kind: Kind): Promise<Post | null> {
 const EMPTY: Record<Kind, string> = {
   best: 'No finished games in the last few days.',
   scores: 'No finished games in the last few days.',
+  odds: "The odds aren't available right now. Please try again in a minute.",
   lines: "No games left to start today with a Vegas line. Check back on a game day before tip-off.",
   lineups: "The lineup data isn't available right now. Please try again in a minute.",
   impact: "The impact data isn't available right now. Please try again in a minute.",

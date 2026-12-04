@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BlurFade, Card, Empty, Loading, PageHeader, Tabs } from '../components/kit';
 import { fetchStandings, type StandingsRow } from '../parseStandings';
 import { getCurrentSeasonLabel } from '../season';
 import { colorForAbbr } from '../team/teamColors';
+import { PlayoffOdds } from '../standings/PlayoffOdds';
 
 const GOOD = 'rgb(46 178 116)';
 const BAD = 'rgb(239 96 86)';
@@ -13,6 +14,11 @@ type Conference = StandingsRow['conf'];
 const TABS = [
   { value: 'East', label: 'Eastern' },
   { value: 'West', label: 'Western' },
+] as const;
+
+const VIEWS = [
+  { value: 'table', label: 'Standings' },
+  { value: 'odds', label: 'Playoff odds' },
 ] as const;
 
 const PLAYOFF_CUTOFF = 6;
@@ -109,6 +115,8 @@ export default function StandingsPage() {
   const [standings, setStandings] = useState<StandingsRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [conf, setConf] = useState<Conference>('East');
+  const [params, setParams] = useSearchParams();
+  const view = params.get('view') === 'odds' ? 'odds' : 'table';
 
   useEffect(() => {
     let current = true;
@@ -123,8 +131,11 @@ export default function StandingsPage() {
     <div className="flex flex-col gap-10">
       <PageHeader title="Standings" subtitle={`${getCurrentSeasonLabel()} season`} />
       <BlurFade delay={0.08} className="flex flex-col gap-5">
+        <Tabs label="View" tabs={VIEWS} value={view} onChange={v => setParams(v === 'odds' ? { view: 'odds' } : {}, { replace: true })} />
         <Tabs label="Conference" tabs={TABS} value={conf} onChange={setConf} />
-        {loading ? (
+        {view === 'odds' ? (
+          <PlayoffOdds conf={conf} />
+        ) : loading ? (
           <Loading label="Loading standings..." />
         ) : standings.length === 0 ? (
           <Empty>Standings couldn't be loaded. Please try again soon.</Empty>
