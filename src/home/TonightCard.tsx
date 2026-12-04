@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { TEAM_DATA } from '../data/franchises';
-import { teamByAbbr } from '../teams';
-import { teamAccent, logoUrl } from '../team/color';
+import { logoUrl } from '../team/color';
+import { colorForAbbr as colorOf } from '../team/teamColors';
 
 export interface TonightGame {
   id: string;
@@ -21,11 +20,6 @@ export interface OurLine {
   vegas: { spread: number; total: number | null; details: string | null; provider: string } | null;
 }
 
-const colorOf = (abbr: string) => {
-  const t = teamByAbbr(abbr);
-  const d = t ? TEAM_DATA[t.id] : undefined;
-  return teamAccent(d?.primary, d?.secondary);
-};
 const half = (x: number) => Math.round(x * 2) / 2;
 /** Betting notation: favorite with a minus, e.g. "MIA -8". */
 function lineText(homeMargin: number, home: string, away: string) {

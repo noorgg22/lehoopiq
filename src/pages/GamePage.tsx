@@ -5,6 +5,8 @@ import { fetchTeamForm, impliedHomeChance, lineupChange, MODEL, predictGame, toH
 import { fetchLeague } from '../espn';
 import { ShareButton } from '../components/ShareButton';
 import { LiveRecord } from '../components/LiveRecord';
+import { Waterfall, WinMeter } from '../game/visuals';
+import { colorForAbbr } from '../team/teamColors';
 import { fileSafe, gameImage } from '../share';
 import { teamByAbbr } from '../teams';
 
@@ -229,6 +231,14 @@ export default function GamePage() {
       <BlurFade delay={0.06}>
         <section className="flex flex-col gap-8">
           <PillHeading pill="LeHoopIQ Line" title={`Our line vs ${provider}`} subtitle={state === 'pre' ? diffText ?? undefined : 'Our line is only made before tip-off.'} />
+          {p && (
+            <WinMeter
+              homeChance={p.homeWinChance}
+              vegasChance={vegasChance}
+              home={{ abbr: home.team.abbreviation, color: colorForAbbr(home.team.abbreviation) }}
+              away={{ abbr: away.team.abbreviation, color: colorForAbbr(away.team.abbreviation) }}
+            />
+          )}
           {line || p ? (
             <Card className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -307,25 +317,34 @@ export default function GamePage() {
       {p && (
         <BlurFade delay={0.1}>
           <Section title="How we built our line" note="A simple, open model. Every number below comes from this season's results.">
-            <ol className="flex flex-col gap-4 text-sm">
-              {[
-                [`${away.team.shortDisplayName ?? away.team.abbreviation} rating`, sign(Math.round(p.awayRating * 10) / 10), 'Points scored minus allowed per game, pulled toward 0 early in the season'],
-                [`${home.team.shortDisplayName ?? home.team.abbreviation} rating`, sign(Math.round(p.homeRating * 10) / 10), 'Same, for the home team'],
-                ['Home court', sign(p.homeCourt), comp.neutralSite ? 'None at a neutral site' : 'Average home edge that tested best on earlier games'],
-                ['Injuries and returns', sign(Math.round(p.lineup * 10) / 10), lineupNote],
-                ['Rest', sign(Math.round(p.rest * 10) / 10), restNote],
-                ['Projected margin', `${home.team.abbreviation} ${sign(Math.round(p.margin * 10) / 10)}`, 'Home rating minus away rating, plus home court, injuries and rest'],
-                ['Projected total', String(Math.round(p.total * 10) / 10), `Each team's scoring against the other's defense, around the league average of ${p.leagueAverage.toFixed(1)}`],
-              ].map(([label, value, how]) => (
-                <li key={label} className="flex flex-col gap-1 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                  <span className="flex flex-col gap-1">
-                    <span className="font-medium">{label}</span>
-                    <span className="text-xs text-muted-foreground">{how}</span>
-                  </span>
-                  <span className="font-display text-xl font-semibold tabular-nums">{value}</span>
-                </li>
-              ))}
-            </ol>
+            <Waterfall
+              homeAbbr={home.team.abbreviation}
+              awayAbbr={away.team.abbreviation}
+              vegasMargin={vegasMargin}
+              provider={provider}
+              homeColor={colorForAbbr(home.team.abbreviation)}
+              awayColor={colorForAbbr(away.team.abbreviation)}
+              steps={[
+                { label: `${away.team.abbreviation} rating`, value: -p.awayRating, note: `${sign(Math.round(p.awayRating * 10) / 10)} per game` },
+                { label: `${home.team.abbreviation} rating`, value: p.homeRating, note: `${sign(Math.round(p.homeRating * 10) / 10)} per game` },
+                { label: 'Home court', value: p.homeCourt, note: comp.neutralSite ? 'Neutral site' : undefined },
+                { label: 'Injuries & returns', value: p.lineup, note: [home, away].flatMap(c => (data.lineups[String(c.team.id)] ?? []).filter(pl => pl.out).slice(0, 1).map(pl => `${pl.name.split(' ').slice(-1)[0]} out`)).join(', ') || undefined },
+                { label: 'Rest', value: p.rest, note: [home, away].filter(c => data.backToBack[String(c.team.id)]).map(c => `${c.team.abbreviation} back-to-back`).join(', ') || undefined },
+              ]}
+            />
+            <dl className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col gap-1 rounded-xl border bg-card p-4">
+                <dt className="text-xs text-muted-foreground">Projected total</dt>
+                <dd className="font-display text-2xl font-semibold tabular-nums">{Math.round(p.total * 10) / 10}</dd>
+                <dd className="text-xs text-muted-foreground">League average {p.leagueAverage.toFixed(1)} per team</dd>
+              </div>
+              <div className="flex flex-col gap-1 rounded-xl border bg-card p-4">
+                <dt className="text-xs text-muted-foreground">Projected score</dt>
+                <dd className="font-display text-2xl font-semibold tabular-nums">{Math.round(p.awayPoints)}–{Math.round(p.homePoints)}</dd>
+                <dd className="text-xs text-muted-foreground">{away.team.abbreviation}–{home.team.abbreviation}</dd>
+              </div>
+            </dl>
+            <p className="text-xs leading-relaxed text-muted-foreground">{lineupNote} {restNote}</p>
             <p className="text-xs leading-relaxed text-muted-foreground">
               Injuries use ESPN's report: players listed Out or suspended. Questionable players are counted as playing, and late scratches won't show until ESPN lists them.
               A player's value is how far their Game Score per game is above {(MODEL.settings as { replacement?: number }).replacement ?? 0}, so only stars and key starters move the line.
