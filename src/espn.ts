@@ -299,12 +299,17 @@ export async function fetchRoster(espnTeam: string): Promise<RosterPlayer[]> {
 export interface TeamSummary {
   record: string | null;
   arena: string | null;
+  /** Like "5th in Western Conference". */
+  standing: string | null;
+  homeRecord: string | null;
+  awayRecord: string | null;
 }
 
 interface ESPNTeamResponse {
   team?: {
     record?: { items?: { type?: string; summary?: string }[] };
     franchise?: { venue?: { fullName?: string } };
+    standingSummary?: string;
   };
 }
 
@@ -313,5 +318,8 @@ export async function fetchTeamSummary(espnTeam: string): Promise<TeamSummary> {
   return {
     record: data.team?.record?.items?.find(i => i.type === 'total')?.summary ?? null,
     arena: data.team?.franchise?.venue?.fullName ?? null,
+    standing: data.team?.standingSummary ?? null,
+    homeRecord: data.team?.record?.items?.find(i => i.type === 'home')?.summary ?? null,
+    awayRecord: data.team?.record?.items?.find(i => i.type === 'road')?.summary ?? null,
   };
 }

@@ -6,6 +6,9 @@ import { FilterBar, GamesView, LineupsView, PlayersView } from './team/SeasonVie
 import { useTeamSeason } from './team/useTeamSeason';
 import { NO_FILTER, type GameFilter } from './teamStats';
 import { TEAM_TOOLS } from './tools';
+import { teamAccent } from './team/color';
+import { FormDots } from './team/visuals';
+import { fetchStandings, type StandingsRow } from './parseStandings';
 import { BackButton, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
 import { TEAM_DATA } from './data/franchises';
 import { getCurrentSeasonLabel } from './season';
@@ -91,9 +94,82 @@ function TeamShots({ espnCode, name, fullName }: { espnCode: string; name: strin
   );
 }
 
+/** Big team-colored header: logo, record, rank, splits, streak and recent form. */
+function TeamHero({ name, conf, espnCode, logo, accent, info }: {
+  name: string; conf: 'East' | 'West'; espnCode: string; logo: string; accent: string; info: TeamSummary | null;
+}) {
+  const { season } = useTeamSeason(espnCode);
+  const [standing, setStanding] = useState<{ code: string; row: StandingsRow | null } | null>(null);
+  useEffect(() => {
+    let current = true;
+    fetchStandings()
+      .then(rows => { if (current) setStanding({ code: espnCode, row: rows.find(r => r.abbr.toLowerCase() === espnCode || r.logo.includes(`/${espnCode}.png`)) ?? null }); })
+      .catch(() => {});
+    return () => { current = false; };
+  }, [espnCode]);
+  const row = standing?.code === espnCode ? standing.row : null;
+  const games = season?.games ?? [];
+  const margin = games.length ? games.reduce((t, g) => t + g.pts - g.oppPts, 0) / games.length : null;
+  const chips: [string, string][] = [
+    ...(row ? [[`${ordinal(row.rank)} in the ${conf}`, 'Standing'] as [string, string]] : []),
+    ...(info?.homeRecord ? [[info.homeRecord, 'Home'] as [string, string]] : []),
+    ...(info?.awayRecord ? [[info.awayRecord, 'Away'] as [string, string]] : []),
+    ...(row?.streak ? [[row.streak, 'Streak'] as [string, string]] : []),
+    ...(margin !== null ? [[`${margin > 0 ? '+' : margin < 0 ? '−' : ''}${Math.abs(margin).toFixed(1)}`, 'Avg margin'] as [string, string]] : []),
+  ];
+  return (
+    <BlurFade>
+      <section
+        className="relative overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-10"
+        style={{ background: `radial-gradient(120% 140% at 100% 0%, ${accent} 0%, color-mix(in srgb, ${accent} 55%, #0b0c0f) 45%, #0b0c0f 100%)` }}
+      >
+        <img src={logo} alt="" aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-72 object-contain opacity-15 blur-[1px] sm:size-96" />
+        <div className="relative flex flex-col gap-6">
+          <div className="flex items-center gap-4 sm:gap-6">
+            <img src={logo} alt="" className="size-20 shrink-0 object-contain drop-shadow-xl sm:size-28" onError={e => { e.currentTarget.style.display = 'none'; }} />
+            <div className="flex min-w-0 flex-col gap-1">
+              <span className="text-xs font-medium uppercase tracking-widest text-white/70">{conf}ern Conference · {getCurrentSeasonLabel()}</span>
+              <h1 className="text-balance text-3xl font-bold leading-tight sm:text-5xl">{name}</h1>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
+            {info?.record && (
+              <div className="flex flex-col">
+                <span className="font-display text-5xl font-bold tabular-nums leading-none sm:text-6xl">{info.record}</span>
+                <span className="mt-1 text-xs text-white/70">Record</span>
+              </div>
+            )}
+            {games.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <FormDots games={games.slice(-10)} />
+                <span className="text-xs text-white/70">Last {Math.min(10, games.length)} games</span>
+              </div>
+            )}
+          </div>
+          {chips.length > 0 && (
+            <dl className="flex flex-wrap gap-2">
+              {chips.map(([value, label]) => (
+                <div key={label} className="flex flex-col rounded-xl bg-white/10 px-3 py-2 backdrop-blur-sm">
+                  <dd className="font-display text-base font-semibold tabular-nums">{value}</dd>
+                  <dt className="order-first text-[10px] uppercase tracking-wider text-white/65">{label}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </section>
+    </BlurFade>
+  );
+}
+
+const ordinal = (n: number) => {
+  const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
+};
+
 /** Games, Players and Lineups share one season load and one set of filters. */
-function SeasonSection({ espnCode, abbr, view, filter, onFilter }: {
-  espnCode: string; abbr: string; view: 'games' | 'players' | 'lineups'; filter: GameFilter; onFilter: (f: GameFilter) => void;
+function SeasonSection({ espnCode, abbr, view, filter, onFilter, accent }: {
+  espnCode: string; abbr: string; view: 'games' | 'players' | 'lineups'; filter: GameFilter; onFilter: (f: GameFilter) => void; accent: string;
 }) {
   const { season, failed, progress } = useTeamSeason(espnCode);
   const title = { games: 'Games and box scores', players: 'Player stats', lineups: 'Lineups and units' }[view];
@@ -109,7 +185,7 @@ function SeasonSection({ espnCode, abbr, view, filter, onFilter }: {
         : (
           <>
             <FilterBar season={season} filter={filter} onChange={onFilter} />
-            {view === 'games' && <GamesView season={season} filter={filter} teamAbbr={abbr} />}
+            {view === 'games' && <GamesView season={season} filter={filter} teamAbbr={abbr} accent={accent} />}
             {view === 'players' && <PlayersView season={season} filter={filter} />}
             {view === 'lineups' && <LineupsView season={season} filter={filter} />}
             {season.missing > 0 && <p className="text-xs text-muted-foreground">{season.missing} finished {season.missing === 1 ? 'game' : 'games'} couldn't be loaded right now and {season.missing === 1 ? 'is' : 'are'} left out. Reload to try again.</p>}
@@ -173,24 +249,14 @@ export default function TeamPage() {
       <BackButton />
 
       <div className="flex flex-col gap-8">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="order-2 flex flex-col gap-5 sm:order-1">
-            <PageHeader title={teamName} subtitle={`${teamAbbr} · ${teamEntry.conf}ern Conference`} />
-            {teamData && (
-              <div
-                aria-hidden="true"
-                className="h-2 w-24 rounded-full ring-1 ring-border"
-                style={{ background: `linear-gradient(90deg, ${teamData.primary} 50%, ${teamData.secondary} 50%)` }}
-              />
-            )}
-          </div>
-          <img
-            src={logoUrl}
-            alt=""
-            className="order-1 size-28 shrink-0 object-contain sm:order-2 sm:size-36"
-            onError={e => { e.currentTarget.style.display = 'none'; }}
-          />
-        </div>
+        <TeamHero
+          name={teamName}
+          conf={teamEntry.conf}
+          espnCode={espnCode}
+          logo={logoUrl}
+          accent={teamAccent(teamData?.primary, teamData?.secondary)}
+          info={teamInfo}
+        />
 
         <BlurFade delay={0.06}>
           <section aria-label="Analysis tools" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -210,24 +276,6 @@ export default function TeamPage() {
           </section>
         </BlurFade>
 
-        {(teamData || teamInfo?.record) && (
-          <BlurFade delay={0.08}>
-            <Card className="p-6">
-              <dl className="grid grid-cols-2 gap-6 sm:grid-cols-3">
-                {teamInfo?.record && <Fact label="This season">{teamInfo.record}</Fact>}
-                {teamInfo?.arena && <Fact label="Arena">{teamInfo.arena}</Fact>}
-                {teamData && (
-                  <>
-                    <Fact label="Founded">{teamData.founded}</Fact>
-                    <Fact label="Championships">{teamData.titles.length}</Fact>
-                    <Fact label="Finals appearances">{teamData.finals.length}</Fact>
-                    <Fact label="Best record">{teamData.bestRecord}</Fact>
-                  </>
-                )}
-              </dl>
-            </Card>
-          </BlurFade>
-        )}
       </div>
 
       <div id="team-tabs" className="flex scroll-mt-6 flex-col gap-8">
@@ -271,7 +319,7 @@ export default function TeamPage() {
         )}
 
         {(activeTab === 'games' || activeTab === 'players' || activeTab === 'lineups') && espnCode && (
-          <SeasonSection espnCode={espnCode} abbr={teamAbbr} view={activeTab} filter={filter} onFilter={setFilter} />
+          <SeasonSection espnCode={espnCode} abbr={teamAbbr} view={activeTab} filter={filter} onFilter={setFilter} accent={teamAccent(teamData?.primary, teamData?.secondary)} />
         )}
 
         {activeTab === 'shots' && espnCode && <TeamShots espnCode={espnCode} name={teamName.split(' ').slice(-1)[0]} fullName={teamName} />}
@@ -284,6 +332,8 @@ export default function TeamPage() {
               <h2 className="text-xl font-bold">Franchise Records</h2>
               <Card className="p-6">
                 <dl className="grid gap-6 sm:grid-cols-2">
+                  <Fact label="Founded">{teamData.founded}</Fact>
+                  {teamInfo?.arena && <Fact label="Arena">{teamInfo.arena}</Fact>}
                   <Fact label="Best regular season">{teamData.bestRecord}</Fact>
                   <Fact label="Worst regular season">{teamData.worstRecord}</Fact>
                 </dl>

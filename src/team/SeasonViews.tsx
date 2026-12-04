@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, X as Close } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal, X as Close } from 'lucide-react';
+import { BAD, DivergingBar, FaceStack, GOOD, SeasonChart, Sparkline, TeamLogo } from './visuals';
 import { Card, Empty, Photo } from '../components/kit';
 import type { BoxLine, TeamGame, TeamSeason } from '../teamSeason';
 import {
@@ -20,7 +21,6 @@ const lastName = (name: string) => {
   const suffix = /^(jr\.?|sr\.?|ii|iii|iv)$/i;
   return parts.length > 1 && suffix.test(parts.at(-1)!) ? parts.at(-2)! : parts.at(-1)!;
 };
-const netClass = (x: number | null) => (x === null ? '' : x >= 2 ? 'text-brand-text' : x <= -2 ? 'text-[rgb(239_96_86)]' : '');
 
 function Segmented<T extends string | number>({ label, value, options, onChange }: {
   label: string; value: T; options: readonly (readonly [T, string])[]; onChange: (v: T) => void;
@@ -60,11 +60,26 @@ export function FilterBar({ season, filter, onChange }: { season: TeamSeason; fi
     for (const g of season.games) map.set(g.opp.id, g.opp.abbr);
     return [...map.entries()].sort((a, b) => a[1].localeCompare(b[1]));
   }, [season]);
+  const [open, setOpen] = useState(false);
   const shown = filterGames(season.games, filter);
   const active = JSON.stringify(filter) !== JSON.stringify(NO_FILTER);
+  const count = [filter.location !== 'all', filter.result !== 'all', filter.last, filter.opponent].filter(Boolean).length;
   return (
-    <Card className="flex flex-col gap-3 p-4">
-      <div className="flex flex-wrap items-center gap-2">
+    <Card className="flex flex-col gap-3 p-3 sm:p-4">
+      {/* Phones: one Filters button; wider screens show every control. */}
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(o => !o)}
+        className="flex items-center justify-between gap-2 rounded-full px-1 text-sm font-medium sm:hidden"
+      >
+        <span className="inline-flex items-center gap-2">
+          <SlidersHorizontal className="size-4" aria-hidden="true" />
+          Filters{count ? ` (${count})` : ''}
+        </span>
+        <ChevronDown className={`size-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      <div className={`${open ? 'flex' : 'hidden'} flex-wrap items-center gap-2 sm:flex`}>
         <Segmented label="Home or away" value={filter.location} options={[['all', 'All'], ['home', 'Home'], ['away', 'Away']]} onChange={location => onChange({ ...filter, location })} />
         <Segmented label="Result" value={filter.result} options={[['all', 'All'], ['wins', 'Wins'], ['losses', 'Losses']]} onChange={result => onChange({ ...filter, result })} />
         <Segmented label="Most recent games" value={filter.last ?? 0} options={[[0, 'Season'], [5, 'Last 5'], [10, 'Last 10'], [20, 'Last 20']]} onChange={last => onChange({ ...filter, last: last || null })} />
@@ -146,7 +161,7 @@ function BoxTable({ title, lines }: { title: string; lines: BoxLine[] }) {
 
 /* ---------- Games ---------- */
 
-export function GamesView({ season, filter, teamAbbr }: { season: TeamSeason; filter: GameFilter; teamAbbr: string }) {
+export function GamesView({ season, filter, teamAbbr, accent }: { season: TeamSeason; filter: GameFilter; teamAbbr: string; accent: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const games = filterGames(season.games, filter);
   if (!games.length) return <Empty>No games match these filters.</Empty>;
@@ -158,8 +173,9 @@ export function GamesView({ season, filter, teamAbbr }: { season: TeamSeason; fi
         <Stat label="Record" value={`${games.filter(g => g.win).length}-${games.filter(g => !g.win).length}`} />
         <Stat label="Points per game" value={one(pf)} />
         <Stat label="Allowed per game" value={one(pa)} />
-        <Stat label="Average margin" value={signed(pf - pa)} />
+        <Stat label="Average margin" value={<span style={{ color: pf - pa >= 0 ? GOOD : BAD }}>{signed(pf - pa)}</span>} />
       </dl>
+      <SeasonChart games={games} accent={accent} />
       <ul className="flex flex-col gap-2" aria-label="Games">
         {[...games].reverse().map(g => {
           const isOpen = open === g.id;
@@ -171,10 +187,16 @@ export function GamesView({ season, filter, teamAbbr }: { season: TeamSeason; fi
                 onClick={() => setOpen(isOpen ? null : g.id)}
                 className="flex w-full items-center gap-3 px-4 py-3 text-left"
               >
-                <span className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${g.win ? 'bg-[rgb(46_178_116)]' : 'bg-[rgb(239_96_86)]'}`}>{g.win ? 'W' : 'L'}</span>
+                <span className="relative shrink-0">
+                  <TeamLogo abbr={g.opp.abbr} className="size-9" />
+                  <span className="absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full text-[9px] font-bold text-white ring-2 ring-card" style={{ background: g.win ? GOOD : BAD }}>{g.win ? 'W' : 'L'}</span>
+                </span>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-sm font-medium">{g.home ? 'vs' : '@'} {g.opp.name}</span>
                   <span className="text-xs text-muted-foreground">{shortDate(g.date)}{g.overtime ? ` · ${g.overtime > 1 ? `${g.overtime}OT` : 'OT'}` : ''}</span>
+                </span>
+                <span className="hidden w-20 sm:block" aria-hidden="true">
+                  <span className="block h-1.5 rounded-full" style={{ width: `${Math.min(100, (Math.abs(g.pts - g.oppPts) / 30) * 100)}%`, background: g.win ? GOOD : BAD, marginLeft: 'auto' }} />
                 </span>
                 <span className="font-display text-lg font-semibold tabular-nums">{g.pts}-{g.oppPts}</span>
                 <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -262,43 +284,53 @@ export function PlayersView({ season, filter }: { season: TeamSeason; filter: Ga
   );
 }
 
+/** Team ratings with a player (or group) on the court vs off, as paired bars plus the net swing. */
 function OnOff({ on, off, label }: { on: UnitStats; off: UnitStats; label: string }) {
-  const rows: [string, (u: UnitStats) => string][] = [
-    ['Minutes', u => Math.round(rating.minutes(u)).toString()],
-    ['Offensive rating', u => (rating.off(u) === null ? '—' : one(rating.off(u)!))],
-    ['Defensive rating', u => (rating.def(u) === null ? '—' : one(rating.def(u)!))],
-    ['Net rating', u => signed(rating.net(u))],
-    ['Plus-minus', u => signed(u.pf - u.pa, 0)],
-    ['Effective FG%', u => (rating.efg(u) === null ? '—' : `${(rating.efg(u)! * 100).toFixed(1)}%`)],
-  ];
+  const group = label.startsWith('Group');
+  const onLabel = group ? 'Together' : 'On court', offLabel = group ? 'Apart' : 'Off court';
   const diff = rating.net(on) !== null && rating.net(off) !== null ? rating.net(on)! - rating.net(off)! : null;
+  // Ratings sit around 100-125; bars show where each lands between 90 and 135.
+  const scale = (v: number | null) => (v === null ? 0 : Math.max(4, Math.min(100, ((v - 90) / 45) * 100)));
+  const metrics: { name: string; on: number | null; off: number | null; lowerBetter?: boolean }[] = [
+    { name: 'Offense', on: rating.off(on), off: rating.off(off) },
+    { name: 'Defense', on: rating.def(on), off: rating.def(off), lowerBetter: true },
+  ];
   return (
-    <div className="flex flex-col gap-2">
-      <div className="overflow-x-auto rounded-xl border">
-        <table className="w-full text-sm" aria-label={label}>
-          <thead className="bg-muted text-xs text-muted-foreground">
-            <tr>
-              <th scope="col" className="px-4 py-2.5 text-left font-medium"> </th>
-              <th scope="col" className="px-4 py-2.5 text-right font-medium">{label.startsWith('Group') ? 'Together' : 'On court'}</th>
-              <th scope="col" className="px-4 py-2.5 text-right font-medium">{label.startsWith('Group') ? 'Not together' : 'Off court'}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y">
-            {rows.map(([name, f]) => (
-              <tr key={name}>
-                <th scope="row" className="px-4 py-2 text-left font-medium">{name}</th>
-                <td className="px-4 py-2 text-right tabular-nums">{f(on)}</td>
-                <td className="px-4 py-2 text-right tabular-nums text-muted-foreground">{f(off)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {diff !== null && (
-        <p className="text-sm">
-          The team is <span className={`font-semibold ${netClass(diff)}`}>{signed(diff)} points per 100 possessions</span> {diff >= 0 ? 'better' : 'worse'} {label.startsWith('Group') ? 'with this group together' : 'with this player on the court'}.
+    <div className="flex flex-col gap-4" role="group" aria-label={label}>
+      <div className="flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-4">
+        <div className="flex flex-col">
+          <span className="font-display text-4xl font-bold tabular-nums leading-none" style={{ color: diff === null ? undefined : diff >= 0 ? GOOD : BAD }}>{signed(diff)}</span>
+          <span className="mt-1 text-xs text-muted-foreground">net rating swing</span>
+        </div>
+        <p className="min-w-40 flex-1 text-sm">
+          {diff === null ? 'Not enough minutes yet.' : <>The team is <span className="font-semibold">{signed(Math.abs(diff)).replace(/^[+−]/, '')} points per 100 possessions {diff >= 0 ? 'better' : 'worse'}</span> {group ? 'with this group together' : 'with this player on the court'}.</>}
         </p>
-      )}
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {metrics.map(m => (
+          <div key={m.name} className="flex flex-col gap-2 rounded-2xl border bg-card p-4">
+            <div className="flex items-baseline justify-between">
+              <span className="text-sm font-semibold">{m.name}</span>
+              <span className="text-[11px] text-muted-foreground">per 100 possessions{m.lowerBetter ? ' · lower is better' : ''}</span>
+            </div>
+            {([[onLabel, m.on, true], [offLabel, m.off, false]] as const).map(([name, v, isOn]) => {
+              const better = m.on !== null && m.off !== null && (m.lowerBetter ? m.on < m.off : m.on > m.off);
+              return (
+                <div key={name} className="grid grid-cols-[5.5rem_1fr_3rem] items-center gap-2 text-xs">
+                  <span className="text-muted-foreground">{name}</span>
+                  <span className="h-2.5 rounded-full bg-muted">
+                    <span className="block h-full rounded-full" style={{ width: `${scale(v)}%`, background: isOn ? (better ? GOOD : BAD) : 'color-mix(in oklch, var(--foreground) 35%, transparent)' }} />
+                  </span>
+                  <span className="text-right font-semibold tabular-nums">{v === null ? '—' : one(v)}</span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <p className="text-xs tabular-nums text-muted-foreground">
+        {onLabel}: {Math.round(rating.minutes(on))} min, {signed(on.pf - on.pa, 0)} · {offLabel}: {Math.round(rating.minutes(off))} min, {signed(off.pf - off.pa, 0)}
+      </p>
     </div>
   );
 }
@@ -338,15 +370,17 @@ function PlayerDeepDive({ season, games, player, onClose }: { season: TeamSeason
       <section className="flex flex-col gap-3">
         <h4 className="font-semibold">Best partners</h4>
         {partners.length ? (
-          <ul className="flex flex-col gap-2">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {partners.slice(0, 6).map(u => {
               const other = u.players.find(id => id !== player.id)!;
+              const net = rating.net(u);
               return (
-                <li key={other} className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2">
-                  <Photo sources={[headshot(other)]} alt="" className="size-8 rounded-full bg-muted object-cover" />
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{names.get(other) ?? other}</span>
-                  <span className="text-xs tabular-nums text-muted-foreground">{Math.round(rating.minutes(u))} min</span>
-                  <span className={`w-16 text-right font-semibold tabular-nums ${netClass(rating.net(u))}`}>{signed(rating.net(u))}</span>
+                <li key={other} className="flex flex-col items-center gap-2 rounded-2xl border bg-card p-3 text-center">
+                  <Photo sources={[headshot(other)]} alt="" className="size-14 rounded-full bg-muted object-cover" />
+                  <span className="w-full truncate text-sm font-medium">{names.get(other) ?? other}</span>
+                  <span className="font-display text-xl font-bold tabular-nums" style={{ color: net === null ? undefined : net >= 0 ? GOOD : BAD }}>{signed(net)}</span>
+                  <DivergingBar value={net} />
+                  <span className="text-[11px] tabular-nums text-muted-foreground">{Math.round(rating.minutes(u))} min together</span>
                 </li>
               );
             })}
@@ -358,12 +392,21 @@ function PlayerDeepDive({ season, games, player, onClose }: { season: TeamSeason
       {lineups.length > 0 && (
         <section className="flex flex-col gap-3">
           <h4 className="font-semibold">Most-used lineups with this player</h4>
-          <UnitTable units={lineups} names={names} />
+          <UnitCards units={lineups} names={names} compact />
         </section>
       )}
 
       <section className="flex flex-col gap-3">
         <h4 className="font-semibold">Game log</h4>
+        {log.length >= 3 && (
+          <div className="flex flex-col gap-1 rounded-2xl border bg-card p-4">
+            <div className="flex items-baseline justify-between text-xs text-muted-foreground">
+              <span>Points by game</span>
+              <span>dashed line = average {one(player.pts / player.gp)}</span>
+            </div>
+            <Sparkline values={[...log].reverse().map(x => x.b!.pts)} label={`${player.name} points by game`} />
+          </div>
+        )}
         <div className="overflow-x-auto rounded-xl border">
           <table className="w-full text-xs sm:text-sm" aria-label={`${player.name} game log`}>
             <thead className="bg-muted text-muted-foreground">
@@ -405,33 +448,45 @@ function useNames(season: TeamSeason) {
   }, [season]);
 }
 
-function UnitTable({ units, names }: { units: UnitStats[]; names: Map<string, string> }) {
+function UnitCard({ u, names, compact = false }: { u: UnitStats; names: Map<string, string>; compact?: boolean }) {
+  const net = rating.net(u);
+  const off = rating.off(u), def = rating.def(u);
   return (
-    <div className="overflow-x-auto rounded-xl border">
-      <table className="w-full text-xs sm:text-sm" aria-label="Lineups">
-        <thead className="bg-muted text-muted-foreground">
-          <tr>
-            {['Players', 'NET', 'MIN', '+/-', 'OFF', 'DEF', 'GP', 'eFG%'].map((h, i) => <th key={h} scope="col" className={`px-2.5 py-2 font-medium ${i ? 'text-right' : 'text-left'}`}>{h}</th>)}
-          </tr>
-        </thead>
-        <tbody className="divide-y">
-          {units.map(u => (
-            <tr key={u.players.join()}>
-              <th scope="row" className="min-w-48 px-2.5 py-2 text-left font-medium">
-                {u.players.map(id => lastName(names.get(id) ?? id)).join(' · ')}
-              </th>
-              <td className={`px-2.5 py-2 text-right font-semibold tabular-nums ${netClass(rating.net(u))}`}>{signed(rating.net(u))}</td>
-              <td className="px-2.5 py-2 text-right tabular-nums">{Math.round(rating.minutes(u))}</td>
-              <td className="px-2.5 py-2 text-right tabular-nums">{signed(u.pf - u.pa, 0)}</td>
-              <td className="px-2.5 py-2 text-right tabular-nums">{rating.off(u) === null ? '—' : one(rating.off(u)!)}</td>
-              <td className="px-2.5 py-2 text-right tabular-nums">{rating.def(u) === null ? '—' : one(rating.def(u)!)}</td>
-              <td className="px-2.5 py-2 text-right tabular-nums">{u.games}</td>
-              <td className="px-2.5 py-2 text-right tabular-nums">{rating.efg(u) === null ? '—' : `${(rating.efg(u)! * 100).toFixed(1)}%`}</td>
-            </tr>
+    <li className="flex flex-col gap-3 rounded-2xl border bg-card p-4">
+      <div className="flex items-center justify-between gap-3">
+        <FaceStack ids={u.players} names={names} size={u.players.length >= 5 ? 34 : 40} />
+        <div className="flex flex-col items-end">
+          <span className="font-display text-2xl font-bold tabular-nums leading-none" style={{ color: net === null ? undefined : net >= 0 ? GOOD : BAD }}>{signed(net)}</span>
+          <span className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">Net rating</span>
+        </div>
+      </div>
+      <p className="text-sm font-medium leading-snug">{u.players.map(id => lastName(names.get(id) ?? id)).join(' · ')}</p>
+      <DivergingBar value={net} label={`Net rating ${signed(net)}`} />
+      {!compact && (
+        <dl className="grid grid-cols-4 gap-2 text-center">
+          {[
+            ['Min', String(Math.round(rating.minutes(u)))],
+            ['+/-', signed(u.pf - u.pa, 0)],
+            ['Off', off === null ? '—' : one(off)],
+            ['Def', def === null ? '—' : one(def)],
+          ].map(([k, v]) => (
+            <div key={k} className="flex flex-col rounded-lg bg-muted px-1 py-1.5">
+              <dd className="text-sm font-semibold tabular-nums">{v}</dd>
+              <dt className="order-first text-[10px] uppercase tracking-wider text-muted-foreground">{k}</dt>
+            </div>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </dl>
+      )}
+      {compact && <p className="text-xs tabular-nums text-muted-foreground">{Math.round(rating.minutes(u))} min · {signed(u.pf - u.pa, 0)} · {u.games} games</p>}
+    </li>
+  );
+}
+
+function UnitCards({ units, names, compact }: { units: UnitStats[]; names: Map<string, string>; compact?: boolean }) {
+  return (
+    <ul className={`grid gap-3 sm:grid-cols-2 ${compact ? '' : 'lg:grid-cols-3'}`}>
+      {units.map(u => <UnitCard key={u.players.join()} u={u} names={names} compact={compact} />)}
+    </ul>
   );
 }
 
@@ -442,6 +497,7 @@ export function LineupsView({ season, filter }: { season: TeamSeason; filter: Ga
   const [minMinutes, setMinMinutes] = useState<number | null>(null);
   const [sort, setSort] = useState<'net' | 'min' | 'pm' | 'off' | 'def'>('net');
   const [group, setGroup] = useState<string[]>([]);
+  const [count, setCount] = useState(6);
   const names = useNames(season);
   const games = useMemo(() => filterGames(season.games, filter), [season, filter]);
   const units = useMemo(() => unitStats(games, size), [games, size]);
@@ -459,7 +515,7 @@ export function LineupsView({ season, filter }: { season: TeamSeason; filter: Ga
     <div className="flex flex-col gap-8">
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Segmented label="Group size" value={size} options={[[5, '5-man'], [3, '3-man'], [2, '2-man']]} onChange={v => { setSize(v); setMinMinutes(null); }} />
+          <Segmented label="Group size" value={size} options={[[5, '5-man'], [3, '3-man'], [2, '2-man']]} onChange={v => { setSize(v); setMinMinutes(null); setCount(6); }} />
           <Segmented label="Sort by" value={sort} options={[['net', 'Net'], ['min', 'Minutes'], ['pm', '+/-'], ['off', 'Offense'], ['def', 'Defense']]} onChange={setSort} />
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
             Min. minutes
@@ -471,10 +527,23 @@ export function LineupsView({ season, filter }: { season: TeamSeason; filter: Ga
             />
           </label>
         </div>
-        {shown.length ? <UnitTable units={shown.slice(0, 25)} names={names} /> : <Empty>No {size}-man groups have {floor}+ minutes in these games. Try a lower minimum.</Empty>}
+        {!shown.length ? <Empty>No {size}-man groups have {floor}+ minutes in these games. Try a lower minimum.</Empty> : sort === 'net' && shown.length >= 8 ? (
+          <>
+            <h4 className="flex items-center gap-2 font-semibold"><span className="size-2 rounded-full" style={{ background: GOOD }} />Best {size}-man {size === 2 ? 'duos' : size === 3 ? 'units' : 'lineups'}</h4>
+            <UnitCards units={shown.slice(0, Math.min(count, shown.length - 3))} names={names} />
+            <h4 className="flex items-center gap-2 font-semibold"><span className="size-2 rounded-full" style={{ background: BAD }} />Struggling</h4>
+            <UnitCards units={shown.slice(-3).reverse()} names={names} />
+          </>
+        ) : (
+          <UnitCards units={shown.slice(0, count)} names={names} />
+        )}
+        {shown.length - 3 > count && sort === 'net' || shown.length > count && sort !== 'net' ? (
+          <button type="button" onClick={() => setCount(c => c + 9)} className="w-fit rounded-full border px-4 py-1.5 text-sm font-medium hover:bg-muted">
+            Show more ({shown.length - count - (sort === 'net' && shown.length >= 8 ? 3 : 0)} left)
+          </button>
+        ) : null}
         <p className="text-xs text-muted-foreground">
-          OFF and DEF are points scored and allowed per 100 possessions; NET is the difference. Small samples swing a lot, so the minimum minutes filter matters.
-          {shown.length > 25 && ` Showing the top 25 of ${shown.length}.`}
+          Off and Def are points scored and allowed per 100 possessions; net rating is the difference. Small samples swing a lot, so the minimum minutes filter matters.
         </p>
       </section>
 

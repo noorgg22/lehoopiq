@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
@@ -67,15 +67,28 @@ export function Tabs<T extends string>({ label, tabs, value, onChange }: {
   value: T;
   onChange: (value: T) => void;
 }) {
+  const row = useRef<HTMLDivElement>(null);
+  // Keep the chosen tab visible when the row scrolls sideways on phones.
+  useEffect(() => {
+    const el = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    const box = row.current;
+    if (el && box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - 16, behavior: 'smooth' });
+  }, [value]);
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+    // One swipeable row on phones (with a fade hinting at more), wrapping on wider screens.
+    <div
+      ref={row}
+      role="group"
+      aria-label={label}
+      className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden max-sm:[mask-image:linear-gradient(90deg,#000_85%,transparent)]"
+    >
       {tabs.map(tab => (
         <button
           key={tab.value}
           type="button"
           aria-pressed={tab.value === value}
           onClick={() => onChange(tab.value)}
-          className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+          className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
             tab.value === value
               ? 'border-brand bg-brand text-white hover:bg-brand-hover'
               : 'hover:bg-muted'
