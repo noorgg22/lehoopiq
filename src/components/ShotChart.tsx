@@ -117,8 +117,11 @@ const pct = (made: number, att: number) => (att ? `${((made / att) * 100).toFixe
 /**
  * `source` is a loadShots() key, like "player:1966" or "team:nyk:defense".
  * `name` is used in the screen reader description. `controls` sit under the title.
+ * `compact` leaves out the zone cards and notes, for charts shown side by side.
  */
-export function ShotChart({ source, name, controls }: { source: string; name: string; controls?: ReactNode }) {
+export function ShotChart({ source, name, controls, title = 'Shot Chart', compact = false }: {
+  source: string; name: string; controls?: ReactNode; title?: string; compact?: boolean;
+}) {
   const defense = source.endsWith(':defense');
   const [state, setState] = useState<{ id: string; data: PlayerShots | null } | null>(null);
   const [view, setView] = useState<'zones' | 'dots'>('zones');
@@ -161,7 +164,7 @@ export function ShotChart({ source, name, controls }: { source: string; name: st
     : data.shots.length === 0 ? <Empty>No shots yet this regular season.</Empty>
     : null;
   if (early || !data) {
-    return controls ? <section className="flex flex-col gap-6"><div className="flex flex-col gap-3"><h2 className="text-xl font-bold">Shot Chart</h2>{controls}</div>{early}</section> : early;
+    return controls ? <section className="flex flex-col gap-6"><div className="flex flex-col gap-3"><h2 className="text-xl font-bold">{title}</h2>{controls}</div>{early}</section> : early;
   }
 
   const total = data.shots.length;
@@ -172,7 +175,7 @@ export function ShotChart({ source, name, controls }: { source: string; name: st
     <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-bold">Shot Chart</h2>
+          <h2 className="text-xl font-bold">{title}</h2>
           {controls}
           <p className="text-sm text-muted-foreground">
             {defense && 'Opponents: '}
@@ -242,6 +245,8 @@ export function ShotChart({ source, name, controls }: { source: string; name: st
         )}
       </div>
 
+      {!compact && (
+        <>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Shooting by zone">
         {ZONES.map(z => {
           const t = zones[z.key];
@@ -284,6 +289,8 @@ export function ShotChart({ source, name, controls }: { source: string; name: st
         {offChart > 0 && ` ${offChart} ${offChart === 1 ? 'shot' : 'shots'} from too far out to fit on the court ${offChart === 1 ? "isn't" : "aren't"} drawn but ${offChart === 1 ? 'is' : 'are'} counted.`}
         {data.missingGames > 0 && ` ${data.missingGames} ${data.missingGames === 1 ? 'game' : 'games'} couldn't be loaded and ${data.missingGames === 1 ? 'is' : 'are'} left out.`}
       </p>
+        </>
+      )}
     </section>
   );
 }

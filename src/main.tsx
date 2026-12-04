@@ -27,6 +27,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="teams/:abbr" element={<TeamPage />} />
           <Route path="players" element={<Navigate to="/leaders" replace />} />
           <Route path="players/:slug" element={<PlayerProfile />} />
+          <Route path="compare" element={<ComparePage />} />
           <Route path="compare/:matchup" element={<ComparePage />} />
           <Route path="games/:id" element={<GamePage />} />
           <Route path="shameless-meter" element={<ShamelessMeter />} />

@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { PlayerSearch } from '../components/PlayerSearch';
+import { ShotChart } from '../components/ShotChart';
+import { LEAGUE, ZONES, loadShots, zoneOf, type PlayerShots } from '../shots';
 import { BackButton, Bar, BlurFade, Card, Empty, Loading, PageHeader, Photo } from '../components/kit';
 import { fetchAthlete, fetchCareer, fetchLeague, seasonLabel, type Athlete } from '../espn';
 import { getCurrentSeasonYear } from '../season';
@@ -37,6 +40,57 @@ async function load(id: string): Promise<Side | null> {
   } };
 }
 
+/** Zone by zone: each player's FG% from the same shot data as the charts. */
+function ZoneDuel({ a, b }: { a: Side; b: Side }) {
+  const [data, setData] = useState<{ key: string; a: PlayerShots; b: PlayerShots } | null>(null);
+  const key = `${a.athlete.id}-${b.athlete.id}`;
+  useEffect(() => {
+    let current = true;
+    Promise.all([loadShots(`player:${a.athlete.id}`), loadShots(`player:${b.athlete.id}`)])
+      .then(([x, y]) => { if (current) setData({ key, a: x, b: y }); })
+      .catch(() => {});
+    return () => { current = false; };
+  }, [a.athlete.id, b.athlete.id, key]);
+  if (data?.key !== key) return null;
+  const totals = (d: PlayerShots) => {
+    const t = Object.fromEntries(ZONES.map(z => [z.key, { m: 0, a: 0 }])) as Record<string, { m: number; a: number }>;
+    for (const s of d.shots) { const z = t[zoneOf(s)]; z.a++; if (s.made) z.m++; }
+    return t;
+  };
+  const ta = totals(data.a), tb = totals(data.b);
+  const MIN = 10;
+  const cell = (z: { m: number; a: number }, lead: boolean) => (
+    <span className={`flex flex-col ${lead ? 'text-brand-text' : ''}`}>
+      <span className="font-display text-base font-semibold tabular-nums sm:text-lg">{z.a ? `${((z.m / z.a) * 100).toFixed(1)}%` : '—'}</span>
+      <span className="text-[11px] tabular-nums text-muted-foreground">{z.m}/{z.a}</span>
+    </span>
+  );
+  return (
+    <Card className="flex flex-col divide-y">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 py-3 text-xs text-muted-foreground sm:px-8">
+        <span className="truncate">{a.athlete.name}</span>
+        <span>Zone · League</span>
+        <span className="truncate text-right">{b.athlete.name}</span>
+      </div>
+      {ZONES.map(z => {
+        const x = ta[z.key], y = tb[z.key];
+        const px = x.a >= MIN ? x.m / x.a : null, py = y.a >= MIN ? y.m / y.a : null;
+        return (
+          <div key={z.key} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 py-3 sm:px-8">
+            {cell(x, px !== null && py !== null && px > py)}
+            <span className="flex flex-col items-center text-center">
+              <span className="text-xs font-medium">{z.label}</span>
+              <span className="text-[11px] tabular-nums text-muted-foreground">{(LEAGUE.pct[z.key] * 100).toFixed(1)}%</span>
+            </span>
+            <span className="flex justify-end text-right">{cell(y, px !== null && py !== null && py > px)}</span>
+          </div>
+        );
+      })}
+      <p className="px-5 py-3 text-xs text-muted-foreground sm:px-8">Green marks the better shooter in each zone, among zones where both have {MIN}+ shots.</p>
+    </Card>
+  );
+}
+
 const format = (v: number | null | undefined, pct?: boolean) => (v === null || v === undefined ? '—' : pct ? `${v.toFixed(1)}%` : v.toFixed(1));
 
 function Header({ side }: { side: Side | null }) {
@@ -59,6 +113,7 @@ function Header({ side }: { side: Side | null }) {
 export default function ComparePage() {
   const { matchup = '' } = useParams<{ matchup: string }>();
   const [idA = '', idB = ''] = matchup.split('-vs-');
+  const navigate = useNavigate();
   const [sides, setSides] = useState<{ key: string; a: Side | null; b: Side | null } | null>(null);
   const [failed, setFailed] = useState('');
 
@@ -80,8 +135,22 @@ export default function ComparePage() {
     <div className="flex flex-col gap-12">
       <BackButton />
       <PageHeader title="Compare" subtitle="Two players, side by side" />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <PlayerSearch
+          label="First player"
+          placeholder={idA ? 'Change first player' : 'First player'}
+          exclude={idB}
+          onPick={p => navigate(`/compare/${p.id}-vs-${idB}`)}
+        />
+        <PlayerSearch
+          label="Second player"
+          placeholder={idB ? 'Change second player' : 'Second player'}
+          exclude={idA}
+          onPick={p => navigate(`/compare/${idA}-vs-${p.id}`)}
+        />
+      </div>
       {!idA || !idB ? (
-        <Empty>This link needs two players, like /compare/playerId1-vs-playerId2.</Empty>
+        <Empty>Pick two players above to compare them.</Empty>
       ) : failed === matchup ? (
         <Empty>The comparison couldn't be loaded. Please try again soon.</Empty>
       ) : !ready ? (
@@ -122,6 +191,19 @@ export default function ComparePage() {
           <p className="text-center text-xs text-muted-foreground">
             Regular season per-game averages from ESPN: this season, or each player's most recent season.
           </p>
+          {a?.season === getCurrentSeasonYear() && b?.season === getCurrentSeasonYear() && (
+            <section className="flex flex-col gap-6">
+              <h2 className="text-2xl font-bold">Shot charts</h2>
+              <ZoneDuel a={a} b={b} />
+              <div className="grid gap-10 md:grid-cols-2 md:gap-6">
+                <ShotChart compact source={`player:${a.athlete.id}`} title={a.athlete.name} name={`${a.athlete.name}'s shot chart`} />
+                <ShotChart compact source={`player:${b.athlete.id}`} title={b.athlete.name} name={`${b.athlete.name}'s shot chart`} />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Each area is colored against the league average from that same area. Shot locations from ESPN play-by-play.
+              </p>
+            </section>
+          )}
         </BlurFade>
       )}
     </div>

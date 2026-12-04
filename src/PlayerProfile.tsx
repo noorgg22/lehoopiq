@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ShotChart } from './components/ShotChart';
+import { PlayerSearch } from './components/PlayerSearch';
 import { BackButton, Bar, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
 import honorsData from './data/honors.json';
 import {
@@ -307,6 +308,7 @@ interface Profile {
 
 export default function PlayerProfile() {
   const { slug = '' } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
   const [state, setState] = useState<{ id: string; profile: Profile | null; error: boolean } | null>(null);
   // The chosen tab belongs to one player, so a new player starts on the default tab.
   const [chosen, setChosen] = useState<{ id: string; tab: PlayerTab } | null>(null);
@@ -429,6 +431,11 @@ export default function PlayerProfile() {
             </dl>
           </BlurFade>
         )}
+      </div>
+
+      <div className="flex flex-col gap-2 sm:max-w-sm">
+        <span className="text-sm font-medium">Compare {athlete.name} with…</span>
+        <PlayerSearch label={`Compare ${athlete.name} with another player`} exclude={athlete.id} onPick={p => navigate(`/compare/${athlete.id}-vs-${p.id}`)} />
       </div>
 
       <div className="flex flex-col gap-8">
