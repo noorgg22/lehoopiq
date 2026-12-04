@@ -1,0 +1,37 @@
+# Every Monday: refreshes league shooting averages by zone and reruns the
+# game model test (which picks the settings and writes the track record),
+# then commits src/data (which redeploys the site).
+name: Weekly data refresh
+
+on:
+  schedule:
+    - cron: '0 11 * * 1' # Mondays, 6 AM ET
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-shot-zones.mjs
+      - run: node scripts/backtest-model.mjs
+      - name: Commit if anything changed
+        run: |
+          git config user.name "LeHoopIQ bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/shotZones.json src/data/model.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Weekly data refresh $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

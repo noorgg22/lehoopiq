@@ -1,0 +1,40 @@
+# Saves LeHoopIQ's line for today's games before tip-off and grades finished
+# games, then commits src/data/picks.json (which redeploys the site).
+name: Record picks
+
+on:
+  schedule:
+    # Times are UTC. 15:30 = 10:30 AM ET (before early weekend games),
+    # 22:30 = 5:30 PM ET (fresh injury news before most tip-offs),
+    # 09:00 = 4 AM ET (grades last night's games).
+    - cron: '30 15 * * *'
+    - cron: '30 22 * * *'
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/record-picks.mjs
+      - name: Commit if anything changed
+        run: |
+          git config user.name "LeHoopIQ bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/picks.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update picks $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
