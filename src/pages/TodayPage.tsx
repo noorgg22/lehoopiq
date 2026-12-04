@@ -22,6 +22,43 @@ interface TopScorer { id: string; name: string; team: string; points: number; he
 
 const DELAY = 0.04;
 
+/** A calendar day in New York (where the NBA keeps its schedule), offset from today. */
+function nyDay(offset: number) {
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const d = new Date(`${today}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + offset);
+  return d;
+}
+const DAYS = [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6];
+const dayLabel = (offset: number) => offset === 0 ? 'Tonight' : offset === -1 ? 'Yesterday' : offset === 1 ? 'Tomorrow'
+  : nyDay(offset).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' });
+
+/** An ESPN scoreboard event as a matchup card. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function toTonight(e: any): TonightGame {
+  const comp = e.competitions?.[0];
+  const side = (c: any) => ({
+    abbr: c?.team?.abbreviation ?? '', name: c?.team?.shortDisplayName ?? '',
+    record: c?.records?.find((r: any) => r.type === 'total' || r.name === 'overall')?.summary ?? null,
+    score: Number(c?.score ?? 0),
+  });
+  const st = comp?.status?.type;
+  return {
+    id: e.id,
+    state: st?.state === 'in' ? 'in' : st?.state === 'post' ? 'post' : 'pre',
+    detail: st?.state === 'pre'
+      ? new Date(e.date).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })
+      : st?.shortDetail ?? '',
+    tv: comp?.broadcasts?.flatMap((b: any) => b.names ?? [])[0] ?? null,
+    neutral: Boolean(comp?.neutralSite),
+    away: side(comp?.competitors?.find((c: any) => c.homeAway === 'away')),
+    home: side(comp?.competitors?.find((c: any) => c.homeAway === 'home')),
+    vegas: { details: comp?.odds?.[0]?.details ?? null, total: comp?.odds?.[0]?.overUnder ?? null },
+  };
+}
+
+
+
 function StandingsSnapshot({ rows, conf }: { rows: StandingsRow[]; conf: StandingsRow['conf'] }) {
   return (
     <div className="flex flex-col gap-3">
@@ -52,9 +89,22 @@ export default function TodayPage() {
   const [games,        setGames]        = useState<Game[]>([]);
   const [tonight,      setTonight]      = useState<TonightGame[]>([]);
   const [lines,        setLines]        = useState<Record<string, OurLine>>({});
+  const [day, setDay] = useState(0);
+  const [other, setOther] = useState<{ day: number; games: TonightGame[] | null } | null>(null);
+  useEffect(() => {
+    if (day === 0) return;
+    let current = true;
+    const ymd = nyDay(day).toISOString().slice(0, 10).replace(/-/g, '');
+    fetch(`${ESPN}/scoreboard?dates=${ymd}`, { signal: AbortSignal.timeout(12000) })
+      .then(r => r.json())
+      .then(d => { if (current) setOther({ day, games: (d.events ?? []).map(toTonight) }); })
+      .catch(() => { if (current) setOther({ day, games: [] }); });
+    return () => { current = false; };
+  }, [day]);
   const favorites = useSaved().teams;
   const isFav = (g: TonightGame) => favorites.includes(g.home.abbr.toLowerCase()) || favorites.includes(g.away.abbr.toLowerCase());
-  const orderedTonight = [...tonight].sort((a, b) => Number(isFav(b)) - Number(isFav(a)));
+  const dayGames = day === 0 ? tonight : other?.day === day ? other.games : null;
+  const orderedTonight = [...(dayGames ?? [])].sort((a, b) => Number(isFav(b)) - Number(isFav(a)));
   const [topScorers,   setTopScorers]   = useState<TopScorer[]>([]);
   const [lastNightDate, setLastNightDate] = useState('');
   const [news,         setNews]         = useState<{ headline: string; time: string; tag: string; link: string }[]>([]);
@@ -91,27 +141,7 @@ export default function TodayPage() {
         };
       }));
 
-      setTonight(events.map((e: any) => {
-        const comp = e.competitions?.[0];
-        const side = (c: any) => ({
-          abbr: c?.team?.abbreviation ?? '', name: c?.team?.shortDisplayName ?? '',
-          record: c?.records?.find((r: any) => r.type === 'total' || r.name === 'overall')?.summary ?? null,
-          score: Number(c?.score ?? 0),
-        });
-        const st = comp?.status?.type;
-        return {
-          id: e.id,
-          state: st?.state === 'in' ? 'in' : st?.state === 'post' ? 'post' : 'pre',
-          detail: st?.state === 'pre'
-            ? new Date(e.date).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })
-            : st?.shortDetail ?? '',
-          tv: comp?.broadcasts?.flatMap((b: any) => b.names ?? [])[0] ?? null,
-          neutral: Boolean(comp?.neutralSite),
-          away: side(comp?.competitors?.find((c: any) => c.homeAway === 'away')),
-          home: side(comp?.competitors?.find((c: any) => c.homeAway === 'home')),
-          vegas: { details: comp?.odds?.[0]?.details ?? null, total: comp?.odds?.[0]?.overUnder ?? null },
-        } satisfies TonightGame;
-      }));
+      setTonight(events.map(toTonight));
       // Our lines for games that haven't started (computed and cached on the server).
       fetch('/api/lines', { signal: AbortSignal.timeout(20000) })
         .then(r => (r.ok ? r.json() : null))
@@ -232,11 +262,24 @@ export default function TodayPage() {
         <section className="flex flex-col gap-5" aria-labelledby="tonight-title">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div className="flex flex-col gap-1">
-              <span className="text-xs font-semibold uppercase tracking-widest text-brand-text">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span>
-              <h2 id="tonight-title" className="text-3xl font-bold sm:text-4xl">Tonight</h2>
+              <span className="text-xs font-semibold uppercase tracking-widest text-brand-text">{nyDay(day).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>
+              <h2 id="tonight-title" className="text-3xl font-bold sm:text-4xl">{dayLabel(day)}</h2>
             </div>
-            {tonight.length > 0 && <span className="text-sm text-muted-foreground">{tonight.length} {tonight.length === 1 ? 'game' : 'games'} · our line vs Vegas on each</span>}
+            {dayGames && dayGames.length > 0 && <span className="text-sm text-muted-foreground">{dayGames.length} {dayGames.length === 1 ? 'game' : 'games'}{day === 0 ? ' · our line vs Vegas on each' : ''}</span>}
           </div>
+          <nav aria-label="Choose a day" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {DAYS.map(offset => {
+              const d = nyDay(offset);
+              const on = offset === day;
+              return (
+                <button key={offset} type="button" aria-pressed={on} onClick={() => setDay(offset)}
+                  className={`flex w-14 shrink-0 flex-col items-center rounded-2xl border py-2 transition-colors ${on ? 'border-transparent bg-foreground text-background' : 'bg-card hover:bg-muted'}`}>
+                  <span className={`text-[10px] font-semibold uppercase tracking-wide ${on ? '' : 'text-muted-foreground'}`}>{offset === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })}</span>
+                  <span className="font-display text-lg font-bold tabular-nums leading-tight">{d.getUTCDate()}</span>
+                </button>
+              );
+            })}
+          </nav>
           {favorites.length > 0 && (
             <nav aria-label="Your teams" className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your teams</span>
@@ -248,8 +291,8 @@ export default function TodayPage() {
               ))}
             </nav>
           )}
-          {loading ? <Loading label="Loading games..." /> : tonight.length === 0 ? (
-            <Empty>No games today.</Empty>
+          {loading || dayGames === null ? <Loading label="Loading games..." /> : dayGames.length === 0 ? (
+            <Empty>No games {day === 0 ? 'today' : 'this day'}.</Empty>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
               {orderedTonight.map(g => <TonightCard key={g.id} game={g} line={lines[g.id]} favorite={isFav(g)} />)}
