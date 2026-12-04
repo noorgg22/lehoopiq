@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { BackButton, Bar, BlurFade, Card, Empty, Loading, PillHeading, Photo } from '../components/kit';
 import { fetchTeamForm, impliedHomeChance, lineupChange, MODEL, predictGame, toHalf, type LineupPlayer, type Prediction } from '../model';
 import { fetchLeague } from '../espn';
+import { ShareButton } from '../components/ShareButton';
+import { fileSafe, gameImage } from '../share';
 import { teamByAbbr } from '../teams';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
@@ -265,6 +267,34 @@ export default function GamePage() {
             </Card>
           ) : (
             <Empty>No line is posted for this game yet.</Empty>
+          )}
+          {p && (
+            <ShareButton
+              label="Share our line"
+              filename={`lehoopiq-line-${fileSafe(away.team.abbreviation)}-at-${fileSafe(home.team.abbreviation)}.png`}
+              title={`${away.team.abbreviation} @ ${home.team.abbreviation} · LeHoopIQ line`}
+              build={() => gameImage({
+                when,
+                neutral: Boolean(comp.neutralSite),
+                provider,
+                away: { abbr: away.team.abbreviation, name: away.team.displayName, record: record(away, 'total'), logo: away.team.logo ?? away.team.logos?.[0]?.href },
+                home: { abbr: home.team.abbreviation, name: home.team.displayName, record: record(home, 'total'), logo: home.team.logo ?? home.team.logos?.[0]?.href },
+                rows: [
+                  { label: 'Spread', ours: spreadText(p.margin, home.team, away.team), theirs: line?.details ?? '—' },
+                  { label: 'Total points', ours: String(toHalf(p.total)), theirs: line?.overUnder !== undefined ? String(line.overUnder) : '—' },
+                  { label: `${home.team.abbreviation} win chance`, ours: pct(p.homeWinChance), theirs: pct(vegasChance) },
+                ],
+                takeaway: diffText,
+                notes: [
+                  `Projected score: ${away.team.abbreviation} ${Math.round(p.awayPoints)}, ${home.team.abbreviation} ${Math.round(p.homePoints)}`,
+                  `Season ratings: ${away.team.abbreviation} ${sign(Math.round(p.awayRating * 10) / 10)}, ${home.team.abbreviation} ${sign(Math.round(p.homeRating * 10) / 10)} per game`,
+                  comp.neutralSite ? 'Neutral site: no home court edge' : `Home court: ${home.team.abbreviation} ${sign(p.homeCourt)}`,
+                  ...[home, away].flatMap(c => (data.lineups[String(c.team.id)] ?? []).filter(pl => pl.out).slice(0, 2)
+                    .map(pl => `${pl.name} out: ${c.team.abbreviation} ${sign(Math.round(pl.effect * 10) / 10)}`)),
+                  ...[home, away].filter(c => data.backToBack[String(c.team.id)]).map(c => `${nick(c)} on the second night of a back-to-back`),
+                ],
+              })}
+            />
           )}
           <p className="text-xs leading-relaxed text-muted-foreground">
             {provider} lines and moneyline from ESPN. Their win chance is worked out from the moneylines with the sportsbook's cut removed.

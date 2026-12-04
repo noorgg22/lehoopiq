@@ -46,7 +46,7 @@ function Years({ title, years }: { title: string; years: number[] }) {
 }
 
 /** The team's own shots, or opponents' shots against them. */
-function TeamShots({ espnCode, name }: { espnCode: string; name: string }) {
+function TeamShots({ espnCode, name, fullName }: { espnCode: string; name: string; fullName: string }) {
   const [side, setSide] = useState<'offense' | 'defense'>('offense');
   const controls = (
     <div className="my-2 flex flex-col gap-2">
@@ -74,6 +74,12 @@ function TeamShots({ espnCode, name }: { espnCode: string; name: string }) {
       source={`team:${espnCode}:${side}`}
       name={`${name} ${side === 'offense' ? 'shot chart' : "opponents' shot chart"}`}
       controls={controls}
+      share={{
+        title: fullName,
+        subtitle: side === 'offense' ? 'Team shot chart · offense' : "Defense · opponents' shots",
+        image: `https://a.espncdn.com/i/teamlogos/nba/500/${espnCode}.png`,
+        imageIsLogo: true,
+      }}
     />
   );
 }
@@ -203,7 +209,7 @@ export default function TeamPage() {
           </section>
         )}
 
-        {activeTab === 'shots' && espnCode && <TeamShots espnCode={espnCode} name={teamName.split(' ').slice(-1)[0]} />}
+        {activeTab === 'shots' && espnCode && <TeamShots espnCode={espnCode} name={teamName.split(' ').slice(-1)[0]} fullName={teamName} />}
 
         {activeTab === 'franchise' && (teamData ? (
           <div className="flex flex-col gap-12">
