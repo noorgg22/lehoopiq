@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, SlidersHorizontal, X as Close } from 'lucide-react';
+import { Bookmark, ChevronDown, SlidersHorizontal, X as Close } from 'lucide-react';
+import { removeGroup, saveGroup, useSaved } from '../saved';
 import { BAD, DivergingBar, FaceStack, GOOD, SeasonChart, Sparkline, TeamLogo } from './visuals';
 import { Card, Empty, Photo } from '../components/kit';
 import type { BoxLine, TeamGame, TeamSeason } from '../teamSeason';
@@ -497,12 +498,13 @@ function UnitCards({ units, names, compact }: { units: UnitStats[]; names: Map<s
 
 const MIN_DEFAULT: Record<2 | 3 | 5, number> = { 5: 20, 3: 50, 2: 100 };
 
-export function LineupsView({ season, filter }: { season: TeamSeason; filter: GameFilter }) {
+export function LineupsView({ season, filter, team }: { season: TeamSeason; filter: GameFilter; team: string }) {
   const [size, setSize] = useState<2 | 3 | 5>(5);
   const [minMinutes, setMinMinutes] = useState<number | null>(null);
   const [sort, setSort] = useState<'net' | 'min' | 'pm' | 'off' | 'def'>('net');
   const [group, setGroup] = useState<string[]>([]);
   const [count, setCount] = useState(6);
+  const savedGroups = useSaved().groups.filter(g => g.team === team);
   const names = useNames(season);
   const games = useMemo(() => filterGames(season.games, filter), [season, filter]);
   const units = useMemo(() => unitStats(games, size), [games, size]);
@@ -557,6 +559,24 @@ export function LineupsView({ season, filter }: { season: TeamSeason; filter: Ga
           <h3 className="text-lg font-bold">Analyze any group</h3>
           <p className="text-sm text-muted-foreground">Pick 1 to 5 players to see how the team does when they're all on the court together.</p>
         </div>
+        {savedGroups.length > 0 && (
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your saved groups</span>
+            <ul className="flex flex-wrap gap-2">
+              {savedGroups.map(g => (
+                <li key={g.id} className="inline-flex items-center gap-1 rounded-full border bg-card py-1 pl-1 pr-1">
+                  <button type="button" onClick={() => setGroup(g.players)} className="inline-flex items-center gap-2 rounded-full pr-1 text-sm font-medium hover:underline">
+                    <FaceStack ids={g.players} names={names} size={24} />
+                    {g.names.map(lastName).join(' · ')}
+                  </button>
+                  <button type="button" onClick={() => removeGroup(g.id)} aria-label={`Remove saved group ${g.names.join(', ')}`} className="rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
+                    <Close className="size-3.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="flex flex-wrap gap-2">
           {roster.map(({ id }) => {
             const on = group.includes(id);
@@ -574,6 +594,18 @@ export function LineupsView({ season, filter }: { season: TeamSeason; filter: Ga
             );
           })}
         </div>
+        {group.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            {savedGroups.some(g => g.players.join() === [...group].sort().join()) ? (
+              <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"><Bookmark className="size-4 fill-current" aria-hidden="true" />Saved on this device</span>
+            ) : (
+              <button type="button" onClick={() => saveGroup(team, group, group.map(id => names.get(id) ?? id))} className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm font-medium hover:bg-muted">
+                <Bookmark className="size-4" aria-hidden="true" />Save this group
+              </button>
+            )}
+            <button type="button" onClick={() => setGroup([])} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Clear</button>
+          </div>
+        )}
         {together ? (
           together.on.secs > 0
             ? <OnOff on={together.on} off={together.off} label={`Group: ${group.map(id => names.get(id)).join(', ')}`} />

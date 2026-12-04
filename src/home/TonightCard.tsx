@@ -44,7 +44,7 @@ function TeamSide({ t, align, score, showScore, leading }: {
   );
 }
 
-export function TonightCard({ game, line }: { game: TonightGame; line?: OurLine }) {
+export function TonightCard({ game, line, favorite = false }: { game: TonightGame; line?: OurLine; favorite?: boolean }) {
   const live = game.state === 'in', final = game.state === 'post';
   const showScore = live || final;
   const awayColor = colorOf(game.away.abbr), homeColor = colorOf(game.home.abbr);
@@ -63,7 +63,10 @@ export function TonightCard({ game, line }: { game: TonightGame; line?: OurLine 
           {live && <span aria-hidden="true" className="size-2 rounded-full bg-[rgb(239_96_86)]" style={{ animation: 'pulse 1.4s ease-in-out infinite' }} />}
           {live ? `Live · ${game.detail}` : game.detail}
         </span>
-        {game.tv && !final && <span className="rounded-full border px-2 py-0.5 text-[10px] text-muted-foreground">{game.tv}</span>}
+        <span className="flex items-center gap-1.5">
+          {favorite && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">★ Your team</span>}
+          {game.tv && !final && <span className="rounded-full border px-2 py-0.5 text-[10px] text-muted-foreground">{game.tv}</span>}
+        </span>
       </div>
 
       <div className="relative flex items-center gap-3">

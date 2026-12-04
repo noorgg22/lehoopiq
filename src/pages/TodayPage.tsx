@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, GitCompare, LineChart, Play, Trophy } from 'lucide-react';
 import { TEAM_TOOLS } from '../tools';
 import { TonightCard, type OurLine, type TonightGame } from '../home/TonightCard';
+import { useSaved } from '../saved';
+import { logoUrl } from '../team/color';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
 import { TikTokFeed } from '../components/TikTokFeed';
@@ -49,6 +51,9 @@ export default function TodayPage() {
   const [games,        setGames]        = useState<Game[]>([]);
   const [tonight,      setTonight]      = useState<TonightGame[]>([]);
   const [lines,        setLines]        = useState<Record<string, OurLine>>({});
+  const favorites = useSaved().teams;
+  const isFav = (g: TonightGame) => favorites.includes(g.home.abbr.toLowerCase()) || favorites.includes(g.away.abbr.toLowerCase());
+  const orderedTonight = [...tonight].sort((a, b) => Number(isFav(b)) - Number(isFav(a)));
   const [topScorers,   setTopScorers]   = useState<TopScorer[]>([]);
   const [lastNightDate, setLastNightDate] = useState('');
   const [news,         setNews]         = useState<{ headline: string; time: string; tag: string; link: string }[]>([]);
@@ -228,11 +233,22 @@ export default function TodayPage() {
             </div>
             {tonight.length > 0 && <span className="text-sm text-muted-foreground">{tonight.length} {tonight.length === 1 ? 'game' : 'games'} · our line vs Vegas on each</span>}
           </div>
+          {favorites.length > 0 && (
+            <nav aria-label="Your teams" className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your teams</span>
+              {favorites.map(code => (
+                <Link key={code} to={`/teams/${code}`} className="inline-flex items-center gap-1.5 rounded-full border bg-card py-1 pl-1 pr-3 text-sm font-medium transition-colors hover:bg-muted">
+                  <img src={logoUrl(code)} alt="" className="size-6 object-contain" />
+                  {code.toUpperCase()}
+                </Link>
+              ))}
+            </nav>
+          )}
           {loading ? <Loading label="Loading games..." /> : tonight.length === 0 ? (
             <Empty>No games today.</Empty>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
-              {tonight.map(g => <TonightCard key={g.id} game={g} line={lines[g.id]} />)}
+              {orderedTonight.map(g => <TonightCard key={g.id} game={g} line={lines[g.id]} favorite={isFav(g)} />)}
             </div>
           )}
           <LiveRecord compact />

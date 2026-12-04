@@ -7,6 +7,8 @@ import { useTeamSeason } from './team/useTeamSeason';
 import { NO_FILTER, type GameFilter } from './teamStats';
 import { TEAM_TOOLS } from './tools';
 import { teamAccent } from './team/color';
+import { Star } from 'lucide-react';
+import { toggleFavoriteTeam, useSaved } from './saved';
 import { FormDots } from './team/visuals';
 import { fetchStandings, type StandingsRow } from './parseStandings';
 import { BackButton, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
@@ -108,6 +110,7 @@ function TeamHero({ name, conf, espnCode, logo, accent, info }: {
     return () => { current = false; };
   }, [espnCode]);
   const row = standing?.code === espnCode ? standing.row : null;
+  const following = useSaved().teams.includes(espnCode);
   const games = season?.games ?? [];
   const margin = games.length ? games.reduce((t, g) => t + g.pts - g.oppPts, 0) / games.length : null;
   const chips: [string, string][] = [
@@ -124,6 +127,15 @@ function TeamHero({ name, conf, espnCode, logo, accent, info }: {
         style={{ background: `radial-gradient(120% 140% at 100% 0%, ${accent} 0%, color-mix(in srgb, ${accent} 55%, #0b0c0f) 45%, #0b0c0f 100%)` }}
       >
         <img src={logo} alt="" aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 size-72 object-contain opacity-15 blur-[1px] sm:size-96" />
+        <button
+          type="button"
+          aria-pressed={following}
+          onClick={() => toggleFavoriteTeam(espnCode)}
+          className={`absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold backdrop-blur-sm transition-colors sm:right-6 sm:top-6 ${following ? 'bg-white text-black' : 'bg-white/15 text-white hover:bg-white/25'}`}
+        >
+          <Star className={`size-4 ${following ? 'fill-current' : ''}`} aria-hidden="true" />
+          {following ? 'Following' : 'Follow'}
+        </button>
         <div className="relative flex flex-col gap-6">
           <div className="flex items-center gap-4 sm:gap-6">
             <img src={logo} alt="" className="size-20 shrink-0 object-contain drop-shadow-xl sm:size-28" onError={e => { e.currentTarget.style.display = 'none'; }} />
@@ -187,7 +199,7 @@ function SeasonSection({ espnCode, abbr, view, filter, onFilter, accent }: {
             <FilterBar season={season} filter={filter} onChange={onFilter} />
             {view === 'games' && <GamesView season={season} filter={filter} teamAbbr={abbr} accent={accent} />}
             {view === 'players' && <PlayersView season={season} filter={filter} />}
-            {view === 'lineups' && <LineupsView season={season} filter={filter} />}
+            {view === 'lineups' && <LineupsView season={season} filter={filter} team={espnCode} />}
             {season.missing > 0 && <p className="text-xs text-muted-foreground">{season.missing} finished {season.missing === 1 ? 'game' : 'games'} couldn't be loaded right now and {season.missing === 1 ? 'is' : 'are'} left out. Reload to try again.</p>}
           </>
         )}
