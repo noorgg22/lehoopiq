@@ -31,6 +31,13 @@ const getJSON = url => fetch(url, { signal: AbortSignal.timeout(2500) }).then(r 
 const og = q => `${BASE}/api/og?${new URLSearchParams(Object.entries(q).filter(([, v]) => v)).toString()}`;
 
 async function metaFor(kind, id, path) {
+  if (kind === 'guess') {
+    return {
+      title: 'Whose Shots? Daily NBA puzzle · LeHoopIQ',
+      description: 'Name the NBA player from his shot chart in six guesses. A new player every day.',
+      image: og({ title: 'Whose Shots?', kicker: 'Daily NBA puzzle', subtitle: 'Name the player from his shot chart in six guesses' }),
+    };
+  }
   if (kind === 'league') {
     return {
       title: 'NBA League Rankings · LeHoopIQ',
@@ -110,7 +117,7 @@ export default async function handler(req, res) {
     return res.end();
   }
   const kind = String(req.query?.kind ?? ''), id = String(req.query?.id ?? '');
-  const path = { team: `/teams/${id}`, player: `/players/${id}`, game: `/games/${id}`, league: '/league' }[kind] ?? '/';
+  const path = { team: `/teams/${id}`, player: `/players/${id}`, game: `/games/${id}`, league: '/league', guess: '/guess' }[kind] ?? '/';
   try {
     const meta = await metaFor(kind, id, path);
     if (meta) html = inject(html, meta, `${BASE}${path}`);

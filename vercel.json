@@ -18,6 +18,10 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/guess",
+      "destination": "/api/page?kind=guess"
+    },
+    {
       "source": "/teams/:code",
       "destination": "/api/page?kind=team&id=:code"
     },

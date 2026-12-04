@@ -132,9 +132,15 @@ function teamGames(espnCode: string) {
  *   team:{espnCode}:offense   the team's own shots
  *   team:{espnCode}:defense   opponents' shots against the team
  *   game:{gameId}:{teamId}[:{athleteId}]   one team's (or one player's) shots in one game
+ *   given:{name}   shots handed over with provideShots (e.g. the daily puzzle)
  */
+const provided = new Map<string, PlayerShots>();
+/** Makes `given:{name}` show these shots. */
+export function provideShots(name: string, data: PlayerShots) { provided.set(name, data); }
+
 export async function loadShots(key: string): Promise<PlayerShots> {
   const [kind, id, side] = key.split(':');
+  if (kind === 'given') { const d = provided.get(id); if (!d) throw new Error('No shots given'); return d; }
   if (kind === 'player') return playerShots(id);
   if (kind === 'team') {
     const { teamId, ids } = await teamGames(id);
