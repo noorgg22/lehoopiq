@@ -1,13 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ChevronRight, GitCompare, LineChart, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, GitCompare, LineChart, Play } from 'lucide-react';
 import { TEAM_TOOLS } from '../tools';
+import { TonightCard, type OurLine, type TonightGame } from '../home/TonightCard';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
 import { TikTokFeed } from '../components/TikTokFeed';
 import { LiveRecord } from '../components/LiveRecord';
 import { TIKTOK_URL } from './VideosPage';
-import { Bar, BlurFade, Card, Empty, Loading, Photo, PillHeading } from '../components/kit';
+import { BlurFade, Card, Empty, Loading, Photo, PillHeading } from '../components/kit';
 import { getCurrentSeasonLabel } from '../season';
 import { fetchStandings, type StandingsRow } from '../parseStandings';
 
@@ -17,45 +18,6 @@ interface Game    { id: string; home: { name: string; logo: string }; away: { na
 interface TopScorer { name: string; team: string; points: number; headshot: string; }
 
 const DELAY = 0.04;
-
-function ScoreCard({ game }: { game: Game }) {
-  const isFinal = game.status.toLowerCase().includes('final');
-  const isLive = !isFinal && game.period > 0;
-  const hasScore = isFinal || isLive;
-  const rows = [
-    { team: game.away, score: game.awayScore, ahead: hasScore && game.awayScore > game.homeScore },
-    { team: game.home, score: game.homeScore, ahead: hasScore && game.homeScore > game.awayScore },
-  ];
-
-  return (
-    <Link
-      to={`/games/${game.id}`}
-      className="flex h-full flex-col gap-4 rounded-xl border bg-card p-5 transition-all duration-200 hover:ring-2 hover:ring-border"
-    >
-      <div className={`flex items-center gap-2 text-xs font-medium ${isLive ? 'text-danger' : 'text-muted-foreground'}`}>
-        {isLive && <span aria-hidden="true" className="size-2 rounded-full bg-danger" style={{ animation: 'pulse 1.4s ease-in-out infinite' }} />}
-        {isLive ? `Live · ${game.status}` : game.status}
-      </div>
-      <div className="flex flex-col gap-3">
-        {rows.map(({ team, score, ahead }, i) => (
-          <div key={i} className="flex items-center gap-3">
-            {team.logo && <img src={team.logo} alt="" className="size-7 shrink-0 object-contain" />}
-            <span className={`flex-1 truncate ${ahead ? 'font-bold' : hasScore ? 'text-muted-foreground' : 'font-medium'}`}>{team.name}</span>
-            {hasScore && (
-              <span className={`font-display text-xl font-semibold tabular-nums ${ahead ? '' : 'text-muted-foreground'}`}>
-                {score}
-              </span>
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="mt-auto flex items-center justify-between gap-3 border-t pt-3 text-xs text-muted-foreground">
-        <span>{game.line ? `${game.line}${game.total ? ` · O/U ${game.total}` : ''}` : 'No line yet'}</span>
-        <span className="flex items-center gap-1 font-medium text-foreground">Our line &amp; analysis <ChevronRight className="size-3.5" aria-hidden="true" /></span>
-      </div>
-    </Link>
-  );
-}
 
 function StandingsSnapshot({ rows, conf }: { rows: StandingsRow[]; conf: StandingsRow['conf'] }) {
   return (
@@ -85,6 +47,8 @@ function StandingsSnapshot({ rows, conf }: { rows: StandingsRow[]; conf: Standin
 export default function TodayPage() {
   const [standings,    setStandings]    = useState<StandingsRow[]>([]);
   const [games,        setGames]        = useState<Game[]>([]);
+  const [tonight,      setTonight]      = useState<TonightGame[]>([]);
+  const [lines,        setLines]        = useState<Record<string, OurLine>>({});
   const [topScorers,   setTopScorers]   = useState<TopScorer[]>([]);
   const [lastNightDate, setLastNightDate] = useState('');
   const [news,         setNews]         = useState<{ headline: string; time: string; tag: string; link: string }[]>([]);
@@ -121,6 +85,33 @@ export default function TodayPage() {
         };
       }));
 
+      setTonight(events.map((e: any) => {
+        const comp = e.competitions?.[0];
+        const side = (c: any) => ({
+          abbr: c?.team?.abbreviation ?? '', name: c?.team?.shortDisplayName ?? '',
+          record: c?.records?.find((r: any) => r.type === 'total' || r.name === 'overall')?.summary ?? null,
+          score: Number(c?.score ?? 0),
+        });
+        const st = comp?.status?.type;
+        return {
+          id: e.id,
+          state: st?.state === 'in' ? 'in' : st?.state === 'post' ? 'post' : 'pre',
+          detail: st?.state === 'pre'
+            ? new Date(e.date).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })
+            : st?.shortDetail ?? '',
+          tv: comp?.broadcasts?.flatMap((b: any) => b.names ?? [])[0] ?? null,
+          neutral: Boolean(comp?.neutralSite),
+          away: side(comp?.competitors?.find((c: any) => c.homeAway === 'away')),
+          home: side(comp?.competitors?.find((c: any) => c.homeAway === 'home')),
+          vegas: { details: comp?.odds?.[0]?.details ?? null, total: comp?.odds?.[0]?.overUnder ?? null },
+        } satisfies TonightGame;
+      }));
+      // Our lines for games that haven't started (computed and cached on the server).
+      fetch('/api/lines', { signal: AbortSignal.timeout(20000) })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { if (d?.games) setLines(d.games); })
+        .catch(() => {});
+
       // Extract top scorers from final games
       const scorers: TopScorer[] = [];
       let finalGameDate = '';
@@ -142,8 +133,25 @@ export default function TodayPage() {
                 name: athlete.displayName || '',
                 team: competitor?.team?.abbreviation || competitor?.team?.shortDisplayName || '',
                 points: value,
-                headshot: athlete.headshot?.href || '',
+                headshot: (typeof athlete.headshot === 'string' ? athlete.headshot : athlete.headshot?.href) || (athlete.id ? `https://a.espncdn.com/i/headshots/nba/players/full/${athlete.id}.png` : ''),
               });
+            }
+          }
+        }
+      }
+      // Nothing final yet today: use yesterday's games.
+      if (!scorers.length) {
+        const y = new Date(Date.now() - 864e5).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).replace(/-/g, '');
+        const prev = await fetch(`${ESPN}/scoreboard?dates=${y}`).then(r => r.json()).catch(() => null);
+        for (const ev of prev?.events ?? []) {
+          const comp = ev.competitions?.[0];
+          if (!comp?.status?.type?.completed) continue;
+          if (!finalGameDate) finalGameDate = new Date(ev.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+          for (const competitor of comp.competitors ?? []) {
+            const pl = (competitor.leaders ?? []).find((l: any) => l.name === 'points');
+            const top = pl?.leaders?.[0];
+            if (top?.athlete && Number(top.value ?? top.displayValue) > 0) {
+              scorers.push({ name: top.athlete.displayName ?? '', team: competitor.team?.abbreviation ?? '', points: Number(top.value ?? top.displayValue), headshot: (typeof top.athlete.headshot === 'string' ? top.athlete.headshot : top.athlete.headshot?.href) || `https://a.espncdn.com/i/headshots/nba/players/full/${top.athlete.id}.png` });
             }
           }
         }
@@ -212,18 +220,46 @@ export default function TodayPage() {
       </section>
 
       <BlurFade delay={DELAY * 3}>
-        <section className="flex flex-col gap-6">
-          <h2 className="text-xl font-bold">Today's Games</h2>
-          {loading ? <Loading label="Loading games..." /> : games.length === 0 ? (
-            <Empty>No games to show right now.</Empty>
+        <section className="flex flex-col gap-5" aria-labelledby="tonight-title">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div className="flex flex-col gap-1">
+              <span className="text-xs font-semibold uppercase tracking-widest text-brand-text">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+              <h2 id="tonight-title" className="text-3xl font-bold sm:text-4xl">Tonight</h2>
+            </div>
+            {tonight.length > 0 && <span className="text-sm text-muted-foreground">{tonight.length} {tonight.length === 1 ? 'game' : 'games'} · our line vs Vegas on each</span>}
+          </div>
+          {loading ? <Loading label="Loading games..." /> : tonight.length === 0 ? (
+            <Empty>No games today.</Empty>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2">
-              {games.map(g => <ScoreCard key={g.id} game={g} />)}
+            <div className="grid gap-4 md:grid-cols-2">
+              {tonight.map(g => <TonightCard key={g.id} game={g} line={lines[g.id]} />)}
             </div>
           )}
           <LiveRecord compact />
         </section>
       </BlurFade>
+
+      {topScorers.length > 0 && (
+        <BlurFade delay={DELAY * 3.2}>
+          <section className="flex flex-col gap-5">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-bold">Last night's best</h2>
+              <span className="text-xs text-muted-foreground">{lastNightDate}</span>
+            </div>
+            <ol className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {topScorers.map((scorer, i) => (
+                <li key={`${scorer.name}-${i}`} className="relative flex w-40 shrink-0 snap-start flex-col items-center gap-2 overflow-hidden rounded-2xl border bg-card px-3 pb-4 pt-5 text-center sm:w-44">
+                  {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Top</span>}
+                  <Photo sources={[scorer.headshot]} alt="" className="size-20 rounded-full bg-muted object-cover ring-4 ring-muted" />
+                  <span className="w-full truncate text-sm font-semibold">{scorer.name}</span>
+                  <span className="text-xs text-muted-foreground">{scorer.team}</span>
+                  <span className="font-display text-3xl font-bold tabular-nums leading-none">{scorer.points}<span className="ml-1 text-xs font-medium text-muted-foreground">PTS</span></span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </BlurFade>
+      )}
 
       <BlurFade delay={DELAY * 3.3}>
         <section className="flex flex-col gap-8" aria-labelledby="explore-title">
@@ -247,6 +283,34 @@ export default function TodayPage() {
               </Link>
             ))}
           </div>
+        </section>
+      </BlurFade>
+
+
+
+      <BlurFade delay={DELAY * 5}>
+        <section className="flex flex-col gap-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-xl font-bold">Standings</h2>
+            <Link to="/standings" className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Full standings <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          {loading ? <Loading label="Loading standings..." /> : standings.length === 0 ? (
+            <Empty>Standings couldn't be loaded. Please try again soon.</Empty>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2">
+              <StandingsSnapshot rows={standings} conf="East" />
+              <StandingsSnapshot rows={standings} conf="West" />
+            </div>
+          )}
+        </section>
+      </BlurFade>
+
+      <BlurFade delay={DELAY * 6}>
+        <section className="flex flex-col gap-8">
+          <PillHeading pill="League Leaders" title="Who's on top" subtitle={`Top five per game, ${getCurrentSeasonLabel()} season`} />
+          <LeaderBoard limit={5} />
         </section>
       </BlurFade>
 
@@ -278,60 +342,6 @@ export default function TodayPage() {
               Open the Videos page
             </Link>
           </div>
-        </section>
-      </BlurFade>
-
-      {topScorers.length > 0 && (
-        <BlurFade delay={DELAY * 4}>
-          <section className="flex flex-col gap-6">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-bold">Top Scorers</h2>
-              <span className="text-xs text-muted-foreground">Final games{lastNightDate ? ` · ${lastNightDate}` : ''}</span>
-            </div>
-            <ol className="flex flex-col gap-5">
-              {topScorers.map((scorer, i) => (
-                <li key={`${scorer.name}-${i}`} className="flex items-center gap-4">
-                  <Photo sources={[scorer.headshot]} alt="" className="size-11 rounded-full" />
-                  <div className="flex min-w-0 flex-1 flex-col gap-2">
-                    <div className="flex items-baseline gap-2">
-                      <span className="truncate font-medium">{scorer.name}</span>
-                      <span className="shrink-0 text-xs text-muted-foreground">{scorer.team}</span>
-                    </div>
-                    <Bar percent={(scorer.points / topScorers[0].points) * 100} strong={i === 0} />
-                  </div>
-                  <span className={`w-10 text-right font-display text-xl font-semibold tabular-nums ${i === 0 ? 'text-brand-text' : ''}`}>
-                    {scorer.points}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </BlurFade>
-      )}
-
-      <BlurFade delay={DELAY * 5}>
-        <section className="flex flex-col gap-6">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-xl font-bold">Standings</h2>
-            <Link to="/standings" className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Full standings <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          {loading ? <Loading label="Loading standings..." /> : standings.length === 0 ? (
-            <Empty>Standings couldn't be loaded. Please try again soon.</Empty>
-          ) : (
-            <div className="grid gap-6 sm:grid-cols-2">
-              <StandingsSnapshot rows={standings} conf="East" />
-              <StandingsSnapshot rows={standings} conf="West" />
-            </div>
-          )}
-        </section>
-      </BlurFade>
-
-      <BlurFade delay={DELAY * 6}>
-        <section className="flex flex-col gap-8">
-          <PillHeading pill="League Leaders" title="Who's on top" subtitle={`Top five per game, ${getCurrentSeasonLabel()} season`} />
-          <LeaderBoard limit={5} />
         </section>
       </BlurFade>
 
