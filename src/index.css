@@ -48,6 +48,10 @@
   transition: width 120ms ease-out, height 120ms ease-out, color 150ms, background-color 150ms;
 }
 .dock-icon > svg { width: 50%; height: 50%; }
+
+/* Cards across the site: bordered surfaces get a soft shadow so they lift
+   off the page (light) or catch a little light on top (dark). */
+.border.bg-card:is(.rounded-xl, .rounded-2xl, .rounded-3xl) { box-shadow: var(--shadow-card); }
 /* Smaller dock buttons on narrow phones so all of them fit. */
 @media (max-width: 389px) { .dock-icon { width: var(--dock-size, 36px); height: var(--dock-size, 36px); } }
 @media (max-width: 359px) { .dock-icon { width: var(--dock-size, 32px); height: var(--dock-size, 32px); } }

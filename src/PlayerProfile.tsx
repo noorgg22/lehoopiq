@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ShotChart } from './components/ShotChart';
 import { PlayerSearch } from './components/PlayerSearch';
+import { logoUrl } from './team/color';
+import { colorForAbbr } from './team/teamColors';
 import { BackButton, Bar, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
 import honorsData from './data/honors.json';
 import {
@@ -371,6 +373,7 @@ export default function PlayerProfile() {
 
   const { athlete, career, awards, season, ratings } = profile;
   const photo = [athlete.headshot];
+  const accent = athlete.team ? colorForAbbr(athlete.team.abbr) : '#3A3F47';
   const subtitle = athlete.team
     ? [athlete.team.name, athlete.jersey && `#${athlete.jersey}`].filter(Boolean).join(' · ')
     : 'Not on an active NBA roster';
@@ -382,7 +385,7 @@ export default function PlayerProfile() {
   const tab = chosen?.id === slug ? chosen.tab : null;
   const activeTab = tab && tabs.some(t => t.value === tab) ? tab : tabs[0].value;
   const facts = [
-    ['Position', athlete.position], ['Height', athlete.height], ['Weight', athlete.weight],
+    ['Height', athlete.height], ['Weight', athlete.weight],
     ['Age', athlete.age !== null ? String(athlete.age) : null], ['Born', athlete.birthPlace],
     ['Draft', athlete.draft], ['Experience', athlete.experience],
   ].filter((f): f is [string, string] => Boolean(f[1]));
@@ -394,12 +397,39 @@ export default function PlayerProfile() {
       <BackButton />
 
       <div className="flex flex-col gap-8">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="order-2 sm:order-1">
-            <PageHeader title={athlete.name} subtitle={subtitle} />
-          </div>
-          <Photo sources={photo} alt={athlete.name} className="order-1 size-28 rounded-full shadow-lg ring-4 ring-muted sm:order-2 sm:size-36" />
-        </div>
+        <BlurFade>
+          <section
+            className="relative overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-10"
+            style={{ background: `radial-gradient(120% 140% at 100% 0%, ${accent} 0%, color-mix(in srgb, ${accent} 55%, #0b0c0f) 45%, #0b0c0f 100%)` }}
+          >
+            {athlete.team && <img src={logoUrl(athlete.team.abbr)} alt="" aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-72 object-contain opacity-15 sm:size-96" />}
+            <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+              <Photo sources={photo} alt={athlete.name} className="size-28 shrink-0 rounded-full bg-white/10 object-cover shadow-2xl ring-4 ring-white/20 sm:size-40" />
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <span className="text-xs font-medium uppercase tracking-widest text-white/70">
+                  {[athlete.jersey && `#${athlete.jersey}`, athlete.position].filter(Boolean).join(' · ') || 'Player'}
+                </span>
+                <h1 className="text-balance text-4xl font-bold leading-tight sm:text-5xl">{athlete.name}</h1>
+                {athlete.team ? (
+                  <Link to={`/teams/${athlete.team.abbr.toLowerCase()}`} className="flex w-fit items-center gap-2 text-sm font-medium text-white/85 hover:text-white">
+                    <img src={logoUrl(athlete.team.abbr)} alt="" className="size-5 object-contain" />
+                    {athlete.team.name}
+                  </Link>
+                ) : <span className="text-sm text-white/70">{subtitle}</span>}
+              </div>
+            </div>
+            {season && (
+              <dl className="relative mt-6 flex gap-8 border-t border-white/15 pt-5 sm:gap-12">
+                {[['PTS', season.pts], ['REB', season.reb], ['AST', season.ast]].map(([label, v]) => (
+                  <div key={label as string} className="flex flex-col">
+                    <dd className="font-display text-4xl font-bold tabular-nums leading-none sm:text-5xl">{(v as number).toFixed(1)}</dd>
+                    <dt className="order-first mb-1 text-[10px] uppercase tracking-wider text-white/65">{label as string}</dt>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
+        </BlurFade>
 
         {facts.length > 0 && (
           <BlurFade delay={0.08}>
@@ -418,10 +448,11 @@ export default function PlayerProfile() {
             </p>
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                ['PPG', season.pts.toFixed(1)], ['RPG', season.reb.toFixed(1)], ['APG', season.ast.toFixed(1)],
                 ['TS%', ts !== null ? `${(ts * 100).toFixed(1)}%` : dash],
                 ['FG%', shooting(season.fgm, season.fga)], ['3P%', shooting(season.tpm, season.tpa)],
+                ['FT%', shooting(season.ftm, season.fta)],
                 ['STL', season.stl.toFixed(1)], ['BLK', season.blk.toFixed(1)],
+                ['TOV', season.tov.toFixed(1)], ['MIN', season.min.toFixed(1)],
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-col-reverse gap-1 rounded-xl border bg-card p-5">
                   <dt className="text-xs text-muted-foreground">{label}</dt>

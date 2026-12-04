@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom';
 import { BlurFade, Card, Empty, Loading, PageHeader, Tabs } from '../components/kit';
 import { fetchStandings, type StandingsRow } from '../parseStandings';
 import { getCurrentSeasonLabel } from '../season';
+import { colorForAbbr } from '../team/teamColors';
+
+const GOOD = 'rgb(46 178 116)';
+const BAD = 'rgb(239 96 86)';
 
 type Conference = StandingsRow['conf'];
 
@@ -47,20 +51,47 @@ function ConferenceTable({ rows }: { rows: StandingsRow[] }) {
                 className="border-t transition-colors hover:bg-muted"
                 style={{ borderBottom: cutoffBorder(row.rank) }}
               >
-                <td className="py-3 pl-4 tabular-nums text-muted-foreground">{row.rank}</td>
+                <td className="relative py-3 pl-4 tabular-nums text-muted-foreground">
+                  <span className="absolute inset-y-1.5 left-0 w-1 rounded-r" style={{ background: colorForAbbr(row.abbr) }} aria-hidden="true" />
+                  {row.rank}
+                </td>
                 <td className="px-2 py-3 sm:px-3">
                   <Link to={`/teams/${row.abbr.toLowerCase()}`} className="flex items-center gap-3 font-medium hover:underline">
-                    <img src={row.logo} alt="" className="size-6 shrink-0 object-contain" />
+                    <img src={row.logo} alt="" className="size-7 shrink-0 object-contain" />
                     <span className="sm:hidden">{row.shortName}</span>
                     <span className="hidden sm:inline">{row.team}</span>
                   </Link>
                 </td>
                 <td className={cell}>{row.wins}</td>
                 <td className={cell}>{row.losses}</td>
-                <td className={`${cell} font-medium`}>{row.pct}</td>
+                <td className={`${cell} font-medium`}>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="hidden h-1.5 w-14 overflow-hidden rounded-full bg-muted md:block" aria-hidden="true">
+                      <span className="block h-full rounded-full" style={{ width: `${Number(row.pct) * 100}%`, background: colorForAbbr(row.abbr) }} />
+                    </span>
+                    {row.pct}
+                  </span>
+                </td>
                 <td className={`${cell} pr-4 text-muted-foreground sm:pr-3`}>{row.gb}</td>
-                <td className={extra}>{row.last10}</td>
-                <td className={`${extra} pr-4`}>{row.streak}</td>
+                <td className={extra}>
+                  <span className="inline-flex items-center gap-2">
+                    {(() => {
+                      const [w, l] = row.last10.split('-').map(Number);
+                      return Number.isFinite(w) && Number.isFinite(l) && w + l > 0 ? (
+                        <span className="flex h-1.5 w-12 overflow-hidden rounded-full" aria-hidden="true">
+                          <span style={{ width: `${(w / (w + l)) * 100}%`, background: GOOD }} />
+                          <span style={{ width: `${(l / (w + l)) * 100}%`, background: BAD }} />
+                        </span>
+                      ) : null;
+                    })()}
+                    {row.last10}
+                  </span>
+                </td>
+                <td className={`${extra} pr-4`}>
+                  {row.streak ? (
+                    <span className="rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ background: row.streak.startsWith('W') ? GOOD : BAD }}>{row.streak}</span>
+                  ) : '—'}
+                </td>
               </tr>
             ))}
           </tbody>
