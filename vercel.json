@@ -5,12 +5,42 @@
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
-  ]
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/teams/:code",
+      "destination": "/api/page?kind=team&id=:code"
+    },
+    {
+      "source": "/players/:id",
+      "destination": "/api/page?kind=player&id=:id"
+    },
+    {
+      "source": "/games/:id",
+      "destination": "/api/page?kind=game&id=:id"
+    },
+    {
+      "source": "/league",
+      "destination": "/api/page?kind=league"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "dist/index.html"
+    }
+  }
 }
