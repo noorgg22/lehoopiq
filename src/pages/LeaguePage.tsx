@@ -169,7 +169,11 @@ function LineupsView() {
                   </span>
                 </div>
                 <FaceStack ids={u.players} names={names} size={size === 5 ? 34 : 40} />
-                <p className="text-sm font-medium leading-snug">{u.players.map(id => lastName(names.get(id) ?? id)).join(' · ')}</p>
+                <p className="text-sm font-medium leading-snug">
+                  {u.players.map((id, k) => (
+                    <span key={id}>{k > 0 && ' · '}<Link to={`/players/${id}`} className="hover:underline">{lastName(names.get(id) ?? id)}</Link></span>
+                  ))}
+                </p>
                 <DivergingBar value={u.net} />
                 <p className="text-xs tabular-nums text-muted-foreground">{Math.round(u.minutes)} min · {u.games} games · {u.pm > 0 ? '+' : ''}{u.pm} · Off {one(u.off)} · Def {one(u.def)}</p>
               </li>

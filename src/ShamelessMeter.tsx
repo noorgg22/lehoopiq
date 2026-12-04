@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { Play, X } from 'lucide-react';
 import { Bar, BlurFade, Card, PageHeader, Photo, Tabs } from './components/kit';
@@ -71,6 +72,7 @@ function PlayerDialog({ player, onClose }: { player: Player; onClose: () => void
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <h2 id="shameless-player" className="text-xl font-bold">{player.name}</h2>
             <p className="text-sm text-muted-foreground">{tier?.label}</p>
+            <Link to={`/players/${player.espnId}`} className="w-fit text-sm font-medium underline underline-offset-4">View profile</Link>
           </div>
           <button
             type="button"

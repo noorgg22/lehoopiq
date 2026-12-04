@@ -17,7 +17,7 @@ import { fetchStandings, type StandingsRow } from '../parseStandings';
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
 
 interface Game    { id: string; home: { name: string; logo: string }; away: { name: string; logo: string }; homeScore: number; awayScore: number; status: string; period: number; clock: string; line: string | null; total: number | null; }
-interface TopScorer { name: string; team: string; points: number; headshot: string; }
+interface TopScorer { id: string; name: string; team: string; points: number; headshot: string; }
 
 const DELAY = 0.04;
 
@@ -135,6 +135,7 @@ export default function TodayPage() {
             const value = parseFloat(pointsLeader.leaders?.[0]?.displayValue || pointsLeader.leaders?.[0]?.value || '0');
             if (athlete && value > 0) {
               scorers.push({
+                id: String(athlete.id ?? ''),
                 name: athlete.displayName || '',
                 team: competitor?.team?.abbreviation || competitor?.team?.shortDisplayName || '',
                 points: value,
@@ -156,7 +157,7 @@ export default function TodayPage() {
             const pl = (competitor.leaders ?? []).find((l: any) => l.name === 'points');
             const top = pl?.leaders?.[0];
             if (top?.athlete && Number(top.value ?? top.displayValue) > 0) {
-              scorers.push({ name: top.athlete.displayName ?? '', team: competitor.team?.abbreviation ?? '', points: Number(top.value ?? top.displayValue), headshot: (typeof top.athlete.headshot === 'string' ? top.athlete.headshot : top.athlete.headshot?.href) || `https://a.espncdn.com/i/headshots/nba/players/full/${top.athlete.id}.png` });
+              scorers.push({ id: String(top.athlete.id ?? ''), name: top.athlete.displayName ?? '', team: competitor.team?.abbreviation ?? '', points: Number(top.value ?? top.displayValue), headshot: (typeof top.athlete.headshot === 'string' ? top.athlete.headshot : top.athlete.headshot?.href) || `https://a.espncdn.com/i/headshots/nba/players/full/${top.athlete.id}.png` });
             }
           }
         }
@@ -264,12 +265,14 @@ export default function TodayPage() {
             </div>
             <ol className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {topScorers.map((scorer, i) => (
-                <li key={`${scorer.name}-${i}`} className="relative flex w-40 shrink-0 snap-start flex-col items-center gap-2 overflow-hidden rounded-2xl border bg-card px-3 pb-4 pt-5 text-center sm:w-44">
+                <li key={`${scorer.name}-${i}`} className="relative w-40 shrink-0 snap-start overflow-hidden rounded-2xl border bg-card text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:w-44">
+                  <Link to={scorer.id ? `/players/${scorer.id}` : '#'} className="flex flex-col items-center gap-2 px-3 pb-4 pt-5">
                   {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Top</span>}
                   <Photo sources={[scorer.headshot]} alt="" className="size-20 rounded-full bg-muted object-cover ring-4 ring-muted" />
                   <span className="w-full truncate text-sm font-semibold">{scorer.name}</span>
                   <span className="text-xs text-muted-foreground">{scorer.team}</span>
                   <span className="font-display text-3xl font-bold tabular-nums leading-none">{scorer.points}<span className="ml-1 text-xs font-medium text-muted-foreground">PTS</span></span>
+                  </Link>
                 </li>
               ))}
             </ol>

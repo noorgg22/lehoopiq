@@ -1,6 +1,6 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark, ChevronDown, SlidersHorizontal, X as Close } from 'lucide-react';
+import { Activity, Bookmark, ChevronDown, SlidersHorizontal, X as Close } from 'lucide-react';
 import { removeGroup, saveGroup, useSaved } from '../saved';
 import { BAD, DivergingBar, FaceStack, GOOD, SeasonChart, Sparkline, TeamLogo } from './visuals';
 import { Card, Empty, Photo } from '../components/kit';
@@ -256,7 +256,7 @@ export function PlayersView({ season, filter }: { season: TeamSeason; filter: Ga
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Segmented label="Per game or totals" value={mode} options={[['pg', 'Per game'], ['tot', 'Totals']]} onChange={setMode} />
-        <p className="text-xs text-muted-foreground">Tap a player for a deep dive.</p>
+        <p className="text-xs text-muted-foreground">Tap a name for the profile, or Dive for on/off, partners and game log.</p>
       </div>
       <div className="overflow-x-auto rounded-xl border">
         <table className="w-full text-xs sm:text-sm" aria-label="Player stats in these games">
@@ -274,10 +274,21 @@ export function PlayersView({ season, filter }: { season: TeamSeason; filter: Ga
             {rows.map(p => (
               <tr key={p.id} className={picked === p.id ? 'bg-muted' : ''}>
                 <th scope="row" className="sticky left-0 bg-card px-3 py-2 text-left font-medium">
-                  <button type="button" onClick={() => setPicked(p.id)} className="flex items-center gap-2 whitespace-nowrap hover:underline">
-                    <Photo sources={[headshot(p.id)]} alt="" className="size-7 rounded-full bg-muted object-cover" />
-                    {p.name}
-                  </button>
+                  <span className="flex items-center gap-2 whitespace-nowrap">
+                    <Link to={`/players/${p.id}`} className="flex items-center gap-2 hover:underline">
+                      <Photo sources={[headshot(p.id)]} alt="" className="size-7 rounded-full bg-muted object-cover" />
+                      {p.name}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setPicked(p.id)}
+                      aria-pressed={picked === p.id}
+                      aria-label={`Deep dive: ${p.name}`}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-colors ${picked === p.id ? 'border-brand-text bg-brand text-white' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}
+                    >
+                      <Activity className="size-3" aria-hidden="true" />Dive
+                    </button>
+                  </span>
                 </th>
                 {cols.map(([k]) => <td key={k} className={`whitespace-nowrap px-2.5 py-2 text-right tabular-nums ${sort === k ? 'font-semibold' : ''}`}>{show(p, k)}</td>)}
               </tr>
@@ -342,6 +353,9 @@ function OnOff({ on, off, label }: { on: UnitStats; off: UnitStats; label: strin
 }
 
 function PlayerDeepDive({ season, games, player, onClose }: { season: TeamSeason; games: TeamGame[]; player: PlayerSeason; onClose: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  // Bring the deep dive into view whenever a player is picked.
+  useEffect(() => { box.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [player.id]);
   const names = useNames(season);
   const verified = games.filter(g => g.verified);
   const { on, off } = togetherStats(games, [player.id]);
@@ -353,7 +367,7 @@ function PlayerDeepDive({ season, games, player, onClose }: { season: TeamSeason
     .sort((a, b) => b.secs - a.secs).slice(0, 5);
   const log = games.map(g => ({ g, b: g.players.find(p => p.id === player.id) })).filter(x => x.b && x.b.min > 0).reverse();
   return (
-    <Card className="flex flex-col gap-6 p-4 sm:p-6" >
+    <div ref={box} className="scroll-mt-4"><Card className="flex flex-col gap-6 p-4 sm:p-6" >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-4">
           <Photo sources={[headshot(player.id)]} alt="" className="size-16 rounded-full bg-muted object-cover sm:size-20" />
@@ -382,8 +396,10 @@ function PlayerDeepDive({ season, games, player, onClose }: { season: TeamSeason
               const net = rating.net(u);
               return (
                 <li key={other} className="flex flex-col items-center gap-2 rounded-2xl border bg-card p-3 text-center">
-                  <Photo sources={[headshot(other)]} alt="" className="size-14 rounded-full bg-muted object-cover" />
-                  <span className="w-full truncate text-sm font-medium">{names.get(other) ?? other}</span>
+                  <Link to={`/players/${other}`} className="flex w-full flex-col items-center gap-2 hover:underline">
+                    <Photo sources={[headshot(other)]} alt="" className="size-14 rounded-full bg-muted object-cover" />
+                    <span className="w-full truncate text-sm font-medium">{names.get(other) ?? other}</span>
+                  </Link>
                   <span className="font-display text-xl font-bold tabular-nums" style={{ color: net === null ? undefined : net >= 0 ? GOOD : BAD }}>{signed(net)}</span>
                   <DivergingBar value={net} />
                   <span className="text-[11px] tabular-nums text-muted-foreground">{Math.round(rating.minutes(u))} min together</span>
@@ -440,7 +456,7 @@ function PlayerDeepDive({ season, games, player, onClose }: { season: TeamSeason
         </div>
       </section>
       <CoverageNote games={games} />
-    </Card>
+    </Card></div>
   );
 }
 
@@ -466,7 +482,11 @@ function UnitCard({ u, names, compact = false }: { u: UnitStats; names: Map<stri
           <span className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">Net rating</span>
         </div>
       </div>
-      <p className="text-sm font-medium leading-snug">{u.players.map(id => lastName(names.get(id) ?? id)).join(' · ')}</p>
+      <p className="text-sm font-medium leading-snug">
+        {u.players.map((id, i) => (
+          <span key={id}>{i > 0 && ' · '}<Link to={`/players/${id}`} className="hover:underline">{lastName(names.get(id) ?? id)}</Link></span>
+        ))}
+      </p>
       <DivergingBar value={net} label={`Net rating ${signed(net)}`} />
       {!compact && (
         <dl className="grid grid-cols-4 gap-2 text-center">
