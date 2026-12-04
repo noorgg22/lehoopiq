@@ -72,6 +72,15 @@ export function loadTeamSeason(espnCode: string, onProgress?: (done: number, tot
   let p = seasons.get(espnCode);
   if (p) return p;
   p = (async () => {
+    // Fast path: the whole season in one response from our database.
+    try {
+      const db = await fetch(`/api/team-season/${espnCode}`, { signal: AbortSignal.timeout(12000) });
+      if (db.ok) {
+        const data = await db.json() as TeamSeason & { source?: string };
+        if (data.games?.length) return { teamId: data.teamId, games: data.games, missing: 0, scheduled: data.games.length };
+      }
+    } catch { /* fall back to building the season from ESPN */ }
+
     const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/${espnCode}/schedule`, { signal: AbortSignal.timeout(10000) });
     if (!r.ok) throw new Error(`ESPN ${r.status}`);
     const s: Schedule = await r.json();

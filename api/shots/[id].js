@@ -1,3 +1,5 @@
+import { extractShots } from '../_shots.js';
+
 /**
  * Every field goal attempt in one NBA game, with where it was taken, from
  * ESPN's play-by-play. A game's play-by-play is about 400 KB, and this sends
@@ -29,18 +31,7 @@ export default async function handler(req, res) {
   }
 
   const final = Boolean(data.header?.competitions?.[0]?.status?.type?.completed);
-  const shots = [];
-  for (const p of data.plays ?? []) {
-    if (!p.shootingPlay || !(p.pointsAttempted >= 2)) continue;
-    // End-of-quarter heaves don't count as field goal attempts in the box score.
-    if (/heave/i.test(`${p.type?.text ?? ''} ${p.text ?? ''}`)) continue;
-    const shooter = p.participants?.[0]?.athlete?.id;
-    const team = p.team?.id;
-    const { x, y } = p.coordinate ?? {};
-    // ESPN uses a huge negative number when it has no location.
-    if (!shooter || !team || !(x >= 0 && x <= 50 && y >= -6 && y <= 94)) continue;
-    shots.push([String(shooter), String(team), x, y, p.scoringPlay ? 1 : 0, p.pointsAttempted === 3 ? 1 : 0]);
-  }
+  const shots = extractShots(data);
 
   res.setHeader('Cache-Control', final
     ? 'public, max-age=86400, s-maxage=31536000, immutable'

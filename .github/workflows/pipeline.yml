@@ -1,0 +1,50 @@
+# Keeps the database current: every 15 minutes on game nights it stores newly
+# finished games (verified box scores, lineups, shots) and pre-game injury
+# reports. Once a day it re-checks the whole season to fill any gaps.
+# Needs the DATABASE_URL repository secret; until that exists it skips.
+name: Data pipeline
+
+on:
+  schedule:
+    - cron: '*/15 0-7,16-23 * * *'   # noon to 3 AM Eastern, every 15 minutes
+    - cron: '0 11 * * *'             # 6 AM Eastern: full-season check
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: Re-check the whole season
+        type: boolean
+        default: false
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Skip until the database is connected
+        id: check
+        run: |
+          if [ -z "$DATABASE_URL" ]; then echo "No DATABASE_URL secret yet; skipping."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v5
+        if: steps.check.outputs.skip != 'true'
+      - uses: actions/setup-node@v5
+        if: steps.check.outputs.skip != 'true'
+        with:
+          node-version: 24
+      - run: npm ci --omit=dev --ignore-scripts
+        if: steps.check.outputs.skip != 'true'
+      - run: node scripts/pipeline/migrate.mjs
+        if: steps.check.outputs.skip != 'true'
+      - name: Store new games
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 11 * * *" ] || [ "${{ inputs.backfill }}" = "true" ]; then
+            node scripts/pipeline/ingest.mjs --backfill
+          else
+            node scripts/pipeline/ingest.mjs
+          fi
