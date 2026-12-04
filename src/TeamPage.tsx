@@ -1,10 +1,11 @@
 import { useState, useEffect, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { ShotChart } from './components/ShotChart';
 import { FilterBar, GamesView, LineupsView, PlayersView } from './team/SeasonViews';
 import { useTeamSeason } from './team/useTeamSeason';
 import { NO_FILTER, type GameFilter } from './teamStats';
+import { TEAM_TOOLS } from './tools';
 import { BackButton, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
 import { TEAM_DATA } from './data/franchises';
 import { getCurrentSeasonLabel } from './season';
@@ -129,7 +130,11 @@ export default function TeamPage() {
   const [roster, setRoster] = useState<RosterPlayer[] | null>(null);
   const [teamInfo, setTeamInfo] = useState<TeamSummary | null>(null);
   const [loaded, setLoaded] = useState('');
-  const [activeTab, setActiveTab] = useState<TeamTab>('games');
+  // The open tab lives in the link (?tab=lineups), so cards elsewhere can open one directly.
+  const [params, setParams] = useSearchParams();
+  const asked = params.get('tab');
+  const activeTab: TeamTab = TABS.some(t => t.value === asked) ? (asked as TeamTab) : 'games';
+  const setActiveTab = (tab: TeamTab) => setParams(tab === 'games' ? {} : { tab }, { replace: true, preventScrollReset: true });
   // Filters belong to one team, so another team's page starts unfiltered.
   const [filterState, setFilterState] = useState<{ code: string; f: GameFilter }>({ code: '', f: NO_FILTER });
 
@@ -187,6 +192,24 @@ export default function TeamPage() {
           />
         </div>
 
+        <BlurFade delay={0.06}>
+          <section aria-label="Analysis tools" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {TEAM_TOOLS.map(({ tab, title, text, icon: Icon }) => (
+              <button
+                key={tab}
+                type="button"
+                aria-pressed={activeTab === tab}
+                onClick={() => { setActiveTab(tab); document.getElementById('team-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+                className={`flex flex-col gap-2 rounded-xl border p-4 text-left transition-colors hover:bg-muted ${activeTab === tab ? 'border-brand-text bg-muted' : 'bg-card'}`}
+              >
+                <Icon className="size-5 text-brand-text" aria-hidden="true" />
+                <span className="text-sm font-semibold">{title}</span>
+                <span className="hidden text-xs text-muted-foreground sm:block">{text}</span>
+              </button>
+            ))}
+          </section>
+        </BlurFade>
+
         {(teamData || teamInfo?.record) && (
           <BlurFade delay={0.08}>
             <Card className="p-6">
@@ -207,7 +230,7 @@ export default function TeamPage() {
         )}
       </div>
 
-      <div className="flex flex-col gap-8">
+      <div id="team-tabs" className="flex scroll-mt-6 flex-col gap-8">
         <Tabs label="Team section" tabs={TABS} value={activeTab} onChange={setActiveTab} />
 
         {activeTab === 'roster' && (

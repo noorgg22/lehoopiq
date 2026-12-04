@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Today', icon: House },
   { to: '/standings', label: 'Standings', icon: ListOrdered },
   { to: '/leaders', label: 'Leaders', icon: Trophy },
-  { to: '/teams', label: 'Teams', icon: Shield },
+  { to: '/teams', label: 'Teams & analysis', icon: Shield },
   { to: '/shameless-meter', label: 'Shameless Meter', icon: Siren },
   { to: '/videos', label: 'Videos', icon: Clapperboard },
 ];

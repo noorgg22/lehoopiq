@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronRight, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight, GitCompare, LineChart, Play } from 'lucide-react';
+import { TEAM_TOOLS } from '../tools';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
 import { TikTokFeed } from '../components/TikTokFeed';
@@ -190,18 +191,18 @@ export default function TodayPage() {
           </BlurFade>
           <BlurFade delay={DELAY}>
             <p className="max-w-md text-muted-foreground md:text-lg lg:text-xl">
-              Live scores, standings, league leaders, and deep player profiles.
+              Live scores, our own game lines, lineup and 3‑man unit analysis, shot charts, and every box score of the season.
             </p>
           </BlurFade>
           <BlurFade delay={DELAY * 2} className="mt-3 flex flex-wrap gap-3">
-            <Link to="/standings" className="rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand-hover">
+            <Link to="/teams" className="rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand-hover">
+              Analyze a team
+            </Link>
+            <Link to="/standings" className="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
               Standings
             </Link>
             <Link to="/leaders" className="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
               Leaders
-            </Link>
-            <Link to="/teams" className="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
-              Teams
             </Link>
           </BlurFade>
         </div>
@@ -221,6 +222,31 @@ export default function TodayPage() {
             </div>
           )}
           <LiveRecord compact />
+        </section>
+      </BlurFade>
+
+      <BlurFade delay={DELAY * 3.3}>
+        <section className="flex flex-col gap-8" aria-labelledby="explore-title">
+          <PillHeading pill="Analysis" title="Go deeper than the box score" subtitle="Every team, every game this season. Pick a tool to jump in." />
+          <h2 id="explore-title" className="sr-only">Explore the data</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ...TEAM_TOOLS.map(t => ({ to: `/teams?tool=${t.tab}`, title: t.title, text: t.text, icon: t.icon })),
+              { to: '/compare', title: 'Compare players', text: 'Any two players side by side, with zone-by-zone shooting and both shot charts.', icon: GitCompare },
+              ...(games[0] ? [{ to: `/games/${games[0].id}`, title: 'Our game lines', text: 'Our own spread and total for every game next to Vegas, with a live record.', icon: LineChart }] : []),
+            ].map(({ to, title, text, icon: Icon }) => (
+              <Link key={title} to={to} className="group flex flex-col gap-3 rounded-xl border bg-card p-5 transition-all duration-200 hover:ring-2 hover:ring-border">
+                <span className="flex size-10 items-center justify-center rounded-full bg-muted">
+                  <Icon className="size-5 text-brand-text" aria-hidden="true" />
+                </span>
+                <span className="font-display text-lg font-semibold">{title}</span>
+                <span className="text-sm text-muted-foreground">{text}</span>
+                <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-brand-text">
+                  Try it <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </section>
       </BlurFade>
 
