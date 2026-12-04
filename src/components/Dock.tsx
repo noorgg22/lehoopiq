@@ -1,6 +1,6 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
-import { House, ListOrdered, Moon, Shield, Siren, Sun, Trophy } from 'lucide-react';
+import { Clapperboard, House, ListOrdered, Moon, Shield, Siren, Sun, Trophy } from 'lucide-react';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Today', icon: House },
@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: '/leaders', label: 'Leaders', icon: Trophy },
   { to: '/teams', label: 'Teams', icon: Shield },
   { to: '/shameless-meter', label: 'Shameless Meter', icon: Siren },
+  { to: '/videos', label: 'Videos', icon: Clapperboard },
 ];
 
 const BASE_SIZE = 40;
@@ -75,16 +76,16 @@ export default function Dock() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 z-30 flex justify-center px-2"
+      className="pointer-events-none fixed inset-x-0 z-30 flex justify-center px-1.5"
       style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
     >
       <div
         ref={ref}
         onMouseMove={magnify}
         onMouseLeave={reset}
-        className="pointer-events-auto flex h-14 items-end gap-2 rounded-full border bg-card p-2 shadow-lg"
+        className="pointer-events-auto flex h-14 items-end gap-1 rounded-full border bg-card p-2 shadow-lg min-[360px]:gap-1.5 min-[390px]:gap-2"
       >
-        <nav aria-label="Main" className="flex items-end gap-2">
+        <nav aria-label="Main" className="flex items-end gap-1 min-[360px]:gap-1.5 min-[390px]:gap-2">
           {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
             <div key={to} className="group relative">
               <NavLink

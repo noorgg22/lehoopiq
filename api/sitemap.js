@@ -4,7 +4,7 @@ const TEAMS = [
   'OKC','ORL','PHI','PHX','POR','SAC','SAS','TOR','UTA','WAS',
 ];
 
-const PAGES = ['', 'standings', 'leaders', 'teams', 'shameless-meter'];
+const PAGES = ['', 'standings', 'leaders', 'teams', 'shameless-meter', 'videos'];
 
 export default function handler(req, res) {
   const base = 'https://lehoopiq.vercel.app';

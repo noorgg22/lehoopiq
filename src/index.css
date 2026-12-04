@@ -48,6 +48,9 @@
   transition: width 120ms ease-out, height 120ms ease-out, color 150ms, background-color 150ms;
 }
 .dock-icon > svg { width: 50%; height: 50%; }
+/* Smaller dock buttons on narrow phones so all of them fit. */
+@media (max-width: 389px) { .dock-icon { width: var(--dock-size, 36px); height: var(--dock-size, 36px); } }
+@media (max-width: 359px) { .dock-icon { width: var(--dock-size, 32px); height: var(--dock-size, 32px); } }
 
 @keyframes pulse         { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 @keyframes skeletonPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.15; } }

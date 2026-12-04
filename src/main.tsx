@@ -13,6 +13,7 @@ import PlayerProfile from './PlayerProfile';
 import ComparePage from './pages/ComparePage';
 import GamePage from './pages/GamePage';
 import ShamelessMeter from './ShamelessMeter';
+import VideosPage from './pages/VideosPage';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -29,6 +30,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="compare/:matchup" element={<ComparePage />} />
           <Route path="games/:id" element={<GamePage />} />
           <Route path="shameless-meter" element={<ShamelessMeter />} />
+          <Route path="videos" element={<VideosPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -4,12 +4,12 @@ import { ArrowUpRight, ChevronRight, Play } from 'lucide-react';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
 import { TikTokFeed } from '../components/TikTokFeed';
+import { TIKTOK_URL } from './VideosPage';
 import { Bar, BlurFade, Card, Empty, Loading, Photo, PillHeading } from '../components/kit';
 import { getCurrentSeasonLabel } from '../season';
 import { fetchStandings, type StandingsRow } from '../parseStandings';
 
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
-const TIKTOK_URL = 'https://www.tiktok.com/@lehoopiq';
 
 interface Game    { id: string; home: { name: string; logo: string }; away: { name: string; logo: string }; homeScore: number; awayScore: number; status: string; period: number; clock: string; line: string | null; total: number | null; }
 interface TopScorer { name: string; team: string; points: number; headshot: string; }
@@ -246,6 +246,9 @@ export default function TodayPage() {
               Watch @lehoopiq
               <span className="sr-only">(opens TikTok in a new tab)</span>
             </a>
+            <Link to="/videos" className="text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground">
+              Open the Videos page
+            </Link>
           </div>
         </section>
       </BlurFade>
