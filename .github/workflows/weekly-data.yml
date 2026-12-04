@@ -1,6 +1,7 @@
 # Every Monday: refreshes league shooting averages by zone and reruns the
 # game model test (which picks the settings and writes the track record),
-# then commits src/data (which redeploys the site).
+# then commits src/data (which redeploys the site). Last, it checks team-page
+# data for all 30 teams against ESPN; a failed check shows as a failed run.
 name: Weekly data refresh
 
 on:
@@ -20,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - run: node scripts/update-shot-zones.mjs
       - run: node scripts/backtest-model.mjs
       - name: Commit if anything changed
@@ -35,3 +36,5 @@ jobs:
           git commit -m "Weekly data refresh $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push
+      - name: Check team page data against ESPN
+        run: node scripts/check-season-data.mjs

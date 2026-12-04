@@ -2,6 +2,9 @@ import { useState, useEffect, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { ShotChart } from './components/ShotChart';
+import { FilterBar, GamesView, LineupsView, PlayersView } from './team/SeasonViews';
+import { useTeamSeason } from './team/useTeamSeason';
+import { NO_FILTER, type GameFilter } from './teamStats';
 import { BackButton, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
 import { TEAM_DATA } from './data/franchises';
 import { getCurrentSeasonLabel } from './season';
@@ -9,11 +12,14 @@ import { teamByAbbr } from './teams';
 import { fetchRoster, fetchTeamSummary, type RosterPlayer, type TeamSummary } from './espn';
 
 
-type TeamTab = 'roster' | 'shots' | 'franchise' | 'legends';
+type TeamTab = 'games' | 'players' | 'lineups' | 'shots' | 'roster' | 'franchise' | 'legends';
 
 const TABS: { value: TeamTab; label: string }[] = [
-  { value: 'roster', label: 'Roster' },
+  { value: 'games', label: 'Games' },
+  { value: 'players', label: 'Players' },
+  { value: 'lineups', label: 'Lineups' },
   { value: 'shots', label: 'Shot Chart' },
+  { value: 'roster', label: 'Roster' },
   { value: 'franchise', label: 'Franchise History' },
   { value: 'legends', label: 'Legends' },
 ];
@@ -84,6 +90,34 @@ function TeamShots({ espnCode, name, fullName }: { espnCode: string; name: strin
   );
 }
 
+/** Games, Players and Lineups share one season load and one set of filters. */
+function SeasonSection({ espnCode, abbr, view, filter, onFilter }: {
+  espnCode: string; abbr: string; view: 'games' | 'players' | 'lineups'; filter: GameFilter; onFilter: (f: GameFilter) => void;
+}) {
+  const { season, failed, progress } = useTeamSeason(espnCode);
+  const title = { games: 'Games and box scores', players: 'Player stats', lineups: 'Lineups and units' }[view];
+  return (
+    <section className="flex flex-col gap-5">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-xl font-bold">{title}</h2>
+        <p className="text-sm text-muted-foreground">{getCurrentSeasonLabel()} regular season. Filters apply to every tab here.</p>
+      </div>
+      {failed ? <Empty>This season couldn't be loaded. Please try again soon.</Empty>
+        : !season ? <Loading label={progress ? `Loading games… ${progress[0]} of ${progress[1]}` : 'Loading season…'} />
+        : season.games.length === 0 ? <Empty>No games played yet this season.</Empty>
+        : (
+          <>
+            <FilterBar season={season} filter={filter} onChange={onFilter} />
+            {view === 'games' && <GamesView season={season} filter={filter} teamAbbr={abbr} />}
+            {view === 'players' && <PlayersView season={season} filter={filter} />}
+            {view === 'lineups' && <LineupsView season={season} filter={filter} />}
+            {season.missing > 0 && <p className="text-xs text-muted-foreground">{season.missing} finished {season.missing === 1 ? 'game' : 'games'} couldn't be loaded right now and {season.missing === 1 ? 'is' : 'are'} left out. Reload to try again.</p>}
+          </>
+        )}
+    </section>
+  );
+}
+
 export default function TeamPage() {
   const { abbr: abbrParam } = useParams<{ abbr: string }>();
 
@@ -95,10 +129,14 @@ export default function TeamPage() {
   const [roster, setRoster] = useState<RosterPlayer[] | null>(null);
   const [teamInfo, setTeamInfo] = useState<TeamSummary | null>(null);
   const [loaded, setLoaded] = useState('');
-  const [activeTab, setActiveTab] = useState<TeamTab>('roster');
+  const [activeTab, setActiveTab] = useState<TeamTab>('games');
+  // Filters belong to one team, so another team's page starts unfiltered.
+  const [filterState, setFilterState] = useState<{ code: string; f: GameFilter }>({ code: '', f: NO_FILTER });
 
   const teamData = TEAM_DATA[teamId];
   const espnCode = teamEntry?.espn ?? '';
+  const filter = filterState.code === espnCode ? filterState.f : NO_FILTER;
+  const setFilter = (f: GameFilter) => setFilterState({ code: espnCode, f });
   const logoUrl = `https://a.espncdn.com/i/teamlogos/nba/500/${espnCode}.png`;
 
   useEffect(() => {
@@ -207,6 +245,10 @@ export default function TeamPage() {
               </ul>
             )}
           </section>
+        )}
+
+        {(activeTab === 'games' || activeTab === 'players' || activeTab === 'lineups') && espnCode && (
+          <SeasonSection espnCode={espnCode} abbr={teamAbbr} view={activeTab} filter={filter} onFilter={setFilter} />
         )}
 
         {activeTab === 'shots' && espnCode && <TeamShots espnCode={espnCode} name={teamName.split(' ').slice(-1)[0]} fullName={teamName} />}
