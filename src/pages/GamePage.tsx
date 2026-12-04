@@ -4,6 +4,7 @@ import { BackButton, Bar, BlurFade, Card, Empty, Loading, PillHeading, Photo } f
 import { fetchTeamForm, impliedHomeChance, lineupChange, MODEL, predictGame, toHalf, type LineupPlayer, type Prediction } from '../model';
 import { fetchLeague } from '../espn';
 import { ShareButton } from '../components/ShareButton';
+import { LiveRecord } from '../components/LiveRecord';
 import { fileSafe, gameImage } from '../share';
 import { teamByAbbr } from '../teams';
 
@@ -359,6 +360,12 @@ export default function GamePage() {
             ({pct(t.disagree3.ourSideCovered / Math.max(1, t.disagree3.games))}). Bettors need about 52.4% just to break even after the sportsbook's cut,
             so this isn't a betting edge. Treat our line as a second opinion, not a pick.
           </p>
+        </Section>
+      </BlurFade>
+
+      <BlurFade delay={0.13}>
+        <Section title="Our live record" note="Every LeHoopIQ line this season, saved before tip-off and graded after the final buzzer.">
+          <LiveRecord />
         </Section>
       </BlurFade>
 

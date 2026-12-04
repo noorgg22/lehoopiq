@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronRight, Play } from 'lucide-react';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
 import { TikTokFeed } from '../components/TikTokFeed';
+import { LiveRecord } from '../components/LiveRecord';
 import { TIKTOK_URL } from './VideosPage';
 import { Bar, BlurFade, Card, Empty, Loading, Photo, PillHeading } from '../components/kit';
 import { getCurrentSeasonLabel } from '../season';
@@ -219,6 +220,7 @@ export default function TodayPage() {
               {games.map(g => <ScoreCard key={g.id} game={g} />)}
             </div>
           )}
+          <LiveRecord compact />
         </section>
       </BlurFade>
 
