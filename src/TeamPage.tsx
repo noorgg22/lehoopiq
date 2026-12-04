@@ -140,7 +140,7 @@ function TeamHero({ name, conf, espnCode, logo, accent, info }: {
           <div className="flex items-center gap-4 sm:gap-6">
             <img src={logo} alt="" className="size-20 shrink-0 object-contain drop-shadow-xl sm:size-28" onError={e => { e.currentTarget.style.display = 'none'; }} />
             <div className="flex min-w-0 flex-col gap-1">
-              <span className="text-xs font-medium uppercase tracking-widest text-white/70">{conf}ern Conference · {getCurrentSeasonLabel()}</span>
+              <span className="pr-24 text-xs font-medium uppercase tracking-widest text-white/70 sm:pr-32">{conf}ern Conference · {getCurrentSeasonLabel()}</span>
               <h1 className="text-balance text-3xl font-bold leading-tight sm:text-5xl">{name}</h1>
             </div>
           </div>
