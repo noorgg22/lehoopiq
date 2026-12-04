@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Loading } from './components/kit';
 import Dock from './components/Dock';
+import { GlobalSearch } from './components/GlobalSearch';
 import FlickeringGrid from './components/FlickeringGrid';
 
 export default function Layout() {
@@ -15,6 +16,7 @@ export default function Layout() {
           <Outlet />
         </Suspense>
       </main>
+      <GlobalSearch />
       <Dock />
     </div>
   );
