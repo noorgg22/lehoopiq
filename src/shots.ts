@@ -61,7 +61,10 @@ function gameShots(id: string): Promise<GameShots> {
   if (!p) {
     p = fetch(`/api/shots/${id}`, { signal: AbortSignal.timeout(20000) })
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then((g: { shots: GameShots }) => g.shots);
+      .then((g: { final?: boolean; shots: GameShots }) => {
+        if (g.final === false) games.delete(id); // a live game: fetch fresh shots next time
+        return g.shots;
+      });
     p.catch(() => games.delete(id)); // let a later visit try again
     games.set(id, p);
   }
@@ -128,6 +131,7 @@ function teamGames(espnCode: string) {
  *   player:{espnAthleteId}
  *   team:{espnCode}:offense   the team's own shots
  *   team:{espnCode}:defense   opponents' shots against the team
+ *   game:{gameId}:{teamId}[:{athleteId}]   one team's (or one player's) shots in one game
  */
 export async function loadShots(key: string): Promise<PlayerShots> {
   const [kind, id, side] = key.split(':');
@@ -135,6 +139,10 @@ export async function loadShots(key: string): Promise<PlayerShots> {
   if (kind === 'team') {
     const { teamId, ids } = await teamGames(id);
     return collect(ids, row => (side === 'defense' ? row[1] !== teamId : row[1] === teamId));
+  }
+  if (kind === 'game') {
+    const athlete = key.split(':')[3];
+    return collect([id], row => row[1] === side && (!athlete || row[0] === athlete));
   }
   throw new Error(`Unknown shot source: ${key}`);
 }

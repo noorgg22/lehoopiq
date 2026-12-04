@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { BoxTable } from '../components/BoxScore';
-import { logoUrl } from '../team/color';
+import { ShotChart } from '../components/ShotChart';
+import { headshotUrl, logoUrl } from '../team/color';
+import type { BoxLine } from '../teamSeason';
 import { biggestRuns, flow, gameLength, parseBox, type EspnPlay, type LiveSummary } from './live';
 
 export interface CenterTeam { id: string; abbr: string; name: string; color: string; score: number; linescores: string[] }
@@ -147,8 +149,45 @@ function PlayByPlay({ plays, home, away, live }: { plays: EspnPlay[]; home: Cent
   );
 }
 
+/** Shot chart for either team, or one player, in this game. */
+function GameShots({ gameId, home, away, box, plays }: { gameId: string; home: CenterTeam; away: CenterTeam; box: Record<string, BoxLine[]>; plays: number }) {
+  const [teamId, setTeamId] = useState(away.id);
+  const [player, setPlayer] = useState('');
+  const team = teamId === home.id ? home : away;
+  const shooters = (box[teamId] ?? []).filter(p => p.fga > 0).sort((a, b) => b.fga - a.fga);
+  const picked = shooters.find(p => p.id === player);
+  const source = `game:${gameId}:${teamId}${picked ? `:${picked.id}` : ''}`;
+  const controls = (
+    <div className="mt-2 flex flex-wrap items-center gap-2">
+      <Segmented label="Team" value={teamId} options={[[away.id, away.abbr], [home.id, home.abbr]]} onChange={v => { setTeamId(v); setPlayer(''); }} />
+      <select value={picked ? picked.id : ''} onChange={e => setPlayer(e.target.value)} aria-label="Player"
+        className="h-9 max-w-[16rem] rounded-full border bg-card px-3 text-sm font-medium">
+        <option value="">Whole team</option>
+        {shooters.map(p => <option key={p.id} value={p.id}>{p.name} ({p.fgm}/{p.fga})</option>)}
+      </select>
+    </div>
+  );
+  return (
+    <ShotChart
+      key={`${source}:${plays}`}
+      source={source}
+      title="Shot charts"
+      period="this game"
+      defaultView="dots"
+      controls={controls}
+      name={`${picked ? picked.name : team.name} shot chart for this game`}
+      share={{
+        title: picked ? picked.name : team.name,
+        subtitle: `${away.abbr} ${away.score}, ${home.abbr} ${home.score} · this game`,
+        image: picked ? headshotUrl(picked.id) : logoUrl(team.abbr),
+        imageIsLogo: !picked,
+      }}
+    />
+  );
+}
+
 /** Everything for a game in progress or finished: score by quarter, game flow, runs, box scores and play-by-play. */
-export function GameCenter({ summary, home, away, live }: { summary: LiveSummary; home: CenterTeam; away: CenterTeam; live: boolean }) {
+export function GameCenter({ gameId, summary, home, away, live }: { gameId: string; summary: LiveSummary; home: CenterTeam; away: CenterTeam; live: boolean }) {
   const box = useMemo(() => parseBox(summary), [summary]);
   const runs = useMemo(() => biggestRuns(summary, [away.id, home.id]), [summary, away.id, home.id]);
   const team = (id: string) => (id === home.id ? home : away);
@@ -170,6 +209,7 @@ export function GameCenter({ summary, home, away, live }: { summary: LiveSummary
           ))}
         </div>
       )}
+      <GameShots gameId={gameId} home={home} away={away} box={box} plays={live ? Math.floor((summary.plays?.length ?? 0) / 25) : 0} />
       <div className="flex flex-col gap-4">
         <h3 className="font-semibold">Box score{live ? ' (live)' : ''}</h3>
         {box[away.id] && <BoxTable title={away.name} lines={box[away.id]} />}

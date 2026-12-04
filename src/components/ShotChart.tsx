@@ -33,14 +33,18 @@ const pct = (made: number, att: number) => (att ? `${((made / att) * 100).toFixe
  * `name` is used in the screen reader description. `controls` sit under the title.
  * `compact` leaves out the zone cards and notes, for charts shown side by side.
  */
-export function ShotChart({ source, name, controls, title = 'Shot Chart', compact = false, share }: {
+export function ShotChart({ source, name, controls, title = 'Shot Chart', compact = false, share, defaultView = 'zones', period = 'this season' }: {
   source: string; name: string; controls?: ReactNode; title?: string; compact?: boolean;
+  /** Single games read best as dots; seasons as zones. */
+  defaultView?: 'zones' | 'dots';
+  /** Wording for the time span, e.g. "this season" or "this game". */
+  period?: string;
   /** Adds a Share image button. */
   share?: { title: string; subtitle: string; image?: string | null; imageIsLogo?: boolean };
 }) {
   const defense = source.endsWith(':defense');
   const [state, setState] = useState<{ id: string; data: PlayerShots | null } | null>(null);
-  const [view, setView] = useState<'zones' | 'dots'>('zones');
+  const [view, setView] = useState<'zones' | 'dots'>(defaultView);
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -77,7 +81,7 @@ export function ShotChart({ source, name, controls, title = 'Shot Chart', compac
 
   const early = data === undefined ? <Loading label="Loading shot chart..." />
     : data === null ? <Empty>The shot chart couldn't be loaded. Please try again soon.</Empty>
-    : data.shots.length === 0 ? <Empty>No shots yet this regular season.</Empty>
+    : data.shots.length === 0 ? <Empty>No shots yet {period === 'this season' ? 'this regular season' : period}.</Empty>
     : null;
   if (early || !data) {
     return controls ? <section className="flex flex-col gap-6"><div className="flex flex-col gap-3"><h2 className="text-xl font-bold">{title}</h2>{controls}</div>{early}</section> : early;
@@ -95,7 +99,7 @@ export function ShotChart({ source, name, controls, title = 'Shot Chart', compac
           {controls}
           <p className="text-sm text-muted-foreground">
             {defense && 'Opponents: '}
-            <span className="font-semibold text-foreground tabular-nums">{pct(made, total)}</span> FG · {made} of {total} made · {data.games} {data.games === 1 ? 'game' : 'games'}
+            <span className="font-semibold text-foreground tabular-nums">{pct(made, total)}</span> FG · {made} of {total} made{period === 'this season' && ` · ${data.games} ${data.games === 1 ? 'game' : 'games'}`}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -134,7 +138,7 @@ export function ShotChart({ source, name, controls, title = 'Shot Chart', compac
             viewBox={`0 0 ${W} ${H}`}
             className="absolute inset-0 size-full"
             role="img"
-            aria-label={`${name}: ${total} shots this season, ${made} made. The zone breakdown below lists the numbers.`}
+            aria-label={`${name}: ${total} shots ${period}, ${made} made. The zone breakdown below lists the numbers.`}
           >
             <CourtLines />
             {view === 'zones' ? AREA_KEYS.map(k => {

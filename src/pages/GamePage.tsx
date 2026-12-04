@@ -250,6 +250,7 @@ export default function GamePage() {
             <PillHeading pill={state === 'in' ? 'Live' : 'Final'} title="Game Center" subtitle={state === 'in' ? 'Updates every 20 seconds.' : undefined} />
             <GameCenter
               summary={s as unknown as LiveSummary}
+              gameId={String(id)}
               live={state === 'in'}
               home={{ id: String(home.team.id), abbr: home.team.abbreviation, name: home.team.displayName, color: colorForAbbr(home.team.abbreviation), score: Number(home.score ?? 0), linescores: (home.linescores ?? []).map(l => l.displayValue ?? '') }}
               away={{ id: String(away.team.id), abbr: away.team.abbreviation, name: away.team.displayName, color: colorForAbbr(away.team.abbreviation), score: Number(away.score ?? 0), linescores: (away.linescores ?? []).map(l => l.displayValue ?? '') }}
