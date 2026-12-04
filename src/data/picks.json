@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T00:22:02.640Z",
+ "updated": "2026-12-04T17:41:21.269Z",
  "picks": [
   {
    "id": "401910086",
@@ -17,6 +17,10 @@
     "provider": "DraftKings",
     "spread": -10.5,
     "total": 231.5
+   },
+   "result": {
+    "home": 125,
+    "away": 121
    }
   },
   {
@@ -35,6 +39,10 @@
     "provider": "DraftKings",
     "spread": 5.5,
     "total": 236.5
+   },
+   "result": {
+    "home": 104,
+    "away": 116
    }
   },
   {
@@ -53,6 +61,46 @@
     "provider": "DraftKings",
     "spread": -10.5,
     "total": 226.5
+   },
+   "result": {
+    "home": 118,
+    "away": 109
+   }
+  },
+  {
+   "id": "401909450",
+   "date": "2026-12-04",
+   "tipoff": "2026-12-05T00:00Z",
+   "away": "PHI",
+   "home": "ATL",
+   "recordedAt": "2026-12-04T17:41:20.145Z",
+   "ours": {
+    "margin": 2.5,
+    "total": 226.9,
+    "homeWinChance": 0.564
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": 1.5,
+    "total": 227.5
+   }
+  },
+  {
+   "id": "401909451",
+   "date": "2026-12-04",
+   "tipoff": "2026-12-05T02:30Z",
+   "away": "SA",
+   "home": "DAL",
+   "recordedAt": "2026-12-04T17:41:20.369Z",
+   "ours": {
+    "margin": -7.9,
+    "total": 222.8,
+    "homeWinChance": 0.306
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": 8.5,
+    "total": 223.5
    }
   }
  ]
