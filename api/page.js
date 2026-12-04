@@ -27,7 +27,7 @@ async function getShell(host) {
 }
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const getJSON = url => fetch(url, { signal: AbortSignal.timeout(4000) }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+const getJSON = url => fetch(url, { signal: AbortSignal.timeout(2500) }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const og = q => `${BASE}/api/og?${new URLSearchParams(Object.entries(q).filter(([, v]) => v)).toString()}`;
 
 async function metaFor(kind, id, path) {

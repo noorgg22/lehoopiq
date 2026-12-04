@@ -5,15 +5,7 @@ import './tokens.css';
 import './index.css';
 import Layout from './Layout';
 import TodayPage from './pages/TodayPage';
-import StandingsPage from './pages/StandingsPage';
-import LeaguePage from './pages/LeaguePage';
-import TeamsPage from './pages/TeamsPage';
-import TeamPage from './TeamPage';
-import PlayerProfile from './PlayerProfile';
-import ComparePage from './pages/ComparePage';
-import GamePage from './pages/GamePage';
-import ShamelessMeter from './ShamelessMeter';
-import VideosPage from './pages/VideosPage';
+import { StandingsPage, LeaguePage, TeamsPage, TeamPage, PlayerProfile, ComparePage, GamePage, ShamelessMeter, VideosPage } from './lazyPages';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
