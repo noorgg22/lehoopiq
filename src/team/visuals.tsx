@@ -6,7 +6,10 @@ import { headshotUrl, logoUrl } from './color';
 export const GOOD = 'rgb(46 178 116)';
 export const BAD = 'rgb(239 96 86)';
 
-const signed = (x: number, digits = 1) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(digits)}`;
+const signed = (x: number, digits = 1) => {
+  const r = Math.round(x * 10 ** digits) / 10 ** digits;
+  return `${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toFixed(digits)}`;
+};
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
 
 /** Overlapping player faces. */

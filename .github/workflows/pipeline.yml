@@ -1,6 +1,7 @@
 # Keeps the database current: every 15 minutes on game nights it stores newly
 # finished games (verified box scores, lineups, shots) and pre-game injury
-# reports. Once a day it re-checks the whole season to fill any gaps.
+# reports, then rebuilds the league-wide tables (team ratings, best lineups,
+# player impact). Once a day it re-checks the whole season to fill any gaps.
 # Needs the DATABASE_URL repository secret; until that exists it skips.
 name: Data pipeline
 
@@ -48,3 +49,6 @@ jobs:
           else
             node scripts/pipeline/ingest.mjs
           fi
+      - name: Rebuild league-wide tables
+        if: steps.check.outputs.skip != 'true'
+        run: node scripts/pipeline/aggregate.mjs

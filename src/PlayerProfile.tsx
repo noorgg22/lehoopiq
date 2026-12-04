@@ -364,7 +364,7 @@ export default function PlayerProfile() {
           title={state.error ? "Profile couldn't load" : 'Player not found'}
           subtitle={state.error ? 'Please try again in a moment.' : "This link doesn't match a player."}
         />
-        <Link to="/leaders" className="w-fit rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-hover">See league leaders</Link>
+        <Link to="/league?tab=leaders" className="w-fit rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-hover">See league leaders</Link>
       </div>
     );
   }

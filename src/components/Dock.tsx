@@ -5,7 +5,7 @@ import { Clapperboard, House, ListOrdered, Moon, Shield, Siren, Sun, Trophy } fr
 const NAV_ITEMS = [
   { to: '/', label: 'Today', icon: House },
   { to: '/standings', label: 'Standings', icon: ListOrdered },
-  { to: '/leaders', label: 'Leaders', icon: Trophy },
+  { to: '/league', label: 'League: ratings, lineups, impact', icon: Trophy },
   { to: '/teams', label: 'Teams & analysis', icon: Shield },
   { to: '/shameless-meter', label: 'Shameless Meter', icon: Siren },
   { to: '/videos', label: 'Videos', icon: Clapperboard },

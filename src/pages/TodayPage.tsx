@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, GitCompare, LineChart, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, GitCompare, LineChart, Play, Trophy } from 'lucide-react';
 import { TEAM_TOOLS } from '../tools';
 import { TonightCard, type OurLine, type TonightGame } from '../home/TonightCard';
 import FlickeringGrid from '../components/FlickeringGrid';
@@ -209,8 +209,8 @@ export default function TodayPage() {
             <Link to="/standings" className="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
               Standings
             </Link>
-            <Link to="/leaders" className="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
-              Leaders
+            <Link to="/league" className="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
+              League
             </Link>
           </BlurFade>
         </div>
@@ -267,6 +267,7 @@ export default function TodayPage() {
           <h2 id="explore-title" className="sr-only">Explore the data</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
+              { to: '/league', title: 'League rankings', text: 'Every team on one offense vs defense chart, the best lineups in the NBA and player impact rankings.', icon: Trophy },
               ...TEAM_TOOLS.map(t => ({ to: `/teams?tool=${t.tab}`, title: t.title, text: t.text, icon: t.icon })),
               { to: '/compare', title: 'Compare players', text: 'Any two players side by side, with zone-by-zone shooting and both shot charts.', icon: GitCompare },
               ...(games[0] ? [{ to: `/games/${games[0].id}`, title: 'Our game lines', text: 'Our own spread and total for every game next to Vegas, with a live record.', icon: LineChart }] : []),

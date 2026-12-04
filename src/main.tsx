@@ -6,7 +6,7 @@ import './index.css';
 import Layout from './Layout';
 import TodayPage from './pages/TodayPage';
 import StandingsPage from './pages/StandingsPage';
-import LeadersPage from './pages/LeadersPage';
+import LeaguePage from './pages/LeaguePage';
 import TeamsPage from './pages/TeamsPage';
 import TeamPage from './TeamPage';
 import PlayerProfile from './PlayerProfile';
@@ -22,10 +22,11 @@ createRoot(document.getElementById('root')!).render(
         <Route element={<Layout />}>
           <Route index element={<TodayPage />} />
           <Route path="standings" element={<StandingsPage />} />
-          <Route path="leaders" element={<LeadersPage />} />
+          <Route path="league" element={<LeaguePage />} />
+          <Route path="leaders" element={<Navigate to="/league?tab=leaders" replace />} />
           <Route path="teams" element={<TeamsPage />} />
           <Route path="teams/:abbr" element={<TeamPage />} />
-          <Route path="players" element={<Navigate to="/leaders" replace />} />
+          <Route path="players" element={<Navigate to="/league?tab=leaders" replace />} />
           <Route path="players/:slug" element={<PlayerProfile />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="compare/:matchup" element={<ComparePage />} />

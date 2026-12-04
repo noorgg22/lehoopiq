@@ -14,7 +14,12 @@ import {
 const headshot = (id: string) => `https://a.espncdn.com/i/headshots/nba/players/full/${id}.png`;
 const one = (x: number) => x.toFixed(1);
 const pct = (m: number, a: number) => (a > 0 ? `${((m / a) * 100).toFixed(1)}%` : '—');
-const signed = (x: number | null, digits = 1) => (x === null ? '—' : `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(digits)}`);
+/** +1.2 / −1.2 / 0.0, with values that round to zero shown without a sign. */
+const signed = (x: number | null, digits = 1) => {
+  if (x === null) return '—';
+  const r = Math.round(x * 10 ** digits) / 10 ** digits;
+  return `${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toFixed(digits)}`;
+};
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
 const lastName = (name: string) => {
   const parts = name.split(' ');
