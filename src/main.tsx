@@ -5,7 +5,7 @@ import './tokens.css';
 import './index.css';
 import Layout from './Layout';
 import TodayPage from './pages/TodayPage';
-import { StandingsPage, LeaguePage, TeamsPage, TeamPage, PlayerProfile, ComparePage, GamePage, ShamelessMeter, VideosPage } from './lazyPages';
+import { StandingsPage, LeaguePage, TeamsPage, TeamPage, PlayerProfile, ComparePage, GamePage, ShamelessMeter, VideosPage, StudioPage } from './lazyPages';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -25,6 +25,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="games/:id" element={<GamePage />} />
           <Route path="shameless-meter" element={<ShamelessMeter />} />
           <Route path="videos" element={<VideosPage />} />
+          <Route path="studio" element={<StudioPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

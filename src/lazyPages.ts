@@ -10,3 +10,4 @@ export const ComparePage = lazy(() => import('./pages/ComparePage'));
 export const GamePage = lazy(() => import('./pages/GamePage'));
 export const ShamelessMeter = lazy(() => import('./ShamelessMeter'));
 export const VideosPage = lazy(() => import('./pages/VideosPage'));
+export const StudioPage = lazy(() => import('./pages/StudioPage'));

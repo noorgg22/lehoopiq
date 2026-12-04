@@ -7,23 +7,23 @@ import { COLS, COURT_PATHS, H, LEVELS, ROWS, W, areaImage, css, labelSpot, rgbOf
  */
 
 export const SIZE = { w: 1080, h: 1920 };
-const PAD = 72;
-const BG = '#0E0F12';
-const CARD = '#191B20';
-const TEXT = '#FFFFFF';
-const MUTED = 'rgba(255,255,255,0.62)';
-const BRAND = '#4CC79C';
-const DISPLAY = '"Clash Display", Satoshi, system-ui, sans-serif';
-const BODY = 'Satoshi, system-ui, sans-serif';
+export const PAD = 72;
+export const BG = '#0E0F12';
+export const CARD = '#191B20';
+export const TEXT = '#FFFFFF';
+export const MUTED = 'rgba(255,255,255,0.62)';
+export const BRAND = '#4CC79C';
+export const DISPLAY = '"Clash Display", Satoshi, system-ui, sans-serif';
+export const BODY = 'Satoshi, system-ui, sans-serif';
 
-async function fontsReady() {
+export async function fontsReady() {
   await Promise.all([
     document.fonts.load(`700 80px ${DISPLAY}`), document.fonts.load(`600 40px ${DISPLAY}`),
     document.fonts.load(`500 32px ${BODY}`), document.fonts.load(`700 32px ${BODY}`),
   ]).catch(() => {});
 }
 
-function loadImage(src: string | null | undefined): Promise<HTMLImageElement | null> {
+export function loadImage(src: string | null | undefined): Promise<HTMLImageElement | null> {
   if (!src) return Promise.resolve(null);
   return new Promise(resolve => {
     const img = new Image();
@@ -34,7 +34,7 @@ function loadImage(src: string | null | undefined): Promise<HTMLImageElement | n
   });
 }
 
-function start(): [HTMLCanvasElement, CanvasRenderingContext2D] {
+export function start(): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const canvas = document.createElement('canvas');
   canvas.width = SIZE.w; canvas.height = SIZE.h;
   const ctx = canvas.getContext('2d')!;
@@ -44,7 +44,7 @@ function start(): [HTMLCanvasElement, CanvasRenderingContext2D] {
   return [canvas, ctx];
 }
 
-function text(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, font: string, color = TEXT, align: CanvasTextAlign = 'left', maxWidth?: number) {
+export function text(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, font: string, color = TEXT, align: CanvasTextAlign = 'left', maxWidth?: number) {
   ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
   // Shrink long text to fit instead of cutting it off.
   if (maxWidth) {
@@ -54,11 +54,11 @@ function text(ctx: CanvasRenderingContext2D, value: string, x: number, y: number
   ctx.fillText(value, x, y);
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string) {
+export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string) {
   ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
 }
 
-function circleImage(ctx: CanvasRenderingContext2D, img: HTMLImageElement | null, x: number, y: number, size: number, cover = true) {
+export function circleImage(ctx: CanvasRenderingContext2D, img: HTMLImageElement | null, x: number, y: number, size: number, cover = true) {
   ctx.save();
   ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
   ctx.fillStyle = CARD; ctx.fill();
@@ -71,14 +71,14 @@ function circleImage(ctx: CanvasRenderingContext2D, img: HTMLImageElement | null
   ctx.restore();
 }
 
-async function brandRow(ctx: CanvasRenderingContext2D, right: string) {
+export async function brandRow(ctx: CanvasRenderingContext2D, right: string) {
   const logo = await loadImage('/logo.png');
   circleImage(ctx, logo, PAD, PAD, 64);
   text(ctx, 'LeHoopIQ', PAD + 84, PAD + 44, `700 36px ${DISPLAY}`);
   text(ctx, right, SIZE.w - PAD, PAD + 44, `500 30px ${BODY}`, MUTED, 'right');
 }
 
-function footer(ctx: CanvasRenderingContext2D, lines: string[]) {
+export function footer(ctx: CanvasRenderingContext2D, lines: string[]) {
   let y = SIZE.h - PAD - (lines.length - 1) * 40;
   for (const line of lines) { text(ctx, line, SIZE.w / 2, y, `500 28px ${BODY}`, MUTED, 'center', SIZE.w - PAD * 2); y += 40; }
 }
