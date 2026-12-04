@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, GitCompare, LineChart, Play, Trophy } from 'l
 import { TEAM_TOOLS } from '../tools';
 import { TonightCard, type OurLine, type TonightGame } from '../home/TonightCard';
 import { useSaved } from '../saved';
+import { InstallHint } from '../home/InstallHint';
 import { logoUrl } from '../team/color';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
@@ -224,6 +225,8 @@ export default function TodayPage() {
           <img src="/logo.png" alt="" className="size-24 rounded-full border object-cover shadow-lg ring-4 ring-muted md:size-32" />
         </BlurFade>
       </section>
+
+      <InstallHint />
 
       <BlurFade delay={DELAY * 3}>
         <section className="flex flex-col gap-5" aria-labelledby="tonight-title">

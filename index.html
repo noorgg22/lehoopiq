@@ -3,11 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Home screen app (Add to Home Screen on iPhone, install on Android) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="LeHoopIQ" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="preload" href="/fonts/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://a.espncdn.com" />
     <link rel="preconnect" href="https://cdn.nba.com" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>LeHoopIQ</title>
     <meta name="description" content="Live NBA scores, our own game lines vs Vegas, lineup and 3-man unit analysis, shot charts, league rankings and every box score." />
 
@@ -26,13 +33,13 @@
     <meta name="twitter:image" content="https://lehoopiq.vercel.app/api/og?kicker=NBA%20analytics&amp;title=LeHoopIQ" />
 
     <!-- Theme -->
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f8f9fa" />
     <script>
       // Apply a saved dark theme before the page paints, so it doesn't flash.
       try {
         if (localStorage.getItem('theme') === 'dark') {
           document.documentElement.classList.add('dark');
-          document.querySelector('meta[name="theme-color"]').content = '#121212';
+          document.querySelector('meta[name="theme-color"]').content = '#0f0f0f';
         }
       } catch (e) {}
     </script>

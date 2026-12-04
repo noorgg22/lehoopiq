@@ -36,7 +36,7 @@ function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle('dark', next);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#121212' : '#ffffff');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#0f0f0f' : '#f8f9fa');
     try {
       localStorage.setItem('theme', next ? 'dark' : 'light');
     } catch {

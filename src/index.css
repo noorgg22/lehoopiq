@@ -52,6 +52,19 @@
 /* Cards across the site: bordered surfaces get a soft shadow so they lift
    off the page (light) or catch a little light on top (dark). */
 .border.bg-card:is(.rounded-xl, .rounded-2xl, .rounded-3xl) { box-shadow: var(--shadow-card); }
+
+/* Opened from the home screen: the iPhone status bar text is white, so keep
+   a dark strip behind it in both themes. */
+@media (display-mode: standalone) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: env(safe-area-inset-top, 0px);
+    background: #0f0f0f;
+    z-index: 60;
+  }
+}
 /* Smaller dock buttons on narrow phones so all of them fit. */
 @media (max-width: 389px) { .dock-icon { width: var(--dock-size, 36px); height: var(--dock-size, 36px); } }
 @media (max-width: 359px) { .dock-icon { width: var(--dock-size, 32px); height: var(--dock-size, 32px); } }

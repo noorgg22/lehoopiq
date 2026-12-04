@@ -10,7 +10,7 @@ export default function Layout() {
       <div className="absolute inset-x-0 top-0 h-[100px] overflow-hidden">
         <FlickeringGrid />
       </div>
-      <main className="relative z-10 mx-auto max-w-3xl px-5 pb-32 pt-12 sm:px-6 sm:pt-24">
+      <main className="relative z-10 mx-auto max-w-3xl px-5 pb-32 pt-[calc(3rem+env(safe-area-inset-top,0px))] sm:px-6 sm:pt-[calc(6rem+env(safe-area-inset-top,0px))]">
         <Suspense fallback={<Loading label="Loading…" />}>
           <Outlet />
         </Suspense>

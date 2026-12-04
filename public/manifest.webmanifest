@@ -1,0 +1,23 @@
+{
+  "name": "LeHoopIQ",
+  "short_name": "LeHoopIQ",
+  "description": "Live NBA scores, our own game lines vs Vegas, lineups, shot charts, league rankings and every box score.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "categories": ["sports"],
+  "icons": [
+    { "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Tonight's games", "url": "/" },
+    { "name": "League rankings", "url": "/league" },
+    { "name": "Teams", "url": "/teams" }
+  ]
+}
