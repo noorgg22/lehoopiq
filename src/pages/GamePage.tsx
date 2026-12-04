@@ -7,6 +7,8 @@ import { ShareButton } from '../components/ShareButton';
 import { LiveRecord } from '../components/LiveRecord';
 import { Waterfall, WinMeter } from '../game/visuals';
 import { colorForAbbr } from '../team/teamColors';
+import { GameCenter } from '../game/GameCenter';
+import type { LiveSummary } from '../game/live';
 import { fileSafe, gameImage } from '../share';
 import { teamByAbbr } from '../teams';
 
@@ -21,7 +23,7 @@ interface Summary {
       date: string;
       neutralSite?: boolean;
       status: { type: { state: 'pre' | 'in' | 'post'; shortDetail: string; detail: string } };
-      competitors: { homeAway: 'home' | 'away'; score?: string; team: Team; record?: { type: string; summary: string }[] }[];
+      competitors: { homeAway: 'home' | 'away'; score?: string; team: Team; record?: { type: string; summary: string }[]; linescores?: { displayValue?: string }[] }[];
       broadcasts?: { media?: { shortName?: string } }[];
     }[];
   };
@@ -151,6 +153,20 @@ export default function GamePage() {
     return () => { current = false; };
   }, [id]);
 
+  // While the game is on, refresh the summary every 20 seconds.
+  const liveNow = data?.id === id && data.summary?.header?.competitions?.[0]?.status.type.state === 'in';
+  useEffect(() => {
+    if (!liveNow) return;
+    let current = true;
+    const timer = window.setInterval(() => {
+      fetch(`${SITE}/summary?event=${encodeURIComponent(id)}`, { signal: AbortSignal.timeout(15000) })
+        .then(r => (r.ok ? (r.json() as Promise<Summary>) : null))
+        .then(summary => { if (current && summary) setData(d => (d && d.id === id ? { ...d, summary } : d)); })
+        .catch(() => {});
+    }, 20000);
+    return () => { current = false; window.clearInterval(timer); };
+  }, [liveNow, id]);
+
   if (!data || data.id !== id) {
     return <div className="flex flex-col gap-8"><BackButton /><Loading label="Loading game analysis..." /></div>;
   }
@@ -227,6 +243,20 @@ export default function GamePage() {
           <TeamHeader team={home.team} record={record(home, 'total')} score={state === 'pre' ? undefined : home.score} side={comp.neutralSite ? 'Neutral site' : 'Home'} />
         </div>
       </BlurFade>
+
+      {state !== 'pre' && (
+        <BlurFade delay={0.04}>
+          <section className="flex flex-col gap-6">
+            <PillHeading pill={state === 'in' ? 'Live' : 'Final'} title="Game Center" subtitle={state === 'in' ? 'Updates every 20 seconds.' : undefined} />
+            <GameCenter
+              summary={s as unknown as LiveSummary}
+              live={state === 'in'}
+              home={{ id: String(home.team.id), abbr: home.team.abbreviation, name: home.team.displayName, color: colorForAbbr(home.team.abbreviation), score: Number(home.score ?? 0), linescores: (home.linescores ?? []).map(l => l.displayValue ?? '') }}
+              away={{ id: String(away.team.id), abbr: away.team.abbreviation, name: away.team.displayName, color: colorForAbbr(away.team.abbreviation), score: Number(away.score ?? 0), linescores: (away.linescores ?? []).map(l => l.displayValue ?? '') }}
+            />
+          </section>
+        </BlurFade>
+      )}
 
       <BlurFade delay={0.06}>
         <section className="flex flex-col gap-8">
