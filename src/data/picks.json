@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T17:37:53.446Z",
+ "updated": "2026-12-06T22:25:05.411Z",
  "picks": [
   {
    "id": "401910086",
@@ -197,16 +197,16 @@
    "tipoff": "2026-12-06T23:00Z",
    "away": "ORL",
    "home": "CLE",
-   "recordedAt": "2026-12-06T17:37:51.960Z",
+   "recordedAt": "2026-12-06T22:25:04.157Z",
    "ours": {
     "margin": 2.8,
     "total": 226.2,
     "homeWinChance": 0.572
    },
    "vegas": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "spread": -1.5,
-    "total": 222.5
+    "total": 221.5
    }
   },
   {
@@ -215,16 +215,16 @@
    "tipoff": "2026-12-06T23:00Z",
    "away": "WSH",
    "home": "NY",
-   "recordedAt": "2026-12-06T17:37:52.182Z",
+   "recordedAt": "2026-12-06T22:25:04.398Z",
    "ours": {
-    "margin": 9.5,
+    "margin": 9.4,
     "total": 218.2,
-    "homeWinChance": 0.729
+    "homeWinChance": 0.727
    },
    "vegas": {
-    "provider": "Draft Kings",
-    "spread": -10.5,
-    "total": 217.5
+    "provider": "DraftKings",
+    "spread": -9.5,
+    "total": 216.5
    }
   },
   {
@@ -233,15 +233,15 @@
    "tipoff": "2026-12-07T00:00Z",
    "away": "LAC",
    "home": "MIN",
-   "recordedAt": "2026-12-06T17:37:52.440Z",
+   "recordedAt": "2026-12-06T22:25:04.637Z",
    "ours": {
     "margin": 13.6,
     "total": 222.8,
     "homeWinChance": 0.81
    },
    "vegas": {
-    "provider": "Draft Kings",
-    "spread": -8.5,
+    "provider": "DraftKings",
+    "spread": -6.5,
     "total": 217.5
    }
   },
@@ -251,14 +251,14 @@
    "tipoff": "2026-12-07T00:00Z",
    "away": "LAL",
    "home": "OKC",
-   "recordedAt": "2026-12-06T17:37:52.662Z",
+   "recordedAt": "2026-12-06T22:25:04.883Z",
    "ours": {
     "margin": -2.3,
     "total": 226.8,
     "homeWinChance": 0.441
    },
    "vegas": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "spread": -1.5,
     "total": 224.5
    }
@@ -269,14 +269,14 @@
    "tipoff": "2026-12-07T02:00Z",
    "away": "SAC",
    "home": "DEN",
-   "recordedAt": "2026-12-06T17:37:52.912Z",
+   "recordedAt": "2026-12-06T22:25:05.124Z",
    "ours": {
     "margin": 11.8,
     "total": 228.6,
     "homeWinChance": 0.776
    },
    "vegas": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "spread": -14.5,
     "total": 230.5
    }
