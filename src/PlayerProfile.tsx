@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ShotChart } from './components/ShotChart';
 import { PlayerSearch } from './components/PlayerSearch';
+import { SeasonForm } from './player/SeasonForm';
 import { logoUrl } from './team/color';
 import { colorForAbbr } from './team/teamColors';
 import { BackButton, Bar, BlurFade, Card, Empty, Loading, PageHeader, Photo, Tabs } from './components/kit';
@@ -13,7 +14,7 @@ import {
 import { MIN_MINUTES, rate, trueShooting, type Rating, type Ratings } from './ratings';
 import { getCurrentSeasonYear } from './season';
 
-type PlayerTab = 'ratings' | 'shots' | 'career' | 'honors';
+type PlayerTab = 'season' | 'ratings' | 'shots' | 'career' | 'honors';
 
 const HONORS: Record<string, { allStar: number[]; champion: number[] }> = honorsData.players;
 
@@ -378,7 +379,7 @@ export default function PlayerProfile() {
     ? [athlete.team.name, athlete.jersey && `#${athlete.jersey}`].filter(Boolean).join(' · ')
     : 'Not on an active NBA roster';
   const tabs: { value: PlayerTab; label: string }[] = [
-    ...(season ? [{ value: 'ratings' as const, label: 'Ratings' }, { value: 'shots' as const, label: 'Shot Chart' }] : []),
+    ...(season ? [{ value: 'season' as const, label: 'This Season' }, { value: 'ratings' as const, label: 'Ratings' }, { value: 'shots' as const, label: 'Shot Chart' }] : []),
     { value: 'career', label: 'Career Stats' },
     { value: 'honors', label: 'Honors' },
   ];
@@ -471,6 +472,8 @@ export default function PlayerProfile() {
 
       <div className="flex flex-col gap-8">
         <Tabs label="Player section" tabs={tabs} value={activeTab} onChange={value => setChosen({ id: slug, tab: value })} />
+
+        {activeTab === 'season' && <SeasonForm id={athlete.id} name={athlete.name} color={accent} />}
 
         {activeTab === 'ratings' && ratings && <RatingsSection ratings={ratings} photo={photo} />}
 

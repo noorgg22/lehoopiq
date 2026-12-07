@@ -55,6 +55,32 @@ export default async function handler(req, res) {
         return { id: r.player_id, name: r.name, team: r.abbr, onMinutes: r.on_secs / 60, offMinutes: r.off_secs / 60,
           onNet, offNet, swing: onNet - offNet, onOff: (r.on_pf / r.on_poss) * 100, onDef: (r.on_pa / r.on_opp_poss) * 100 };
       }) };
+    } else if (view === 'player') {
+      // One player's regular season, game by game, plus his on/off numbers.
+      const id = String(req.query.id ?? '');
+      if (!/^\d{1,12}$/.test(id)) return res.status(400).json({ error: 'Bad player id' });
+      const rows = await sql`
+        select g.id as game_id, g.start_time, g.final, tg.home, tg.pts as team_pts, tg.opp_pts, t.abbr as team, o.abbr as opp,
+               pg.starter, pg.min, pg.pts, pg.fgm, pg.fga, pg.tpm, pg.tpa, pg.ftm, pg.fta, pg.oreb, pg.dreb, pg.reb, pg.ast, pg.stl, pg.blk, pg.tov, pg.pf, pg.pm
+        from player_games pg
+        join games g on g.id = pg.game_id
+        join team_games tg on tg.game_id = pg.game_id and tg.team_id = pg.team_id
+        join teams t on t.id = pg.team_id join teams o on o.id = tg.opponent_id
+        where pg.player_id = ${id} and g.season = ${season} and g.season_type = 2 and g.final
+        order by g.start_time`;
+      const [onoff] = await sql`select o.*, t.abbr from league_onoff o join teams t on t.id = o.team_id where o.season = ${season} and o.player_id = ${id} order by o.on_secs desc limit 1`;
+      body = {
+        games: rows.map(r => ({
+          id: r.game_id, date: r.start_time, home: r.home, team: r.team, opp: r.opp, won: r.team_pts > r.opp_pts, score: [r.team_pts, r.opp_pts],
+          starter: r.starter, min: r.min, pts: r.pts, fgm: r.fgm, fga: r.fga, tpm: r.tpm, tpa: r.tpa, ftm: r.ftm, fta: r.fta,
+          reb: r.reb, ast: r.ast, stl: r.stl, blk: r.blk, tov: r.tov, pf: r.pf, pm: r.pm,
+        })),
+        onoff: onoff && onoff.on_poss > 0 && onoff.off_poss > 0 ? {
+          team: onoff.abbr, onMinutes: onoff.on_secs / 60, offMinutes: onoff.off_secs / 60,
+          onNet: (onoff.on_pf / onoff.on_poss - onoff.on_pa / onoff.on_opp_poss) * 100,
+          offNet: (onoff.off_pf / onoff.off_poss - onoff.off_pa / onoff.off_opp_poss) * 100,
+        } : null,
+      };
     } else {
       return res.status(404).json({ error: 'Unknown view' });
     }
