@@ -5,7 +5,7 @@ import { TEAM_TOOLS } from '../tools';
 import { TonightCard, type OurLine, type TonightGame } from '../home/TonightCard';
 import { useSaved } from '../saved';
 import { InstallHint } from '../home/InstallHint';
-import { logoUrl } from '../team/color';
+import { MyTeams } from '../home/MyTeams';
 import FlickeringGrid from '../components/FlickeringGrid';
 import LeaderBoard from '../components/LeaderBoard';
 import { TikTokFeed } from '../components/TikTokFeed';
@@ -258,6 +258,8 @@ export default function TodayPage() {
 
       <InstallHint />
 
+      {favorites.length > 0 && <BlurFade delay={DELAY * 2.5}><MyTeams favorites={favorites} standings={standings} lines={lines} /></BlurFade>}
+
       <BlurFade delay={DELAY * 3}>
         <section className="flex flex-col gap-5" aria-labelledby="tonight-title">
           <div className="flex flex-wrap items-end justify-between gap-2">
@@ -280,17 +282,6 @@ export default function TodayPage() {
               );
             })}
           </nav>
-          {favorites.length > 0 && (
-            <nav aria-label="Your teams" className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your teams</span>
-              {favorites.map(code => (
-                <Link key={code} to={`/teams/${code}`} className="inline-flex items-center gap-1.5 rounded-full border bg-card py-1 pl-1 pr-3 text-sm font-medium transition-colors hover:bg-muted">
-                  <img src={logoUrl(code)} alt="" className="size-6 object-contain" />
-                  {code.toUpperCase()}
-                </Link>
-              ))}
-            </nav>
-          )}
           {loading || dayGames === null ? <Loading label="Loading games..." /> : dayGames.length === 0 ? (
             <Empty>No games {day === 0 ? 'today' : 'this day'}.</Empty>
           ) : (
@@ -301,6 +292,8 @@ export default function TodayPage() {
           <LiveRecord compact />
         </section>
       </BlurFade>
+
+      {favorites.length === 0 && <BlurFade delay={DELAY * 3.1}><MyTeams favorites={favorites} standings={standings} lines={lines} /></BlurFade>}
 
       {topScorers.length > 0 && (
         <BlurFade delay={DELAY * 3.2}>
