@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:35:06.583Z",
+ "updated": "2026-12-11T02:17:58.050Z",
  "picks": [
   {
    "id": "401910086",
@@ -511,6 +511,10 @@
     "provider": "Draft Kings",
     "spread": -5.5,
     "total": 213.5
+   },
+   "result": {
+    "home": 93,
+    "away": 110
    }
   },
   {
@@ -609,16 +613,16 @@
    "tipoff": "2026-12-11T03:00Z",
    "away": "DEN",
    "home": "GS",
-   "recordedAt": "2026-12-10T10:35:05.661Z",
+   "recordedAt": "2026-12-11T02:17:55.821Z",
    "ours": {
     "margin": 2.8,
     "total": 226.6,
     "homeWinChance": 0.574
    },
    "vegas": {
-    "provider": "Draft Kings",
-    "spread": 1.5,
-    "total": 231.5
+    "provider": "DraftKings",
+    "spread": 2.5,
+    "total": 233.5
    }
   },
   {
@@ -627,16 +631,16 @@
    "tipoff": "2026-12-11T03:00Z",
    "away": "UTAH",
    "home": "LAL",
-   "recordedAt": "2026-12-10T10:35:05.888Z",
+   "recordedAt": "2026-12-11T02:17:56.075Z",
    "ours": {
-    "margin": 7,
+    "margin": 6.7,
     "total": 227.5,
-    "homeWinChance": 0.676
+    "homeWinChance": 0.67
    },
    "vegas": {
-    "provider": "Draft Kings",
-    "spread": -6.5,
-    "total": 222.5
+    "provider": "DraftKings",
+    "spread": -5.5,
+    "total": 224.5
    }
   },
   {
@@ -645,15 +649,15 @@
    "tipoff": "2026-12-11T03:00Z",
    "away": "MIN",
    "home": "SAC",
-   "recordedAt": "2026-12-10T10:35:06.127Z",
+   "recordedAt": "2026-12-11T02:17:56.472Z",
    "ours": {
-    "margin": -19.8,
+    "margin": -16.8,
     "total": 222.3,
-    "homeWinChance": 0.098
+    "homeWinChance": 0.137
    },
    "vegas": {
-    "provider": "Draft Kings",
-    "spread": 9.5,
+    "provider": "DraftKings",
+    "spread": 10.5,
     "total": 216.5
    }
   },
@@ -663,15 +667,15 @@
    "tipoff": "2026-12-11T03:30Z",
    "away": "HOU",
    "home": "LAC",
-   "recordedAt": "2026-12-10T10:35:06.378Z",
+   "recordedAt": "2026-12-11T02:17:56.875Z",
    "ours": {
     "margin": -10.8,
     "total": 226.3,
     "homeWinChance": 0.24
    },
    "vegas": {
-    "provider": "Draft Kings",
-    "spread": 8.5,
+    "provider": "DraftKings",
+    "spread": 9.5,
     "total": 220.5
    }
   }
