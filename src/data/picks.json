@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T02:17:58.050Z",
+ "updated": "2026-12-11T07:43:44.523Z",
  "picks": [
   {
    "id": "401910086",
@@ -457,6 +457,10 @@
     "provider": "Draft Kings",
     "spread": 4.5,
     "total": 208.5
+   },
+   "result": {
+    "home": 103,
+    "away": 114
    }
   },
   {
@@ -475,6 +479,10 @@
     "provider": "Draft Kings",
     "spread": -7.5,
     "total": 221.5
+   },
+   "result": {
+    "home": 101,
+    "away": 106
    }
   },
   {
@@ -493,6 +501,10 @@
     "provider": "Draft Kings",
     "spread": 4.5,
     "total": 232.5
+   },
+   "result": {
+    "home": 106,
+    "away": 105
    }
   },
   {
@@ -533,6 +545,10 @@
     "provider": "Draft Kings",
     "spread": -1.5,
     "total": 231.5
+   },
+   "result": {
+    "home": 121,
+    "away": 116
    }
   },
   {
@@ -551,6 +567,10 @@
     "provider": "Draft Kings",
     "spread": -1.5,
     "total": 235.5
+   },
+   "result": {
+    "home": 139,
+    "away": 89
    }
   },
   {
@@ -569,6 +589,10 @@
     "provider": "Draft Kings",
     "spread": 6.5,
     "total": 226.5
+   },
+   "result": {
+    "home": 119,
+    "away": 130
    }
   },
   {
@@ -587,6 +611,10 @@
     "provider": "Draft Kings",
     "spread": -1.5,
     "total": 226.5
+   },
+   "result": {
+    "home": 129,
+    "away": 95
    }
   },
   {
@@ -605,6 +633,10 @@
     "provider": "Draft Kings",
     "spread": 3.5,
     "total": 220.5
+   },
+   "result": {
+    "home": 104,
+    "away": 123
    }
   },
   {
@@ -623,6 +655,10 @@
     "provider": "DraftKings",
     "spread": 2.5,
     "total": 233.5
+   },
+   "result": {
+    "home": 142,
+    "away": 117
    }
   },
   {
@@ -641,6 +677,10 @@
     "provider": "DraftKings",
     "spread": -5.5,
     "total": 224.5
+   },
+   "result": {
+    "home": 119,
+    "away": 120
    }
   },
   {
@@ -659,6 +699,10 @@
     "provider": "DraftKings",
     "spread": 10.5,
     "total": 216.5
+   },
+   "result": {
+    "home": 109,
+    "away": 106
    }
   },
   {
@@ -677,6 +721,10 @@
     "provider": "DraftKings",
     "spread": 9.5,
     "total": 220.5
+   },
+   "result": {
+    "home": 113,
+    "away": 127
    }
   }
  ]
