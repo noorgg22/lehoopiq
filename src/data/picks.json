@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:43:27.950Z",
+ "updated": "2026-12-14T00:28:05.702Z",
  "picks": [
   {
    "id": "401910086",
@@ -835,6 +835,24 @@
    "result": {
     "home": 114,
     "away": 121
+   }
+  },
+  {
+   "id": "401910103",
+   "date": "2026-12-13",
+   "tipoff": "2026-12-14T02:00Z",
+   "away": "NO",
+   "home": "SAC",
+   "recordedAt": "2026-12-14T00:28:05.401Z",
+   "ours": {
+    "margin": -3.4,
+    "total": 232.9,
+    "homeWinChance": 0.413
+   },
+   "vegas": {
+    "provider": "DraftKings",
+    "spread": 5.5,
+    "total": 230.5
    }
   }
  ]
