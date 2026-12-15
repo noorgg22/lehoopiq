@@ -1,85 +1,85 @@
 {
- "updated": "2026-12-08",
- "games": 336,
- "shots": 58935,
+ "updated": "2026-12-15",
+ "games": 381,
+ "shots": 66729,
  "zones": {
   "restricted": {
-   "fgm": 10957,
-   "fga": 16788
+   "fgm": 12390,
+   "fga": 18952
   },
   "paint": {
-   "fgm": 4960,
-   "fga": 11177
+   "fgm": 5600,
+   "fga": 12712
   },
   "midRange": {
-   "fgm": 2295,
-   "fga": 5670
+   "fgm": 2582,
+   "fga": 6392
   },
   "corner3": {
-   "fgm": 2541,
-   "fga": 6959
+   "fgm": 2896,
+   "fga": 7881
   },
   "aboveBreak3": {
-   "fgm": 6381,
-   "fga": 18341
+   "fgm": 7267,
+   "fga": 20792
   }
  },
  "areas": {
   "corner3R": {
-   "fgm": 1194,
-   "fga": 3286
+   "fgm": 1344,
+   "fga": 3723
   },
   "three3R": {
-   "fgm": 2123,
-   "fga": 6044
+   "fgm": 2420,
+   "fga": 6840
   },
   "rim": {
-   "fgm": 13800,
-   "fga": 23307
+   "fgm": 15582,
+   "fga": 26379
   },
   "shortL": {
-   "fgm": 827,
-   "fga": 1952
+   "fgm": 940,
+   "fga": 2222
   },
   "three3L": {
-   "fgm": 2396,
-   "fga": 6773
+   "fgm": 2697,
+   "fga": 7664
   },
   "corner3L": {
-   "fgm": 1347,
-   "fga": 3673
+   "fgm": 1552,
+   "fga": 4158
   },
   "three3C": {
-   "fgm": 1862,
-   "fga": 5524
+   "fgm": 2150,
+   "fga": 6288
   },
   "longC": {
-   "fgm": 278,
-   "fga": 669
+   "fgm": 302,
+   "fga": 737
   },
   "longR": {
-   "fgm": 243,
-   "fga": 678
+   "fgm": 272,
+   "fga": 762
   },
   "shortC": {
-   "fgm": 1769,
-   "fga": 3890
+   "fgm": 2023,
+   "fga": 4418
   },
   "longL": {
-   "fgm": 257,
-   "fga": 653
+   "fgm": 283,
+   "fga": 729
   },
   "shortR": {
-   "fgm": 836,
-   "fga": 1972
+   "fgm": 937,
+   "fga": 2224
   },
   "baselineR": {
-   "fgm": 83,
-   "fga": 238
+   "fgm": 98,
+   "fga": 269
   },
   "baselineL": {
-   "fgm": 119,
-   "fga": 276
+   "fgm": 135,
+   "fga": 316
   }
  }
 }
