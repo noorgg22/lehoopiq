@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T04:04:09.833Z",
+ "updated": "2026-12-16T07:26:05.830Z",
  "picks": [
   {
    "id": "401910086",
@@ -875,6 +875,10 @@
     "provider": "DraftKings",
     "spread": 2.5,
     "total": 234.5
+   },
+   "result": {
+    "home": 111,
+    "away": 120
    }
   }
  ]
