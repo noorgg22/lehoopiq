@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:37:56.453Z",
+ "updated": "2026-12-17T15:35:20.141Z",
  "picks": [
   {
    "id": "401910086",
@@ -897,6 +897,10 @@
     "provider": "DraftKings",
     "spread": -11.5,
     "total": 217.5
+   },
+   "result": {
+    "home": 119,
+    "away": 114
    }
   },
   {
@@ -1003,6 +1007,10 @@
     "provider": "DraftKings",
     "spread": 4.5,
     "total": 224.5
+   },
+   "result": {
+    "home": 118,
+    "away": 124
    }
   },
   {
@@ -1021,6 +1029,10 @@
     "provider": "DraftKings",
     "spread": -4.5,
     "total": 217.5
+   },
+   "result": {
+    "home": 93,
+    "away": 106
    }
   },
   {
@@ -1039,6 +1051,10 @@
     "provider": "DraftKings",
     "spread": -1.5,
     "total": 236.5
+   },
+   "result": {
+    "home": 131,
+    "away": 96
    }
   },
   {
@@ -1057,6 +1073,10 @@
     "provider": "DraftKings",
     "spread": 1.5,
     "total": 228.5
+   },
+   "result": {
+    "home": 113,
+    "away": 106
    }
   },
   {
@@ -1075,6 +1095,10 @@
     "provider": "DraftKings",
     "spread": 6.5,
     "total": 224.5
+   },
+   "result": {
+    "home": 113,
+    "away": 114
    }
   },
   {
@@ -1093,6 +1117,10 @@
     "provider": "DraftKings",
     "spread": -14.5,
     "total": 224.5
+   },
+   "result": {
+    "home": 113,
+    "away": 102
    }
   },
   {
@@ -1111,6 +1139,10 @@
     "provider": "DraftKings",
     "spread": -15.5,
     "total": 230.5
+   },
+   "result": {
+    "home": 122,
+    "away": 111
    }
   },
   {
@@ -1129,6 +1161,10 @@
     "provider": "Draft Kings",
     "spread": 1.5,
     "total": 222.5
+   },
+   "result": {
+    "home": 118,
+    "away": 121
    }
   }
  ]
