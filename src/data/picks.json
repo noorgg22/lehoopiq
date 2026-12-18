@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:34:40.281Z",
+ "updated": "2026-12-18T19:54:59.284Z",
  "picks": [
   {
    "id": "401910086",
@@ -1231,6 +1231,222 @@
    "result": {
     "home": 115,
     "away": 122
+   }
+  },
+  {
+   "id": "401910133",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T00:00Z",
+   "away": "OKC",
+   "home": "CHA",
+   "recordedAt": "2026-12-18T19:54:56.142Z",
+   "ours": {
+    "margin": -6.4,
+    "total": 212.2,
+    "homeWinChance": 0.339
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": 4.5,
+    "total": 212.5
+   }
+  },
+  {
+   "id": "401910135",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T00:00Z",
+   "away": "NY",
+   "home": "WSH",
+   "recordedAt": "2026-12-18T19:54:56.384Z",
+   "ours": {
+    "margin": -7.2,
+    "total": 217.1,
+    "homeWinChance": 0.319
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": 7.5,
+    "total": 219.5
+   }
+  },
+  {
+   "id": "401910139",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T00:00Z",
+   "away": "GS",
+   "home": "TOR",
+   "recordedAt": "2026-12-18T19:54:56.621Z",
+   "ours": {
+    "margin": -2.5,
+    "total": 225,
+    "homeWinChance": 0.435
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": 2.5,
+    "total": 224.5
+   }
+  },
+  {
+   "id": "401910136",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T00:30Z",
+   "away": "UTAH",
+   "home": "BOS",
+   "recordedAt": "2026-12-18T19:54:56.918Z",
+   "ours": {
+    "margin": 14.9,
+    "total": 218.2,
+    "homeWinChance": 0.833
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": -12.5,
+    "total": 223.5
+   }
+  },
+  {
+   "id": "401910137",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T00:30Z",
+   "away": "ORL",
+   "home": "BKN",
+   "recordedAt": "2026-12-18T19:54:57.141Z",
+   "ours": {
+    "margin": -0.7,
+    "total": 222.1,
+    "homeWinChance": 0.483
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": 4.5,
+    "total": 213.5
+   }
+  },
+  {
+   "id": "401910138",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T00:30Z",
+   "away": "CLE",
+   "home": "DET",
+   "recordedAt": "2026-12-18T19:54:57.542Z",
+   "ours": {
+    "margin": 4.2,
+    "total": 225.1,
+    "homeWinChance": 0.607
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": -1.5,
+    "total": 222.5
+   }
+  },
+  {
+   "id": "401910134",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T01:00Z",
+   "away": "LAC",
+   "home": "MIA",
+   "recordedAt": "2026-12-18T19:54:57.767Z",
+   "ours": {
+    "margin": 8.2,
+    "total": 231.6,
+    "homeWinChance": 0.703
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": -10.5,
+    "total": 230.5
+   }
+  },
+  {
+   "id": "401910140",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T01:00Z",
+   "away": "HOU",
+   "home": "MEM",
+   "recordedAt": "2026-12-18T19:54:58.015Z",
+   "ours": {
+    "margin": -2.1,
+    "total": 227.1,
+    "homeWinChance": 0.445
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": 5.5,
+    "total": 221.5
+   }
+  },
+  {
+   "id": "401910141",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T01:00Z",
+   "away": "PHX",
+   "home": "MIL",
+   "recordedAt": "2026-12-18T19:54:58.239Z",
+   "ours": {
+    "margin": -6.9,
+    "total": 231.5,
+    "homeWinChance": 0.327
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": 7.5,
+    "total": 226.5
+   }
+  },
+  {
+   "id": "401910142",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T01:00Z",
+   "away": "LAL",
+   "home": "MIN",
+   "recordedAt": "2026-12-18T19:54:58.478Z",
+   "ours": {
+    "margin": 1.9,
+    "total": 227.2,
+    "homeWinChance": 0.548
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": -3.5,
+    "total": 224.5
+   }
+  },
+  {
+   "id": "401910143",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T01:00Z",
+   "away": "SAC",
+   "home": "NO",
+   "recordedAt": "2026-12-18T19:54:58.711Z",
+   "ours": {
+    "margin": 6.5,
+    "total": 231.9,
+    "homeWinChance": 0.664
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": -8.5,
+    "total": 231.5
+   }
+  },
+  {
+   "id": "401910144",
+   "date": "2026-12-18",
+   "tipoff": "2026-12-19T01:00Z",
+   "away": "CHI",
+   "home": "SA",
+   "recordedAt": "2026-12-18T19:54:58.972Z",
+   "ours": {
+    "margin": 13.3,
+    "total": 230.8,
+    "homeWinChance": 0.807
+   },
+   "vegas": {
+    "provider": "Draft Kings",
+    "spread": -12.5,
+    "total": 223.5
    }
   }
  ]
