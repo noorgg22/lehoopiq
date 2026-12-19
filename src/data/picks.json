@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T01:28:12.582Z",
+ "updated": "2026-12-19T14:51:23.320Z",
  "picks": [
   {
    "id": "401910086",
@@ -1249,6 +1249,10 @@
     "provider": "Draft Kings",
     "spread": 4.5,
     "total": 212.5
+   },
+   "result": {
+    "home": 121,
+    "away": 109
    }
   },
   {
@@ -1267,6 +1271,10 @@
     "provider": "Draft Kings",
     "spread": 7.5,
     "total": 219.5
+   },
+   "result": {
+    "home": 108,
+    "away": 105
    }
   },
   {
@@ -1285,6 +1293,10 @@
     "provider": "Draft Kings",
     "spread": 2.5,
     "total": 224.5
+   },
+   "result": {
+    "home": 115,
+    "away": 112
    }
   },
   {
@@ -1303,6 +1315,10 @@
     "provider": "Draft Kings",
     "spread": -12.5,
     "total": 223.5
+   },
+   "result": {
+    "home": 144,
+    "away": 129
    }
   },
   {
@@ -1321,6 +1337,10 @@
     "provider": "Draft Kings",
     "spread": 4.5,
     "total": 213.5
+   },
+   "result": {
+    "home": 97,
+    "away": 101
    }
   },
   {
@@ -1339,6 +1359,10 @@
     "provider": "Draft Kings",
     "spread": -1.5,
     "total": 222.5
+   },
+   "result": {
+    "home": 118,
+    "away": 109
    }
   },
   {
@@ -1357,6 +1381,10 @@
     "provider": "Draft Kings",
     "spread": -10.5,
     "total": 230.5
+   },
+   "result": {
+    "home": 117,
+    "away": 106
    }
   },
   {
@@ -1375,6 +1403,10 @@
     "provider": "Draft Kings",
     "spread": 5.5,
     "total": 221.5
+   },
+   "result": {
+    "home": 104,
+    "away": 131
    }
   },
   {
@@ -1393,6 +1425,10 @@
     "provider": "Draft Kings",
     "spread": 7.5,
     "total": 226.5
+   },
+   "result": {
+    "home": 113,
+    "away": 119
    }
   },
   {
@@ -1411,6 +1447,10 @@
     "provider": "Draft Kings",
     "spread": -3.5,
     "total": 224.5
+   },
+   "result": {
+    "home": 116,
+    "away": 131
    }
   },
   {
@@ -1429,6 +1469,10 @@
     "provider": "Draft Kings",
     "spread": -8.5,
     "total": 231.5
+   },
+   "result": {
+    "home": 112,
+    "away": 123
    }
   },
   {
@@ -1447,6 +1491,10 @@
     "provider": "Draft Kings",
     "spread": -12.5,
     "total": 223.5
+   },
+   "result": {
+    "home": 107,
+    "away": 111
    }
   }
  ]
