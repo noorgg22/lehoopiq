@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:12:34.472Z",
+ "updated": "2026-12-20T01:14:49.471Z",
  "picks": [
   {
    "id": "401910086",
@@ -1557,15 +1557,15 @@
    "tipoff": "2026-12-20T02:00Z",
    "away": "LAL",
    "home": "DEN",
-   "recordedAt": "2026-12-19T19:12:34.265Z",
+   "recordedAt": "2026-12-20T01:14:49.174Z",
    "ours": {
-    "margin": -4.7,
+    "margin": 0.4,
     "total": 234.3,
-    "homeWinChance": 0.381
+    "homeWinChance": 0.51
    },
    "vegas": {
     "provider": "DraftKings",
-    "spread": -5.5,
+    "spread": -7.5,
     "total": 232.5
    }
   }
