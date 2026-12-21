@@ -1,33 +1,33 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-21",
  "settings": {
-  "hca": 1,
+  "hca": 1.5,
   "k": 5,
-  "sigma": 15.4,
-  "rest": 1,
-  "injury": 0.3,
-  "replacement": 10,
+  "sigma": 14.9,
+  "rest": 3,
+  "injury": 0.5,
+  "replacement": 12,
   "minGames": 3,
   "minMinutes": 15
  },
  "test": {
-  "from": "20261120",
-  "to": "20261214",
+  "from": "20261123",
+  "to": "20261220",
   "provider": "DraftKings",
-  "games": 155,
-  "marginMissOurs": 10.22,
-  "marginMissVegas": 10.24,
-  "totalMissOurs": 15.48,
-  "totalMissVegas": 14.49,
-  "winnerOurs": 0.619,
-  "winnerVegas": 0.587,
+  "games": 177,
+  "marginMissOurs": 10.32,
+  "marginMissVegas": 10.37,
+  "totalMissOurs": 13.99,
+  "totalMissVegas": 13.38,
+  "winnerOurs": 0.638,
+  "winnerVegas": 0.599,
   "disagree3": {
-   "games": 51,
-   "ourSideCovered": 27
+   "games": 58,
+   "ourSideCovered": 32
   },
   "withoutUpgrades": {
-   "marginMissOurs": 10.41,
-   "winnerOurs": 0.619
+   "marginMissOurs": 10.33,
+   "winnerOurs": 0.633
   }
  }
 }
