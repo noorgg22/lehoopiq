@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:55:37.007Z",
+ "updated": "2026-12-23T02:40:34.603Z",
  "picks": [
   {
    "id": "401910086",
@@ -2067,7 +2067,7 @@
    "tipoff": "2026-12-23T03:30Z",
    "away": "DAL",
    "home": "GS",
-   "recordedAt": "2026-12-22T20:55:36.712Z",
+   "recordedAt": "2026-12-23T02:40:34.196Z",
    "ours": {
     "margin": -2.7,
     "total": 226.4,
@@ -2075,8 +2075,8 @@
    },
    "vegas": {
     "provider": "Draft Kings",
-    "spread": 2.5,
-    "total": 221.5
+    "spread": 3.5,
+    "total": 222.5
    }
   }
  ]
