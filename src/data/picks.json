@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T20:44:05.534Z",
+ "updated": "2026-12-26T02:28:44.091Z",
  "picks": [
   {
    "id": "401910086",
@@ -2459,6 +2459,10 @@
     "provider": "DraftKings",
     "spread": -6.5,
     "total": 226.5
+   },
+   "result": {
+    "home": 131,
+    "away": 85
    }
   },
   {
@@ -2477,6 +2481,10 @@
     "provider": "Draft Kings",
     "spread": -1.5,
     "total": 219.5
+   },
+   "result": {
+    "home": 104,
+    "away": 126
    }
   },
   {
@@ -2503,7 +2511,7 @@
    "tipoff": "2026-12-26T03:30Z",
    "away": "DEN",
    "home": "GS",
-   "recordedAt": "2026-12-25T20:44:05.000Z",
+   "recordedAt": "2026-12-26T02:28:43.403Z",
    "ours": {
     "margin": 2.4,
     "total": 231.6,
@@ -2511,8 +2519,8 @@
    },
    "vegas": {
     "provider": "Draft Kings",
-    "spread": 4.5,
-    "total": 235.5
+    "spread": 3.5,
+    "total": 236.5
    }
   }
  ]
