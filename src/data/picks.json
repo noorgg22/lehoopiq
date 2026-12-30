@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:53:06.362Z",
+ "updated": "2026-12-30T02:52:31.192Z",
  "picks": [
   {
    "id": "401910086",
@@ -3053,6 +3053,10 @@
     "provider": "Draft Kings",
     "spread": -5.5,
     "total": 233.5
+   },
+   "result": {
+    "home": 112,
+    "away": 111
    }
   },
   {
@@ -3071,6 +3075,10 @@
     "provider": "Draft Kings",
     "spread": -1.5,
     "total": 204.5
+   },
+   "result": {
+    "home": 102,
+    "away": 79
    }
   },
   {
@@ -3089,6 +3097,10 @@
     "provider": "Draft Kings",
     "spread": -8.5,
     "total": 221.5
+   },
+   "result": {
+    "home": 120,
+    "away": 118
    }
   },
   {
@@ -3151,14 +3163,14 @@
    "tipoff": "2026-12-30T03:00Z",
    "away": "BKN",
    "home": "POR",
-   "recordedAt": "2026-12-29T21:53:05.695Z",
+   "recordedAt": "2026-12-30T02:52:29.667Z",
    "ours": {
     "margin": 6.4,
     "total": 222.3,
     "homeWinChance": 0.672
    },
    "vegas": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "spread": -9.5,
     "total": 223.5
    }
@@ -3169,15 +3181,15 @@
    "tipoff": "2026-12-30T03:00Z",
    "away": "PHI",
    "home": "SAC",
-   "recordedAt": "2026-12-29T21:53:05.916Z",
+   "recordedAt": "2026-12-30T02:52:29.896Z",
    "ours": {
     "margin": -8,
     "total": 224.4,
     "homeWinChance": 0.29
    },
    "vegas": {
-    "provider": "Draft Kings",
-    "spread": 8.5,
+    "provider": "DraftKings",
+    "spread": 10.5,
     "total": 227.5
    }
   },
@@ -3187,16 +3199,16 @@
    "tipoff": "2026-12-30T03:30Z",
    "away": "HOU",
    "home": "LAL",
-   "recordedAt": "2026-12-29T21:53:06.154Z",
+   "recordedAt": "2026-12-30T02:52:30.127Z",
    "ours": {
     "margin": -2.3,
     "total": 230.2,
     "homeWinChance": 0.438
    },
    "vegas": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "spread": 1.5,
-    "total": 224.5
+    "total": 225.5
    }
   }
  ]
