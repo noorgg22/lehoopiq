@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:47:20.299Z",
+ "updated": "2026-12-30T21:31:42.107Z",
  "picks": [
   {
    "id": "401910086",
@@ -3241,16 +3241,16 @@
    "tipoff": "2026-12-31T00:00Z",
    "away": "NO",
    "home": "DET",
-   "recordedAt": "2026-12-30T16:47:16.865Z",
+   "recordedAt": "2026-12-30T21:31:40.731Z",
    "ours": {
     "margin": 9.7,
     "total": 224.2,
     "homeWinChance": 0.749
    },
    "vegas": {
-    "provider": "DraftKings",
-    "spread": -8.5,
-    "total": 219.5
+    "provider": "Draft Kings",
+    "spread": -9.5,
+    "total": 217.5
    }
   },
   {
@@ -3259,15 +3259,15 @@
    "tipoff": "2026-12-31T00:30Z",
    "away": "WSH",
    "home": "TOR",
-   "recordedAt": "2026-12-30T16:47:17.144Z",
+   "recordedAt": "2026-12-30T21:31:40.954Z",
    "ours": {
-    "margin": 4.7,
+    "margin": 4.8,
     "total": 221.6,
-    "homeWinChance": 0.628
+    "homeWinChance": 0.63
    },
    "vegas": {
-    "provider": "DraftKings",
-    "spread": -7.5,
+    "provider": "Draft Kings",
+    "spread": -8.5,
     "total": 218.5
    }
   },
@@ -3277,14 +3277,14 @@
    "tipoff": "2026-12-31T01:00Z",
    "away": "BOS",
    "home": "CHI",
-   "recordedAt": "2026-12-30T16:47:17.389Z",
+   "recordedAt": "2026-12-30T21:31:41.174Z",
    "ours": {
     "margin": -12.3,
     "total": 227.7,
     "homeWinChance": 0.199
    },
    "vegas": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "spread": 12.5,
     "total": 225.5
    }
@@ -3295,15 +3295,15 @@
    "tipoff": "2026-12-31T02:00Z",
    "away": "PHI",
    "home": "PHX",
-   "recordedAt": "2026-12-30T16:47:17.662Z",
+   "recordedAt": "2026-12-30T21:31:41.456Z",
    "ours": {
-    "margin": 0.6,
+    "margin": 1.5,
     "total": 223.6,
-    "homeWinChance": 0.518
+    "homeWinChance": 0.542
    },
    "vegas": {
-    "provider": "DraftKings",
-    "spread": -3.5,
+    "provider": "Draft Kings",
+    "spread": -4.5,
     "total": 221.5
    }
   },
@@ -3313,16 +3313,16 @@
    "tipoff": "2026-12-31T02:00Z",
    "away": "NY",
    "home": "UTAH",
-   "recordedAt": "2026-12-30T16:47:17.926Z",
+   "recordedAt": "2026-12-30T21:31:41.677Z",
    "ours": {
     "margin": -5.6,
     "total": 220.5,
     "homeWinChance": 0.35
    },
    "vegas": {
-    "provider": "DraftKings",
-    "spread": 4.5,
-    "total": 225.5
+    "provider": "Draft Kings",
+    "spread": 5.5,
+    "total": 224.5
    }
   },
   {
@@ -3331,16 +3331,16 @@
    "tipoff": "2026-12-31T03:00Z",
    "away": "HOU",
    "home": "GS",
-   "recordedAt": "2026-12-30T16:47:18.328Z",
+   "recordedAt": "2026-12-30T21:31:41.900Z",
    "ours": {
-    "margin": -5.4,
+    "margin": -4.9,
     "total": 228.2,
-    "homeWinChance": 0.355
+    "homeWinChance": 0.367
    },
    "vegas": {
-    "provider": "DraftKings",
-    "spread": 8.5,
-    "total": 222.5
+    "provider": "Draft Kings",
+    "spread": 4.5,
+    "total": 218.5
    }
   }
  ]
