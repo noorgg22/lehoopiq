@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T02:59:12.370Z",
+ "updated": "2027-01-01T17:04:32.402Z",
  "picks": [
   {
    "id": "401910086",
@@ -3515,6 +3515,10 @@
     "provider": "DraftKings",
     "spread": 10.5,
     "total": 225.5
+   },
+   "result": {
+    "home": 111,
+    "away": 116
    }
   },
   {
@@ -3533,6 +3537,10 @@
     "provider": "DraftKings",
     "spread": -2.5,
     "total": 226.5
+   },
+   "result": {
+    "home": 114,
+    "away": 109
    }
   },
   {
@@ -3551,6 +3559,118 @@
     "provider": "DraftKings",
     "spread": -1.5,
     "total": 211.5
+   },
+   "result": {
+    "home": 121,
+    "away": 102
+   }
+  },
+  {
+   "id": "401910235",
+   "date": "2027-01-01",
+   "tipoff": "2027-01-01T22:00Z",
+   "away": "SA",
+   "home": "WSH",
+   "recordedAt": "2027-01-01T17:04:30.244Z",
+   "ours": {
+    "margin": -12.7,
+    "total": 220,
+    "homeWinChance": 0.191
+   },
+   "vegas": {
+    "provider": "DraftKings",
+    "spread": 12.5,
+    "total": 217.5
+   }
+  },
+  {
+   "id": "401910236",
+   "date": "2027-01-01",
+   "tipoff": "2027-01-02T00:30Z",
+   "away": "ORL",
+   "home": "DET",
+   "recordedAt": "2027-01-01T17:04:30.489Z",
+   "ours": {
+    "margin": 4.7,
+    "total": 212.5,
+    "homeWinChance": 0.628
+   },
+   "vegas": {
+    "provider": "DraftKings",
+    "spread": -7.5,
+    "total": 211.5
+   }
+  },
+  {
+   "id": "401910237",
+   "date": "2027-01-01",
+   "tipoff": "2027-01-02T00:30Z",
+   "away": "LAC",
+   "home": "TOR",
+   "recordedAt": "2027-01-01T17:04:30.726Z",
+   "ours": {
+    "margin": 8.3,
+    "total": 222.6,
+    "homeWinChance": 0.715
+   },
+   "vegas": {
+    "provider": "DraftKings",
+    "spread": -9.5,
+    "total": 219.5
+   }
+  },
+  {
+   "id": "401910238",
+   "date": "2027-01-01",
+   "tipoff": "2027-01-02T01:00Z",
+   "away": "PHI",
+   "home": "MIL",
+   "recordedAt": "2027-01-01T17:04:30.978Z",
+   "ours": {
+    "margin": -10.6,
+    "total": 226.6,
+    "homeWinChance": 0.233
+   },
+   "vegas": {
+    "provider": "DraftKings",
+    "spread": 13.5,
+    "total": 229.5
+   }
+  },
+  {
+   "id": "401910239",
+   "date": "2027-01-01",
+   "tipoff": "2027-01-02T01:30Z",
+   "away": "DAL",
+   "home": "HOU",
+   "recordedAt": "2027-01-01T17:04:31.213Z",
+   "ours": {
+    "margin": 4.9,
+    "total": 227.5,
+    "homeWinChance": 0.632
+   },
+   "vegas": {
+    "provider": "DraftKings",
+    "spread": -13.5,
+    "total": 219.5
+   }
+  },
+  {
+   "id": "401910240",
+   "date": "2027-01-01",
+   "tipoff": "2027-01-02T02:30Z",
+   "away": "BOS",
+   "home": "UTAH",
+   "recordedAt": "2027-01-01T17:04:31.464Z",
+   "ours": {
+    "margin": -13,
+    "total": 223.3,
+    "homeWinChance": 0.185
+   },
+   "vegas": {
+    "provider": "DraftKings",
+    "spread": 8.5,
+    "total": 225.5
    }
   }
  ]
